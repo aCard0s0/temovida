@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "Tania Loureiro",
+    "specialty": "Fisioterapeuta pélvica",
+    "description": "Dedica-se à saúde pélvica, na gravidez, no pós-parto e ao longo da vida.",
+    "image": "assets/images/team/user-placeholder-female.png",
+    "professionalBody": null,
+    "professionalId": null
+  },
+  {
+    "id": 2,
+    "name": "Marco Loureiro",
+    "specialty": "Neurologista",
+    "description": "Referência em neurologia com formação internacional.",
+    "image": "assets/images/team/user-placeholder-male.jpg",
+    "professionalBody": null,
+    "professionalId": null
+  },
+  {
+    "id": 3,
+    "name": "Bianca",
+    "specialty": "Fisioterapeuta · Pilates clínico APPI",
+    "description": "Licenciada em Fisioterapia e formada em Pilates clínico segundo o método APPI. Acredita numa fisioterapia que procura a origem das queixas e que também serve para prevenir.",
+    "image": "assets/images/social/bianca.jpg",
+    "professionalBody": null,
+    "professionalId": null
+  }
+]

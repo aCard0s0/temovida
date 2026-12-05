@@ -1,0 +1,13 @@
+{
+  "address": "Rua da Feira, Edifício São Pedro Loja C 4905-341 Barroselas e Carvoeiro",
+  "phone": "+351 928 371 062",
+  "whatsapp": "+351 928 371 062",
+  "email": "geral@temovida.pt",
+  "hours": {
+    "weekdays": "08:00 - 18:00",
+    "saturday": "08:00 - 14:00",
+    "sunday": "Fechado"
+  },
+  "mapsQuery": "Temovida, Rua da Feira, Edifício São Pedro Loja C, 4905-341 Barroselas",
+  "whatsappMessage": "Olá! Gostaria de marcar uma consulta na Temovida."
+}

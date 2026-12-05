@@ -1,0 +1,177 @@
+[
+  {
+    "slug": "fisioterapia",
+    "title": "Fisioterapia",
+    "icon": "fas fa-hand-holding-heart",
+    "description": "Prevenção e tratamento de alterações do movimento, para aliviar a dor e recuperar a mobilidade.",
+    "paragraphs": [
+      "A Fisioterapia é uma área da saúde dedicada à prevenção e tratamento de alterações do movimento e da funcionalidade, procurando aliviar a dor, recuperar a mobilidade e melhorar a qualidade de vida.",
+      "Através de técnicas terapêuticas e exercícios específicos, intervém em diferentes condições, respeitando as necessidades e os objetivos de cada pessoa."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia.jpg",
+      "alt": "Fisioterapeuta a tratar a mão de uma utente sobre a marquesa",
+      "position": "center 60%"
+    },
+    "listTitle": "Em que situações pode ajudar?",
+    "items": [
+      "Lesões musculares, articulares e ligamentares",
+      "Dores na coluna e outras condições musculoesqueléticas",
+      "Recuperação pós-operatória",
+      "Reabilitação neurológica",
+      "Dificuldades de mobilidade e limitações funcionais"
+    ],
+    "closing": "O objetivo é recuperar capacidades, promover a autonomia e melhorar a qualidade de vida.",
+    "post": "https://www.instagram.com/p/DfP9taoEaOL/"
+  },
+  {
+    "slug": "fisioterapia-integrativa",
+    "title": "Fisioterapia integrativa",
+    "icon": "fas fa-circle-nodes",
+    "description": "Olhar para a pessoa como um todo: não só os sintomas, mas a sua causa.",
+    "paragraphs": [
+      "A Fisioterapia Integrativa procura olhar para a pessoa como um todo, considerando não só os sintomas, mas a sua causa.",
+      "Através de uma abordagem global e individualizada, procura compreender as necessidades de cada pessoa e contribuir para o equilíbrio, a funcionalidade e a qualidade de vida."
+    ],
+    "image": {
+      "src": "assets/images/carousel/consultorio8.jpeg",
+      "alt": "Fisioterapeuta a avaliar a postura de uma utente num gabinete da Temovida",
+      "position": "center 55%"
+    },
+    "listTitle": "Quais os seus principais objetivos?",
+    "items": [
+      "Promover o bem-estar físico e funcional",
+      "Contribuir para a gestão da dor",
+      "Melhorar a mobilidade e a qualidade do movimento",
+      "Considerar os diferentes fatores que influenciam a recuperação",
+      "Promover uma abordagem mais abrangente e centrada na pessoa"
+    ],
+    "closing": "Porque cuidar da saúde é olhar para além dos sintomas.",
+    "post": "https://www.instagram.com/p/DfR8pp5kQoW/"
+  },
+  {
+    "slug": "fisioterapia-pelvica",
+    "title": "Fisioterapia pélvica",
+    "icon": "fas fa-person-pregnant",
+    "description": "Prevenção, avaliação e tratamento de alterações do pavimento pélvico, em todas as fases da vida.",
+    "paragraphs": [
+      "A Fisioterapia Pélvica dedica-se à prevenção, avaliação e tratamento de alterações do pavimento pélvico, considerando a sua relação com a postura, respiração, movimento e funcionalidade do corpo.",
+      "Através de uma abordagem individualizada e global, procura melhorar a função muscular, o controlo corporal e a qualidade de vida."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia-pelvica.jpg",
+      "alt": "Fisioterapeuta a tratar o abdómen de uma utente deitada na marquesa",
+      "position": "center 25%"
+    },
+    "listTitle": "Em que situações pode ajudar?",
+    "items": [
+      "Incontinência urinária e fecal",
+      "Dor pélvica e desconforto nas relações sexuais",
+      "Preparação para o parto",
+      "Acompanhamento durante a gravidez e recuperação no pós-parto",
+      "Recuperação após cirurgias abdominais e pélvicas",
+      "Obstipação e dificuldades na evacuação",
+      "Prolapsos pélvicos",
+      "Alterações do pavimento pélvico na infância e adolescência"
+    ],
+    "closing": "Não é uma área exclusiva das mulheres: destina-se a mulheres, homens, crianças e jovens, acompanhando diferentes necessidades e fases da vida.",
+    "post": "https://www.instagram.com/p/DfSeNLJkRgF/"
+  },
+  {
+    "slug": "fisioterapia-pediatrica",
+    "title": "Fisioterapia e osteopatia pediátrica",
+    "icon": "fas fa-baby",
+    "description": "Acompanhamento de bebés e crianças nas diferentes fases do seu desenvolvimento.",
+    "paragraphs": [
+      "A Fisioterapia e a Osteopatia Pediátrica acompanham bebés e crianças nas diferentes fases do seu desenvolvimento, procurando promover o movimento, o bem-estar e a funcionalidade.",
+      "Através de uma abordagem cuidadosa e adequada à idade e às necessidades de cada criança, são utilizadas diferentes estratégias de avaliação e intervenção."
+    ],
+    "image": {
+      "src": "assets/images/areas/pediatrica.jpg",
+      "alt": "Profissional da Temovida com um bebé ao colo durante uma consulta",
+      "position": "center 35%"
+    },
+    "listTitle": "Em que situações podem ajudar?",
+    "items": [
+      "Tensões musculares que o bebé possa ter acumulado durante a gestação e no momento do parto",
+      "Alterações do desenvolvimento motor",
+      "Torcicolo congénito e assimetrias posturais",
+      "Dificuldades no controlo postural e equilíbrio",
+      "Alterações da mobilidade",
+      "Condições musculoesqueléticas",
+      "Acompanhamento do desenvolvimento infantil"
+    ],
+    "closing": "Cada criança tem o seu ritmo. O nosso objetivo é acompanhar e promover um desenvolvimento saudável e funcional.",
+    "post": "https://www.instagram.com/p/DfW6zBZERnC/"
+  },
+  {
+    "slug": "pilates-clinico",
+    "title": "Pilates clínico APPI",
+    "icon": "fas fa-child-reaching",
+    "description": "Exercício terapêutico com movimentos conscientes, coordenados com a respiração.",
+    "paragraphs": [
+      "O Pilates Clínico é uma abordagem de exercício terapêutico que promove a melhoria da postura, força, mobilidade e controlo corporal, através de movimentos conscientes e coordenados com a respiração.",
+      "O método APPI (Australian Physiotherapy and Pilates Institute) adapta os princípios do Pilates à Fisioterapia, valorizando a execução correta dos exercícios e a sua adequação às capacidades e necessidades de cada pessoa.",
+      "Propomos começar com uma aula individual, ao seu ritmo, para depois integrar as aulas de grupo."
+    ],
+    "image": {
+      "src": "assets/images/areas/pilates-clinico.jpg",
+      "alt": "Aula de grupo de Pilates clínico na sala de movimento da Temovida",
+      "position": "center 60%"
+    },
+    "listTitle": "Quais os principais benefícios?",
+    "items": [
+      "Melhorar a postura e o alinhamento corporal",
+      "Fortalecer a musculatura e promover a estabilidade",
+      "Aumentar a mobilidade e a flexibilidade",
+      "Melhorar o controlo e a consciência corporal",
+      "Contribuir para a recuperação funcional e prevenção de sobrecargas"
+    ],
+    "closing": "O objetivo é promover um movimento mais consciente, eficiente e seguro, contribuindo para uma melhor qualidade de vida.",
+    "post": "https://www.instagram.com/p/DfW7xfnEXNs/"
+  },
+  {
+    "slug": "yoga",
+    "title": "Yoga",
+    "icon": "fas fa-spa",
+    "description": "Movimento, respiração e concentração para o bem-estar físico e mental.",
+    "paragraphs": [
+      "O Yoga é uma prática que combina movimento, respiração e concentração, promovendo a ligação entre o corpo e a mente e contribuindo para o bem-estar físico e mental.",
+      "Através de diferentes posturas e técnicas de respiração, permite desenvolver a consciência corporal, o equilíbrio e a flexibilidade, respeitando o ritmo e as capacidades de cada pessoa."
+    ],
+    "image": {
+      "src": "assets/images/areas/yoga.jpg",
+      "alt": "Aula de Yoga na Temovida, com as participantes de braços erguidos",
+      "position": "center 40%"
+    },
+    "listTitle": "Quais os seus principais benefícios?",
+    "items": [
+      "Melhorar a flexibilidade e a mobilidade",
+      "Promover o equilíbrio e a postura",
+      "Desenvolver a consciência corporal",
+      "Ajudar a reduzir o stress e a tensão",
+      "Promover o relaxamento e o bem-estar",
+      "Melhorar a concentração e a qualidade de vida"
+    ],
+    "closing": "Encontre o seu equilíbrio, cuide de si e reserve um momento para o seu bem-estar.",
+    "post": "https://www.instagram.com/p/Dfhu6wIEQar/"
+  },
+  {
+    "slug": "osteoetiopatia",
+    "title": "Osteoetiopatia",
+    "icon": "fas fa-bone",
+    "description": "Abordagem manual centrada na origem das queixas.",
+    "paragraphs": [
+      "Consulta de osteoetiopatia, uma abordagem manual que procura identificar e tratar a causa das queixas."
+    ]
+  },
+  {
+    "slug": "terapia-da-fala",
+    "title": "Terapia da fala",
+    "icon": "fas fa-comment-dots",
+    "description": "Terapia miofuncional neopediátrica para bebés e crianças.",
+    "paragraphs": [
+      "Consulta de terapia da fala com intervenção miofuncional neopediátrica."
+    ]
+  }
+]
