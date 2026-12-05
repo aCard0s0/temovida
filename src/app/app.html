@@ -1,2 +1,7 @@
-
-<router-outlet></router-outlet>
+<a class="skip-link" href="#conteudo" (click)="focusMain($event, main)">Saltar para o conteúdo</a>
+<app-site-header />
+<main #main id="conteudo" tabindex="-1">
+  <router-outlet />
+  <app-whatsapp-float />
+</main>
+<app-site-footer />

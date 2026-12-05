@@ -1,0 +1,33 @@
+<section id="inicio" aria-label="Apresentação">
+  <app-hero />
+</section>
+
+<app-stats />
+
+<section id="areas" class="section" aria-label="Áreas clínicas">
+  <app-clinical-areas />
+</section>
+
+<section id="espaco" class="section section-beige" aria-label="O espaço">
+  @defer (on idle) {
+    <app-gallery />
+  } @placeholder {
+    <div class="section-placeholder"></div>
+  }
+</section>
+
+<section id="equipa" class="section" aria-label="Equipa">
+  @defer (on idle) {
+    <app-team />
+  } @placeholder {
+    <div class="section-placeholder"></div>
+  }
+</section>
+
+<section id="contactos" class="section section-tint" aria-label="Contactos">
+  @defer (on idle) {
+    <app-contact />
+  } @placeholder {
+    <div class="section-placeholder"></div>
+  }
+</section>

@@ -1,0 +1,108 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  display: block;
+}
+
+.site-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow 0.3s, border-color 0.3s;
+
+  &.is-scrolled {
+    border-color: rgba(43, 51, 42, 0.08);
+    box-shadow: 0 6px 24px rgba(43, 51, 42, 0.08);
+  }
+}
+
+.navbar {
+  min-height: var(--header-height);
+}
+
+.brand-logo {
+  height: 2.75rem;
+  width: auto;
+  transition: transform 0.4s var(--ease-out);
+
+  .navbar-brand:hover & {
+    transform: rotate(-6deg) scale(1.06);
+  }
+}
+
+.brand-name {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: var(--brown);
+}
+
+.nav-link {
+  position: relative;
+  font-weight: 500;
+  color: #2b332a;
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.2rem;
+    height: 2px;
+    background: var(--sage-green-dark);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  &:hover::after,
+  &.active::after {
+    transform: scaleX(1);
+  }
+
+  &.active {
+    color: var(--sage-green-dark);
+  }
+}
+
+.navbar-toggler {
+  border: 0;
+  padding: 0.75rem 0.5rem;
+}
+
+.toggler-bars {
+  display: grid;
+  gap: 5px;
+
+  span {
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: #2b332a;
+    transition: transform 0.3s var(--ease-out), opacity 0.2s;
+  }
+
+  &.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &.is-open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse.show {
+    animation: rise-in 0.3s var(--ease-out);
+    padding-bottom: 1rem;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+}

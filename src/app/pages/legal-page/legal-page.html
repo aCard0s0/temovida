@@ -1,0 +1,26 @@
+<article class="container section legal">
+  @if (document(); as doc) {
+    <nav aria-label="Localização" class="small mb-3"><a routerLink="/">Início</a> <span aria-hidden="true">/</span> {{ doc.title }}</nav>
+    <h1 class="section-title">{{ doc.title }}</h1>
+    @if (legal(); as legal) {
+      <p class="small text-body-secondary">Última atualização: {{ legal.lastUpdated | date: 'dd/MM/yyyy' }}</p>
+    }
+    <p class="section-lead mb-5">{{ doc.intro }}</p>
+
+    @for (section of doc.sections; track section.heading) {
+      <section class="mb-5">
+        <h2 class="h4">{{ section.heading }}</h2>
+        @for (paragraph of section.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        @if (section.items?.length) {
+          <ul>
+            @for (item of section.items; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        }
+      </section>
+    }
+  }
+</article>

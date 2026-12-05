@@ -1,35 +1,15 @@
-import { Component } from '@angular/core';
-
-interface TeamMember {
-  id: number;
-  name: string;
-  specialty: string;
-  description: string;
-  image: string;
-}
+import { NgOptimizedImage } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Content } from '../../core/content';
+import { Reveal } from '../../core/reveal';
 
 @Component({
-  selector: 'team',
-  imports: [],
+  selector: 'app-team',
+  imports: [NgOptimizedImage, Reveal],
   templateUrl: './team.html',
-  styleUrl: './team.scss'
+  styleUrl: './team.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Team {
-
-  teamMembers: TeamMember[] = [
-    {
-      id: 1,
-      name: 'Tania Loureiro',
-      specialty: 'Diretora Médica',
-      description: 'Especialista com mais de 20 anos de experiência.',
-      image: 'assets/images/team/user-placeholder-female.png'
-    },
-    {
-      id: 2,
-      name: 'Marco Loureiro',
-      specialty: 'Neurologista',
-      description: 'Referência em neurologia com formação internacional.',
-      image: 'assets/images/team/user-placeholder-male.jpg'
-    }
-  ];
+  protected readonly members = inject(Content).team;
 }

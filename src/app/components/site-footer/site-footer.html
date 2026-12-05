@@ -1,0 +1,59 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <span class="footer-brand">{{ site()?.name }}</span>
+        </div>
+        <p class="footer-muted">{{ site()?.tagline?.join(' · ') }}</p>
+        @if (legal(); as legal) {
+          <p class="small mb-1">
+            @if (legal.companyName) {
+              <strong>{{ legal.companyName }}@if (legal.legalForm) {, {{ legal.legalForm }}}</strong>
+            }
+          </p>
+          <ul class="list-unstyled small footer-muted mb-0">
+            @for (line of identification(); track line.label) {
+              <li>{{ line.label }} {{ line.value }}</li>
+            }
+          </ul>
+        }
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <h2 class="footer-heading">Contactos</h2>
+        @if (contact(); as contact) {
+          <address class="small mb-0">
+            <p class="mb-2">{{ contact.address }}</p>
+            <p class="mb-1"><a [href]="'tel:' + contact.phone.replaceAll(' ', '')">{{ contact.phone }}</a></p>
+            <p class="mb-0"><a [href]="'mailto:' + contact.email">{{ contact.email }}</a></p>
+          </address>
+        }
+      </div>
+
+      <div class="col-sm-6 col-lg-4">
+        <h2 class="footer-heading">Informação legal</h2>
+        <ul class="list-unstyled small d-grid gap-2 mb-0">
+          <li><a routerLink="/politica-de-privacidade">Política de Privacidade</a></li>
+          <li><a routerLink="/politica-de-cookies">Política de Cookies</a></li>
+          <li><a routerLink="/aviso-legal">Aviso Legal e Resolução de Litígios</a></li>
+          @if (legal(); as legal) {
+            <li>
+              <a [href]="legal.regulator.url" target="_blank" rel="noopener">
+                {{ legal.regulator.label }}<span class="visually-hidden"> (abre numa nova janela)</span>
+              </a>
+            </li>
+            <li class="mt-2">
+              <a class="complaints-book" [href]="legal.complaintsBook.url" target="_blank" rel="noopener">
+                <i class="fas fa-book-open" aria-hidden="true"></i>
+                {{ legal.complaintsBook.label }}<span class="visually-hidden"> (abre numa nova janela)</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-bottom small mb-0">© {{ year }} {{ legal()?.companyName ?? site()?.name }}. Todos os direitos reservados.</p>
+  </div>
+</footer>

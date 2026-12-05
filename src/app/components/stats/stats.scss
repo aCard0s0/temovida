@@ -1,0 +1,23 @@
+.stats {
+  padding-block: 3rem;
+  background: #3a5137;
+  color: #fff;
+}
+
+.stat-number {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-weight: 600;
+}
+
+.stat-note {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: #dfe8dd;
+}

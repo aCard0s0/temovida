@@ -1,0 +1,39 @@
+<header class="site-header" [class.is-scrolled]="scrolled()">
+  <nav class="navbar navbar-expand-lg container" aria-label="Navegação principal">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" fragment="inicio" (click)="menuOpen.set(false)">
+      <img ngSrc="assets/images/temovida-menu-logo.png" width="446" height="378" alt="" class="brand-logo" priority>
+      <span class="brand-name">Temovida</span>
+    </a>
+
+    <button
+      type="button"
+      class="navbar-toggler"
+      aria-controls="main-nav"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      (click)="menuOpen.set(!menuOpen())">
+      <span class="toggler-bars" [class.is-open]="menuOpen()" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+
+    <div id="main-nav" class="collapse navbar-collapse" [class.show]="menuOpen()">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        @for (link of links; track link.id) {
+          <li class="nav-item">
+            <a
+              class="nav-link"
+              routerLink="/"
+              [fragment]="link.id"
+              [class.active]="ui.activeSection() === link.id"
+              [attr.aria-current]="ui.activeSection() === link.id ? 'location' : null"
+              (click)="menuOpen.set(false)">{{ link.label }}</a>
+          </li>
+        }
+        <li class="nav-item ms-lg-3 my-2 my-lg-0">
+          <a class="btn btn-primary px-4" routerLink="/" fragment="contactos" (click)="menuOpen.set(false)">
+            Marcar consulta
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>

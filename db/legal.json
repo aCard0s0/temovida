@@ -1,0 +1,25 @@
+{
+  "companyName": null,
+  "legalForm": null,
+  "nipc": null,
+  "registeredOffice": null,
+  "commercialRegistry": null,
+  "shareCapital": null,
+  "ersRegistration": null,
+  "ersLicence": null,
+  "clinicalDirector": null,
+  "privacyEmail": "geral@temovida.pt",
+  "lastUpdated": "2026-12-05",
+  "complaintsBook": {
+    "label": "Livro de Reclamações Eletrónico",
+    "url": "https://www.livroreclamacoes.pt/Inicio/"
+  },
+  "regulator": {
+    "label": "Entidade Reguladora da Saúde (ERS)",
+    "url": "https://www.ers.pt"
+  },
+  "adr": {
+    "label": "CIAB – Tribunal Arbitral de Consumo",
+    "url": "https://www.ciab.pt"
+  }
+}

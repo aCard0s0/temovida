@@ -1,0 +1,92 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: min(46rem, calc(100vh - var(--header-height)));
+  display: flex;
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background: linear-gradient(135deg, var(--beige) 0%, #e9ede6 100%);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.25rem);
+  line-height: 1.08;
+  margin-bottom: 1.25rem;
+}
+
+.hero-lead {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: #4d574c;
+  max-width: 34rem;
+  margin-bottom: 2rem;
+}
+
+.hero-whatsapp {
+  color: var(--sage-green-dark);
+  font-weight: 500;
+}
+
+.hero-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 34rem;
+  margin-inline: auto;
+  border-radius: 12rem 12rem 1.5rem 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(43, 51, 42, 0.18);
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.45;
+  background: var(--sage-green-light);
+}
+
+.blob-a {
+  width: 22rem;
+  height: 22rem;
+  top: -8rem;
+  right: -6rem;
+}
+
+.blob-b {
+  width: 14rem;
+  height: 14rem;
+  bottom: -5rem;
+  left: -4rem;
+  background: #e2d6c3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blob {
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+
+  .blob-b {
+    animation-duration: 18s;
+    animation-direction: alternate-reverse;
+  }
+
+  .hero-media img {
+    animation: slow-zoom 18s ease-out both;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(2rem, 1.5rem) scale(1.12);
+  }
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}

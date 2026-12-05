@@ -1,87 +1,192 @@
-// Bootstrap customization
-$primary: #8faa8b;
-$secondary: #8b6f47;
-$success: #25d366;
-$light: #f8f9fa;
-$dark: #333333;
+// Brand palette. The darker tones are the ones used for text and buttons so
+// that white-on-colour and colour-on-white both meet WCAG AA (>= 4.5:1).
+$sage-700: #4a6646;
+$sage-800: #3a5137;
+$brown-700: #6f5636;
 
-// Custom variables
+$primary: $sage-700;
+$secondary: $brown-700;
+$light: #f8f9fa;
+$dark: #2b332a;
+$body-color: #2b332a;
+$headings-font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+$headings-font-weight: 500;
+$border-radius: 0.75rem;
+$border-radius-lg: 1.25rem;
+$btn-border-radius: 50rem;
+$btn-border-radius-lg: 50rem;
+$btn-border-radius-sm: 50rem;
+$btn-font-weight: 500;
+$enable-smooth-scroll: false;
+
+@import 'bootstrap/scss/bootstrap';
+
 :root {
   --sage-green: #8faa8b;
   --sage-green-light: #a8c4a4;
-  --sage-green-dark: #7a9576;
-  --brown: #8b6f47;
-  --brown-light: #a08660;
+  --sage-green-dark: #{$sage-700};
+  --sage-tint: #eef3ed;
+  --brown: #{$brown-700};
   --beige: #f5f3f0;
-  --whatsapp: #25d366;
+  --whatsapp: #128c7e;
+  --header-height: 4.5rem;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-// Import Bootstrap
-@import "bootstrap/scss/bootstrap";
-
-// Global utilities
-.gradient-primary {
-  background: linear-gradient(135deg, var(--sage-green-light), var(--sage-green)) !important;
+body {
+  overflow-x: hidden;
 }
 
-.gradient-secondary {
-  background: linear-gradient(135deg, var(--brown-light), var(--brown)) !important;
+// Visible keyboard focus everywhere.
+:focus-visible {
+  outline: 3px solid $sage-800;
+  outline-offset: 3px;
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: $sage-800;
+  color: #fff;
+  border-radius: 0 0 0.75rem 0.75rem;
+  transition: top 0.2s;
 
-.text-sage { color: var(--sage-green) !important; }
-.text-brown { color: var(--brown) !important; }
-.bg-beige { background-color: var(--beige) !important; }
+  &:focus {
+    top: 0;
+    color: #fff;
+  }
+}
 
-.btn-sage {
-  background: var(--sage-green);
-  border-color: var(--sage-green);
-  color: white;
+// Section scaffolding shared by every home section.
+.section {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+  scroll-margin-top: var(--header-height);
+}
+
+.section-tint {
+  background: var(--sage-tint);
+}
+
+.section-beige {
+  background: var(--beige);
+}
+
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $brown-700;
+  margin-bottom: 0.75rem;
+}
+
+.section-title {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  margin-bottom: 1rem;
+}
+
+.section-lead {
+  font-size: 1.125rem;
+  color: #4d574c;
+  max-width: 42rem;
+}
+
+.icon-badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--sage-tint);
+  color: $sage-700;
+  font-size: 1.15rem;
+}
+
+.card-lift {
+  border: 0;
+  box-shadow: 0 1px 2px rgba(43, 51, 42, 0.06), 0 8px 24px rgba(43, 51, 42, 0.06);
+  transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+
+  &:hover,
+  &:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 2px 4px rgba(43, 51, 42, 0.08), 0 18px 40px rgba(43, 51, 42, 0.14);
+  }
+}
+
+.btn {
+  transition: transform 0.2s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 
   &:hover {
-    background: var(--sage-green-dark);
-    border-color: var(--sage-green-dark);
     transform: translateY(-2px);
   }
-}
 
-.btn-brown {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: white;
-
-  &:hover {
-    background: var(--brown-light);
-    border-color: var(--brown-light);
-    transform: translateY(-2px);
-  }
-}
-
-.card-hover {
-  transition: all 0.3s ease;
-
-  &:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
-  }
-}
-
-.fade-in-up {
-  animation: fadeInUp 0.6s ease-out both;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
+  &:active {
     transform: translateY(0);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+// Motion: everything below is opt-in for visitors who have not asked for
+// reduced motion (WCAG 2.3.3 / prefers-reduced-motion).
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+
+    &.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .rise-in {
+    animation: rise-in 0.8s var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 110ms);
+  }
+
+  // Cross-fade between routes (Angular view transitions).
+  ::view-transition-old(root) {
+    animation: fade-out 0.2s ease both;
+  }
+
+  ::view-transition-new(root) {
+    animation: rise-in 0.35s var(--ease-out) both;
+  }
 }
-/* You can add global styles to this file, and also import other style files */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+// Reserves space for deferred home sections so anchors land close to target.
+.section-placeholder {
+  min-height: 32rem;
+}

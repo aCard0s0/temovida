@@ -1,0 +1,18 @@
+{
+  "name": "Temovida",
+  "tagline": [
+    "Terapia",
+    "Movimento",
+    "Vida"
+  ],
+  "url": "https://www.temovida.pt",
+  "description": "Temovida — fisioterapia e bem-estar em Barroselas, Viana do Castelo. Terapias integradas que promovem movimento, equilíbrio e qualidade de vida.",
+  "hero": {
+    "title": "Equilíbrio entre corpo e mente",
+    "lead": "Descubra o equilíbrio perfeito entre corpo e mente através de terapias integradas que promovem movimento, bem-estar e uma vida plena.",
+    "image": {
+      "src": "assets/images/carousel/consultorio1.jpeg",
+      "alt": "Sala de exercício terapêutico da Temovida, com uma terapeuta a acompanhar uma utente"
+    }
+  }
+}

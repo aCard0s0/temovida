@@ -1,0 +1,35 @@
+<div class="hero">
+  <span class="blob blob-a" aria-hidden="true"></span>
+  <span class="blob blob-b" aria-hidden="true"></span>
+
+  @if (site(); as site) {
+    <div class="container position-relative">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <p class="eyebrow rise-in" style="--i: 0">{{ site.tagline.join(' · ') }}</p>
+          <h1 class="hero-title rise-in" style="--i: 1">{{ site.hero.title }}</h1>
+          <p class="hero-lead rise-in" style="--i: 2">{{ site.hero.lead }}</p>
+          <div class="d-flex flex-wrap gap-3 rise-in" style="--i: 3">
+            <a class="btn btn-primary btn-lg px-4" routerLink="/" fragment="contactos">
+              <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>Marcar consulta
+            </a>
+            <a class="btn btn-outline-primary btn-lg px-4" routerLink="/" fragment="areas">Conhecer as áreas</a>
+          </div>
+          @if (whatsapp(); as url) {
+            <p class="mt-4 mb-0 rise-in" style="--i: 4">
+              <a class="hero-whatsapp" [href]="url" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp me-1" aria-hidden="true"></i>Prefere falar connosco? Envie-nos uma mensagem no WhatsApp
+                <span class="visually-hidden">(abre numa nova janela)</span>
+              </a>
+            </p>
+          }
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-media rise-in" style="--i: 2">
+            <img [ngSrc]="site.hero.image.src" [alt]="site.hero.image.alt" fill priority sizes="(min-width: 992px) 40vw, 90vw">
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

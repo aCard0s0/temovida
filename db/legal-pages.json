@@ -1,0 +1,167 @@
+{
+  "privacy": {
+    "title": "Política de Privacidade",
+    "intro": "Esta política explica como a {entidade} trata os dados pessoais de quem visita este sítio ou nos contacta, nos termos do Regulamento (UE) 2016/679 (RGPD) e da Lei n.º 58/2019.",
+    "sections": [
+      {
+        "heading": "1. Responsável pelo tratamento",
+        "paragraphs": [
+          "{entidade}, NIPC {nipc}, com sede em {sede}.",
+          "Para qualquer questão sobre os seus dados pessoais pode contactar-nos através de {emailPrivacidade} ou do telefone {telefone}."
+        ]
+      },
+      {
+        "heading": "2. Que dados tratamos e para quê",
+        "items": [
+          "Pedidos de contacto e de marcação: nome, email, telefone (opcional), área pretendida, data e período preferidos e o texto da sua mensagem. Usamos estes dados apenas para responder ao pedido e agendar a consulta.",
+          "Dados de saúde: se referir na mensagem informação sobre o seu estado de saúde, tratamo-la exclusivamente para avaliar e responder ao pedido. Pedimos-lhe que partilhe apenas o estritamente necessário.",
+          "Contactos por telefone, email ou WhatsApp: os dados que nos transmitir por esses meios, para a mesma finalidade.",
+          "Este sítio não utiliza cookies de análise ou de publicidade, nem cria perfis dos visitantes."
+        ]
+      },
+      {
+        "heading": "3. Fundamento jurídico",
+        "items": [
+          "Diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alínea b) do RGPD), para responder a pedidos de informação e de marcação.",
+          "Consentimento explícito (artigo 9.º, n.º 2, alínea a) do RGPD), prestado no formulário, para o tratamento de dados de saúde que decida incluir na mensagem. Pode retirar o consentimento em qualquer momento, sem comprometer a licitude do tratamento já efetuado.",
+          "Cumprimento de obrigações legais (artigo 6.º, n.º 1, alínea c) do RGPD), quando aplicável, por exemplo em matéria de faturação e de registos clínicos."
+        ]
+      },
+      {
+        "heading": "4. Como é enviado o formulário",
+        "paragraphs": [
+          "O formulário de marcação não guarda nem transmite dados através deste sítio: ao submeter, é aberto o seu próprio programa de email com a mensagem preenchida, que só nos é enviada se a expedir."
+        ]
+      },
+      {
+        "heading": "5. Prazo de conservação",
+        "paragraphs": [
+          "Os pedidos de contacto que não deem origem a uma consulta são eliminados no prazo máximo de 12 meses. Os dados dos utentes e os registos clínicos são conservados pelos prazos legalmente exigidos."
+        ]
+      },
+      {
+        "heading": "6. Destinatários e subcontratantes",
+        "paragraphs": [
+          "Os seus dados são acedidos apenas por profissionais da {entidade} sujeitos a dever de sigilo. Recorremos a prestadores de serviços (por exemplo, de correio eletrónico e de alojamento do sítio) que atuam segundo as nossas instruções. Não vendemos nem cedemos dados a terceiros para fins de marketing.",
+          "Se optar por contactar-nos por WhatsApp ou por carregar o mapa do Google Maps, os seus dados são também tratados por essas entidades, nos termos das respetivas políticas de privacidade, o que pode implicar transferências para fora do Espaço Económico Europeu."
+        ]
+      },
+      {
+        "heading": "7. Os seus direitos",
+        "paragraphs": [
+          "Pode, a qualquer momento, pedir o acesso, a retificação, o apagamento, a limitação do tratamento e a portabilidade dos seus dados, bem como opor-se ao tratamento ou retirar o consentimento, escrevendo para {emailPrivacidade}. Respondemos no prazo máximo de um mês.",
+          "Tem ainda o direito de apresentar reclamação à Comissão Nacional de Proteção de Dados (www.cnpd.pt)."
+        ]
+      },
+      {
+        "heading": "8. Segurança",
+        "paragraphs": [
+          "Aplicamos medidas técnicas e organizativas adequadas para proteger os dados pessoais contra a perda, o acesso não autorizado e a divulgação indevida."
+        ]
+      },
+      {
+        "heading": "9. Alterações a esta política",
+        "paragraphs": [
+          "Esta política pode ser atualizada. A versão em vigor é sempre a publicada nesta página, com a respetiva data de atualização."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Política de Cookies",
+    "intro": "Este sítio foi concebido para funcionar sem cookies de análise, de publicidade ou de redes sociais. Explicamos aqui o que é utilizado e em que casos são contactados serviços de terceiros.",
+    "sections": [
+      {
+        "heading": "1. O que são cookies",
+        "paragraphs": [
+          "Cookies são pequenos ficheiros guardados no seu dispositivo quando visita um sítio. Nos termos do artigo 5.º da Lei n.º 41/2004, os cookies que não sejam estritamente necessários só podem ser utilizados com o seu consentimento prévio."
+        ]
+      },
+      {
+        "heading": "2. Cookies utilizados por este sítio",
+        "paragraphs": [
+          "A {entidade} não instala cookies próprios neste sítio. Os tipos de letra e os ícones são servidos a partir do nosso próprio alojamento, sem recurso a serviços externos. Por esse motivo não lhe é apresentado um aviso de consentimento de cookies."
+        ]
+      },
+      {
+        "heading": "3. Serviços de terceiros ativados por si",
+        "items": [
+          "Google Maps: o mapa da secção de contactos só é carregado depois de clicar em «Carregar mapa». A partir desse momento, a Google recebe o seu endereço IP e pode instalar cookies no seu dispositivo, nos termos da política de privacidade da Google.",
+          "WhatsApp e redes sociais: as ligações para o WhatsApp e para as nossas páginas nas redes sociais são simples hiperligações. Só quando as abre é que essas plataformas tratam os seus dados, segundo as respetivas políticas."
+        ]
+      },
+      {
+        "heading": "4. Como gerir cookies",
+        "paragraphs": [
+          "Pode eliminar ou bloquear cookies nas definições do seu navegador. Se já carregou o mapa e pretende remover os cookies da Google, elimine os dados de navegação relativos a google.com."
+        ]
+      },
+      {
+        "heading": "5. Contacto",
+        "paragraphs": [
+          "Para qualquer esclarecimento, escreva-nos para {emailPrivacidade}."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Aviso Legal e Resolução de Litígios",
+    "intro": "Informação sobre a entidade responsável por este sítio, as condições da sua utilização e os meios de reclamação ao dispor dos utentes e consumidores.",
+    "sections": [
+      {
+        "heading": "1. Identificação do prestador",
+        "paragraphs": [
+          "Informação prestada nos termos do artigo 10.º do Decreto-Lei n.º 7/2004, do artigo 171.º do Código das Sociedades Comerciais e do Regulamento n.º 1058/2016 da Entidade Reguladora da Saúde."
+        ],
+        "items": [
+          "Denominação: {entidade}",
+          "NIPC: {nipc}",
+          "Sede: {sede}",
+          "Registo comercial: {registo}",
+          "Estabelecimento: {morada}",
+          "Registo na Entidade Reguladora da Saúde n.º: {ers}",
+          "Licença de funcionamento n.º: {licenca}",
+          "Contactos: {telefone} · {email}",
+          "Entidade de supervisão: Entidade Reguladora da Saúde (www.ers.pt)"
+        ]
+      },
+      {
+        "heading": "2. Profissionais",
+        "paragraphs": [
+          "Os profissionais de saúde identificados neste sítio estão inscritos nas respetivas ordens ou entidades competentes. O número da cédula profissional e a entidade emitente são indicados junto de cada profissional, na secção «Equipa»."
+        ]
+      },
+      {
+        "heading": "3. Informação sobre serviços de saúde",
+        "paragraphs": [
+          "Os conteúdos deste sítio têm carácter informativo e não substituem a avaliação, o diagnóstico ou o aconselhamento por um profissional de saúde. A realização de qualquer tratamento depende de avaliação prévia.",
+          "Os preços dos serviços são prestados a pedido, antes da prestação dos cuidados, e a tabela de preços encontra-se disponível para consulta no estabelecimento."
+        ]
+      },
+      {
+        "heading": "4. Reclamações",
+        "paragraphs": [
+          "Pode apresentar reclamação no Livro de Reclamações disponível no estabelecimento ou no Livro de Reclamações Eletrónico, em {livroUrl}. As reclamações relativas a cuidados de saúde são apreciadas pela Entidade Reguladora da Saúde."
+        ]
+      },
+      {
+        "heading": "5. Resolução alternativa de litígios de consumo",
+        "paragraphs": [
+          "Em caso de litígio de consumo relativo a serviços que não constituam cuidados de saúde, o consumidor pode recorrer a uma entidade de resolução alternativa de litígios. A entidade competente para a nossa área é o {ral} ({ralUrl}). Mais informações no Portal do Consumidor, em www.consumidor.gov.pt."
+        ]
+      },
+      {
+        "heading": "6. Propriedade intelectual",
+        "paragraphs": [
+          "Os textos, imagens, logótipos e demais conteúdos deste sítio pertencem à {entidade} ou são utilizados com autorização, não podendo ser reproduzidos sem consentimento prévio."
+        ]
+      },
+      {
+        "heading": "7. Lei aplicável",
+        "paragraphs": [
+          "A utilização deste sítio rege-se pela lei portuguesa."
+        ]
+      }
+    ]
+  }
+}
