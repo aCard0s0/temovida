@@ -1,39 +1,29 @@
 <header class="site-header" [class.is-scrolled]="scrolled()">
-  <nav class="navbar navbar-expand-lg container" aria-label="Navegação principal">
-    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/" fragment="inicio" (click)="menuOpen.set(false)">
+  <nav class="navbar container flex-nowrap" aria-label="Navegação principal">
+    <a class="navbar-brand d-flex align-items-center gap-2 me-0" routerLink="/" fragment="inicio">
       <img ngSrc="assets/images/temovida-menu-logo.png" width="446" height="378" alt="" class="brand-logo" priority>
       <span class="brand-name">Temovida</span>
     </a>
 
-    <button
-      type="button"
-      class="navbar-toggler"
-      aria-controls="main-nav"
-      [attr.aria-expanded]="menuOpen()"
-      [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
-      (click)="menuOpen.set(!menuOpen())">
-      <span class="toggler-bars" [class.is-open]="menuOpen()" aria-hidden="true"><span></span><span></span><span></span></span>
-    </button>
-
-    <div id="main-nav" class="collapse navbar-collapse" [class.show]="menuOpen()">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        @for (link of links; track link.id) {
-          <li class="nav-item">
-            <a
-              class="nav-link"
-              routerLink="/"
-              [fragment]="link.id"
-              [class.active]="ui.activeSection() === link.id"
-              [attr.aria-current]="ui.activeSection() === link.id ? 'location' : null"
-              (click)="menuOpen.set(false)">{{ link.label }}</a>
-          </li>
-        }
-        <li class="nav-item ms-lg-3 my-2 my-lg-0">
-          <a class="btn btn-primary px-4" routerLink="/" fragment="contactos" (click)="menuOpen.set(false)">
-            Marcar consulta
+    <ul class="main-nav list-unstyled mb-0">
+      @for (link of links; track link.id) {
+        <li class="main-nav-item" [class.d-lg-none]="link.mobileOnly">
+          <a
+            class="main-nav-link"
+            routerLink="/"
+            [fragment]="link.id"
+            [class.active]="ui.activeSection() === link.id"
+            [attr.aria-current]="ui.activeSection() === link.id ? 'location' : null">
+            <i class="nav-icon fas {{ link.icon }} d-lg-none" aria-hidden="true"></i>
+            <span class="d-lg-none">{{ link.short }}</span>
+            <span class="d-none d-lg-inline">{{ link.label }}</span>
           </a>
         </li>
-      </ul>
-    </div>
+      }
+    </ul>
+
+    <a class="btn btn-primary book-btn px-3 px-lg-4 ms-lg-3" routerLink="/" fragment="contactos">
+      <i class="far fa-calendar-check me-2 d-lg-none" aria-hidden="true"></i>Marcar<span class="d-none d-sm-inline"> consulta</span>
+    </a>
   </nav>
 </header>

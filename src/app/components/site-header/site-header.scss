@@ -6,10 +6,20 @@
 }
 
 .site-header {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(12px);
+  position: relative;
   border-bottom: 1px solid transparent;
   transition: box-shadow 0.3s, border-color 0.3s;
+
+  // The frosted background lives on a pseudo-element: a backdrop-filter on the
+  // header itself would trap the fixed bottom bar inside it.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+  }
 
   &.is-scrolled {
     border-color: rgba(43, 51, 42, 0.08);
@@ -18,6 +28,8 @@
 }
 
 .navbar {
+  // Bootstrap zeroes the container gutter on a .navbar; restore it.
+  --bs-navbar-padding-x: 0.75rem;
   min-height: var(--header-height);
 }
 
@@ -38,71 +50,122 @@
   color: var(--brown);
 }
 
-.nav-link {
-  position: relative;
+.book-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem; // 44px touch target
+  white-space: nowrap;
+}
+
+// Phones and tablets: tab bar fixed to the bottom of the screen.
+.main-nav {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(43, 51, 42, 0.1);
+  box-shadow: 0 -6px 24px rgba(43, 51, 42, 0.08);
+}
+
+.main-nav-item {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.main-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  height: var(--bottom-nav-height);
+  font-size: 0.75rem;
   font-weight: 500;
-  color: #2b332a;
+  color: #4d574c;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 
-  &::after {
-    content: '';
-    position: absolute;
-    left: 0.5rem;
-    right: 0.5rem;
-    bottom: 0.2rem;
-    height: 2px;
-    background: var(--sage-green-dark);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s var(--ease-out);
-  }
-
-  &:hover::after,
-  &.active::after {
-    transform: scaleX(1);
+  &:focus-visible {
+    outline-offset: -4px;
+    border-radius: 0.75rem;
   }
 
   &.active {
     color: var(--sage-green-dark);
+    font-weight: 700;
   }
 }
 
-.navbar-toggler {
-  border: 0;
-  padding: 0.75rem 0.5rem;
-}
-
-.toggler-bars {
+.nav-icon {
   display: grid;
-  gap: 5px;
+  place-items: center;
+  width: 3.5rem;
+  height: 1.875rem;
+  border-radius: 50rem;
+  font-size: 1.05rem;
+  transition: background-color 0.3s, transform 0.3s var(--ease-out);
 
-  span {
-    width: 26px;
-    height: 2px;
-    border-radius: 2px;
-    background: #2b332a;
-    transition: transform 0.3s var(--ease-out), opacity 0.2s;
+  .main-nav-link:active & {
+    transform: scale(0.9);
   }
 
-  &.is-open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-  }
-
-  &.is-open span:nth-child(2) {
-    opacity: 0;
-  }
-
-  &.is-open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
+  .active & {
+    background: #dfe9dd;
   }
 }
 
-@media (max-width: 991.98px) {
-  .navbar-collapse.show {
-    animation: rise-in 0.3s var(--ease-out);
-    padding-bottom: 1rem;
+// Desktop: the same links become a row in the header.
+@media (min-width: 992px) {
+  .main-nav {
+    position: static;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    border: 0;
+    box-shadow: none;
   }
 
-  .nav-link::after {
-    display: none;
+  .main-nav-item {
+    flex: none;
+  }
+
+  .main-nav-link {
+    position: relative;
+    display: block;
+    height: auto;
+    padding: 0.5rem;
+    font-size: 1rem;
+    color: #2b332a;
+
+    &.active {
+      font-weight: 500;
+    }
+
+    &:focus-visible {
+      outline-offset: 3px;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0.2rem;
+      height: 2px;
+      background: var(--sage-green-dark);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-out);
+    }
+
+    &:hover::after,
+    &.active::after {
+      transform: scaleX(1);
+    }
   }
 }

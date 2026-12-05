@@ -30,11 +30,21 @@ $enable-smooth-scroll: false;
   --beige: #f5f3f0;
   --whatsapp: #128c7e;
   --header-height: 4.5rem;
+  // Height of the bottom tab bar shown below the lg breakpoint (0 on desktop).
+  --bottom-nav-height: 4rem;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
   overflow-x: hidden;
+  // Keeps the footer clear of the fixed bottom tab bar.
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 992px) {
+  :root {
+    --bottom-nav-height: 0rem;
+  }
 }
 
 // Visible keyboard focus everywhere.

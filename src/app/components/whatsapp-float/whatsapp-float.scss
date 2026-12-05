@@ -1,7 +1,7 @@
 .whatsapp-float {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.25rem;
+  bottom: calc(1.25rem + var(--bottom-nav-height) + env(safe-area-inset-bottom, 0px));
   z-index: 1020;
   display: grid;
   place-items: center;
