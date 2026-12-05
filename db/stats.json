@@ -1,22 +1,17 @@
 [
   {
-    "number": "15+",
-    "title": "Anos de Experiência",
-    "description": "Cuidando da saúde da comunidade"
-  },
-  {
     "number": "8",
-    "title": "Especialidades",
-    "description": "Áreas médicas especializadas"
+    "title": "Áreas de cuidado",
+    "description": "Da fisioterapia ao Yoga"
   },
   {
-    "number": "1000+",
-    "title": "Pacientes Atendidos",
-    "description": "Vidas transformadas"
+    "number": "2",
+    "title": "Aulas de grupo",
+    "description": "Pilates clínico e Yoga"
   },
   {
-    "number": "24/7",
-    "title": "Atendimento",
-    "description": "Emergências disponível sempre"
+    "number": "2026",
+    "title": "Ano de abertura",
+    "description": "Em Barroselas, Viana do Castelo"
   }
 ]

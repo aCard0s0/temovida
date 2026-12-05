@@ -9,8 +9,16 @@
     @for (area of areas(); track area.slug; let i = $index) {
       <li class="col-sm-6 col-lg-3" [appReveal]="(i % 4) * 90">
         <article class="card card-lift area-card h-100">
-          <div class="card-body d-flex flex-column p-4">
-            <span class="icon-badge mb-3"><i [class]="area.icon" aria-hidden="true"></i></span>
+          <div class="area-media">
+            @if (area.image; as image) {
+              <img [ngSrc]="image.src" [alt]="image.alt" fill sizes="(min-width: 992px) 20rem, (min-width: 576px) 45vw, 92vw"
+                   [style.object-position]="image.position">
+            } @else {
+              <span class="area-media-icon"><i [class]="area.icon" aria-hidden="true"></i></span>
+            }
+            <span class="icon-badge area-badge"><i [class]="area.icon" aria-hidden="true"></i></span>
+          </div>
+          <div class="card-body d-flex flex-column p-4 pt-5">
             <h3 class="h5 mb-2">{{ area.title }}</h3>
             <p class="text-body-secondary flex-grow-1">{{ area.description }}</p>
             <button type="button" class="btn btn-link area-more p-0 text-start stretched-link" (click)="open(area)">
@@ -24,62 +32,64 @@
   </ul>
 </div>
 
-<dialog #dialog class="area-dialog" aria-labelledby="area-dialog-title" (close)="selected.set(null)" (click)="onDialogClick($event)">
+<dialog #dialog class="area-dialog" [class.has-image]="selected()?.image" aria-labelledby="area-dialog-title"
+        (close)="selected.set(null)" (click)="onDialogClick($event)">
   @if (selected(); as area) {
-    <div class="area-dialog-body">
-      <header class="d-flex align-items-start gap-3 mb-4">
-        <span class="icon-badge"><i [class]="area.icon" aria-hidden="true"></i></span>
-        <div class="flex-grow-1">
-          <p class="eyebrow mb-1">Área clínica</p>
-          <h2 id="area-dialog-title" class="h3 mb-0">{{ area.title }}</h2>
+    <div class="area-dialog-grid">
+      @if (area.image; as image) {
+        <div class="area-dialog-media">
+          <img [ngSrc]="image.src" [alt]="image.alt" fill sizes="(min-width: 768px) 22rem, 100vw" [style.object-position]="image.position">
         </div>
-        <button type="button" class="btn-close" aria-label="Fechar" (click)="close()"></button>
-      </header>
-
-      <p>{{ area.fullDescription }}</p>
-
-      @if (area.services?.length) {
-        <h3 class="h6 mt-4">Serviços</h3>
-        <ul class="row row-cols-1 row-cols-md-2 g-2 list-unstyled">
-          @for (service of area.services; track service) {
-            <li class="col"><i class="fas fa-check text-primary me-2" aria-hidden="true"></i>{{ service }}</li>
-          }
-        </ul>
       }
+      <div class="area-dialog-body">
+        <header class="d-flex align-items-start gap-3 mb-4">
+          <span class="icon-badge"><i [class]="area.icon" aria-hidden="true"></i></span>
+          <div class="flex-grow-1">
+            <p class="eyebrow mb-1">Área clínica</p>
+            <h2 id="area-dialog-title" class="h3 mb-0">{{ area.title }}</h2>
+          </div>
+          <button type="button" class="btn-close" aria-label="Fechar" (click)="close()"></button>
+        </header>
 
-      @if (area.conditions?.length) {
-        <h3 class="h6 mt-4">Situações que acompanhamos</h3>
-        <ul class="d-flex flex-wrap gap-2 list-unstyled">
-          @for (condition of area.conditions; track condition) {
-            <li class="badge rounded-pill text-bg-light border fw-normal">{{ condition }}</li>
-          }
-        </ul>
-      }
-
-      @if (area.doctors?.length) {
-        <h3 class="h6 mt-4">Profissionais</h3>
-        <ul class="list-unstyled mb-0">
-          @for (doctor of area.doctors; track doctor.name) {
-            <li class="mb-1"><strong>{{ doctor.name }}</strong> — {{ doctor.title }}</li>
-          }
-        </ul>
-      }
-
-      <p class="small text-body-secondary mt-4">
-        A informação apresentada é de carácter geral e não dispensa a avaliação prévia por um profissional de saúde.
-      </p>
-
-      <footer class="d-flex flex-wrap gap-2 mt-4">
-        <button type="button" class="btn btn-primary px-4" (click)="book(area)">
-          <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>Marcar consulta
-        </button>
-        @if (whatsapp(); as url) {
-          <a class="btn btn-outline-primary px-4" [href]="url" target="_blank" rel="noopener">
-            <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp
-            <span class="visually-hidden">(abre numa nova janela)</span>
-          </a>
+        @for (paragraph of area.paragraphs; track $index) {
+          <p>{{ paragraph }}</p>
         }
-      </footer>
+
+        @if (area.items?.length) {
+          <h3 class="h6 mt-4 mb-3">{{ area.listTitle }}</h3>
+          <ul class="area-list list-unstyled">
+            @for (item of area.items; track item) {
+              <li><i class="fas fa-check" aria-hidden="true"></i>{{ item }}</li>
+            }
+          </ul>
+        }
+
+        @if (area.closing) {
+          <p class="area-closing">{{ area.closing }}</p>
+        }
+
+        <p class="small text-body-secondary mt-4">
+          A informação apresentada é de carácter geral e não dispensa a avaliação prévia por um profissional de saúde.
+        </p>
+
+        <footer class="d-flex flex-wrap align-items-center gap-2 mt-4">
+          <button type="button" class="btn btn-primary px-4" (click)="book(area)">
+            <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>Marcar consulta
+          </button>
+          @if (whatsapp(); as url) {
+            <a class="btn btn-outline-primary px-4" [href]="url" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp
+              <span class="visually-hidden">(abre numa nova janela)</span>
+            </a>
+          }
+          @if (area.post) {
+            <a class="area-post ms-sm-auto" [href]="area.post" target="_blank" rel="noopener">
+              <i class="fab fa-instagram me-1" aria-hidden="true"></i>Ver no Instagram
+              <span class="visually-hidden">(abre numa nova janela)</span>
+            </a>
+          }
+        </footer>
+      </div>
     </div>
   }
 </dialog>

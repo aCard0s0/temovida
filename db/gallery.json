@@ -1,50 +1,121 @@
 [
   {
+    "type": "image",
     "src": "assets/images/carousel/consultorio1.jpeg",
-    "alt": "Instalações Modernas",
-    "title": "Instalações Modernas",
-    "description": "Equipamentos de última geração para seu cuidado"
+    "alt": "Sala de movimento da Temovida, com uma fisioterapeuta a acompanhar uma grávida sentada numa bola de exercício",
+    "title": "Sala de movimento",
+    "description": "Espaço amplo para exercício terapêutico e aulas"
   },
   {
+    "type": "video",
+    "poster": "assets/images/social/inauguracao.jpg",
+    "alt": "Duas pessoas sorridentes à entrada da Temovida no dia da inauguração",
+    "title": "A inauguração da Temovida",
+    "description": "Veja o vídeo no Instagram",
+    "link": "https://www.instagram.com/te.mo.vida/reel/DbLTFT5N74L/",
+    "source": "instagram"
+  },
+  {
+    "type": "image",
     "src": "assets/images/carousel/consultorio2.jpeg",
-    "alt": "Equipa Especializada",
-    "title": "Equipa Especializada",
-    "description": "Profissionais qualificados e experientes"
+    "alt": "Sala de movimento com parede de espelhos e uma pessoa a fazer um exercício no tapete",
+    "title": "Pilates clínico e Yoga",
+    "description": "Aulas em pequenos grupos, ao seu ritmo"
   },
   {
+    "type": "image",
+    "src": "assets/images/social/pilates.jpg",
+    "alt": "Publicação da Temovida: 4 razões para começares a fazer Pilates clínico",
+    "title": "Pilates clínico",
+    "description": "Pequenos movimentos, grandes benefícios",
+    "link": "https://www.instagram.com/te.mo.vida/p/DgNA7UHkc4N/",
+    "source": "instagram"
+  },
+  {
+    "type": "image",
     "src": "assets/images/carousel/consultorio3.jpeg",
-    "alt": "Tecnologia Avançada",
-    "title": "Tecnologia Avançada",
-    "description": "Diagnósticos precisos com tecnologia de ponta"
+    "alt": "Receção da Temovida, com balcão claro e uma rececionista",
+    "title": "Receção",
+    "description": "Um acolhimento próximo desde o primeiro momento"
   },
   {
+    "type": "video",
+    "poster": "assets/images/social/bianca.jpg",
+    "alt": "A fisioterapeuta Bianca em frente ao logótipo iluminado da Temovida",
+    "title": "Bem-vinda, Bianca",
+    "description": "Conheça a nova fisioterapeuta da equipa no Instagram",
+    "link": "https://www.instagram.com/te.mo.vida/reel/DfXT2ZSNMNW/",
+    "source": "instagram"
+  },
+  {
+    "type": "image",
     "src": "assets/images/carousel/consultorio4.jpeg",
-    "alt": "Cuidado Personalizado",
-    "title": "Cuidado Personalizado",
-    "description": "Atendimento humanizado focado em você"
+    "alt": "Sala de espera com cadeiras verdes, quadros na parede e o logótipo da Temovida iluminado",
+    "title": "Sala de espera",
+    "description": "Um ambiente calmo para começar a sua consulta"
   },
   {
-    "src": "assets/images/carousel/consultorio5.jpeg",
-    "alt": "Consultas Especializadas",
-    "title": "Consultas Especializadas",
-    "description": "Especialistas em diversas áreas médicas"
+    "type": "image",
+    "src": "assets/images/social/ecografo.jpg",
+    "alt": "Publicação da Temovida sobre o ecógrafo: orientação na colocação de agulhas, biofeedback muscular, avaliação do pavimento pélvico e da diástase abdominal",
+    "title": "Ecógrafo",
+    "description": "Avaliação mais detalhada e intervenção mais precisa",
+    "link": "https://www.instagram.com/te.mo.vida/p/DgcdDSBNGct/",
+    "source": "instagram"
   },
   {
+    "type": "image",
     "src": "assets/images/carousel/consultorio6.jpeg",
-    "alt": "Tecnologia Avançada",
-    "title": "Tecnologia Avançada",
-    "description": "Diagnósticos precisos com tecnologia de ponta"
+    "alt": "Gabinete de fisioterapia com marquesa, onde uma fisioterapeuta conversa com uma utente",
+    "title": "Gabinetes de tratamento",
+    "description": "Privacidade e atenção individual"
   },
   {
+    "type": "image",
+    "src": "assets/images/social/diatermia.jpg",
+    "alt": "Publicação da Temovida sobre os benefícios da diatermia: aumento da circulação local, alívio da dor e relaxamento muscular",
+    "title": "Diatermia",
+    "description": "Um complemento ao tratamento de fisioterapia",
+    "link": "https://www.instagram.com/te.mo.vida/p/DgFnk6yRVxL/",
+    "source": "instagram"
+  },
+  {
+    "type": "image",
     "src": "assets/images/carousel/consultorio7.jpeg",
-    "alt": "Cuidado Personalizado",
-    "title": "Cuidado Personalizado",
-    "description": "Atendimento humanizado focado em você"
+    "alt": "Gabinete de fisioterapia onde uma fisioterapeuta trata uma utente deitada na marquesa",
+    "title": "Fisioterapia",
+    "description": "Tratamento centrado na causa dos sintomas"
   },
   {
+    "type": "image",
+    "src": "assets/images/social/dor.jpg",
+    "alt": "Publicação da Temovida: não precisa de conviver com a dor, procure um dos nossos fisioterapeutas",
+    "title": "Não se habitue à dor",
+    "description": "Marque a sua avaliação",
+    "link": "https://www.instagram.com/te.mo.vida/p/DgiDN9qN500/",
+    "source": "instagram"
+  },
+  {
+    "type": "image",
     "src": "assets/images/carousel/consultorio8.jpeg",
-    "alt": "Consultas Especializadas",
-    "title": "Consultas Especializadas",
-    "description": "Especialistas em diversas áreas médicas"
+    "alt": "Gabinete de avaliação onde uma fisioterapeuta observa a postura de uma utente junto a um modelo da coluna",
+    "title": "Avaliação",
+    "description": "Perceber a origem das queixas antes de tratar"
+  },
+  {
+    "type": "image",
+    "src": "assets/images/social/yoga.jpg",
+    "alt": "Ilustração de uma pessoa em posição de meditação, com a palavra Yoga",
+    "title": "Yoga",
+    "description": "Movimento, respiração e concentração",
+    "link": "https://www.instagram.com/te.mo.vida/p/Dfhu6wIEQar/",
+    "source": "instagram"
+  },
+  {
+    "type": "image",
+    "src": "assets/images/carousel/consultorio5.jpeg",
+    "alt": "Gabinete com secretária, computador e modelo anatómico da coluna",
+    "title": "Gabinete de consulta",
+    "description": "Onde começa o seu plano personalizado"
   }
 ]

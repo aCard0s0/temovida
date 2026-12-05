@@ -1,3 +1,4 @@
+import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { ClinicalArea, Content, UiState, whatsappUrl } from '../../core/content';
@@ -5,7 +6,7 @@ import { Reveal } from '../../core/reveal';
 
 @Component({
   selector: 'app-clinical-areas',
-  imports: [Reveal],
+  imports: [Reveal, NgOptimizedImage],
   templateUrl: './clinical-areas.html',
   styleUrl: './clinical-areas.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

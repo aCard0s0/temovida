@@ -20,28 +20,38 @@ export interface Stat {
   description: string;
 }
 
-export interface Practitioner {
-  name: string;
-  title: string;
-  experience?: number;
-  specializations?: string[];
-}
-
 export interface ClinicalArea {
   slug: string;
   title: string;
   description: string;
   icon: string;
-  fullDescription: string;
-  services?: string[];
-  conditions?: string[];
-  doctors?: Practitioner[];
-  featured?: boolean;
+  /** Photo for the card and the details dialog; `position` is a CSS object-position for the crop. */
+  image?: ImageRef & { position?: string };
+  paragraphs: string[];
+  /** Heading and entries of the bullet list, e.g. "Em que situações pode ajudar?". */
+  listTitle?: string;
+  items?: string[];
+  closing?: string;
+  /** Original social media post about this area. */
+  post?: string;
 }
 
-export interface GalleryImage extends ImageRef {
+/**
+ * One slide of the gallery carousel.
+ * - `image`: `src` is the picture.
+ * - `video` with `src`: plays inline (`poster` is the still shown before playing).
+ * - `video` without `src`: shows the `poster` and opens `link` (e.g. an Instagram reel).
+ */
+export interface GalleryItem {
+  type: 'image' | 'video';
+  src?: string;
+  poster?: string;
+  alt: string;
   title?: string;
   description?: string;
+  /** External page for this item, such as the original social media post. */
+  link?: string;
+  source?: 'instagram' | 'facebook';
 }
 
 export interface TeamMember {
@@ -122,7 +132,7 @@ export class Content {
   readonly site = one<Site>('site');
   readonly stats = list<Stat>('stats');
   readonly areas = list<ClinicalArea>('clinical-areas');
-  readonly gallery = list<GalleryImage>('gallery');
+  readonly gallery = list<GalleryItem>('gallery');
   readonly team = list<TeamMember>('team');
   readonly contact = one<ContactInfo>('contact-info');
   readonly social = list<SocialLink>('social-media');

@@ -1,11 +1,44 @@
-.area-card .icon-badge {
-  transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-out);
+.area-card {
+  overflow: hidden;
 }
 
-.area-card:hover .icon-badge {
-  background: var(--sage-green-dark);
-  color: #fff;
-  transform: scale(1.08) rotate(-4deg);
+.area-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, var(--sage-tint), #dfe8dd);
+
+  img {
+    object-fit: cover;
+    transition: transform 0.8s var(--ease-out);
+  }
+
+  .area-card:hover & img {
+    transform: scale(1.06);
+  }
+}
+
+.area-media-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  color: rgba(74, 102, 70, 0.35);
+}
+
+.area-badge {
+  position: absolute;
+  left: 1.5rem;
+  bottom: -1.5rem;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(43, 51, 42, 0.14);
+  transition: background-color 0.3s, color 0.3s, transform 0.4s var(--ease-out);
+
+  .area-card:hover & {
+    background: var(--sage-green-dark);
+    color: #fff;
+    transform: scale(1.08) rotate(-4deg);
+  }
 }
 
 .area-more {
@@ -29,14 +62,67 @@
   border-radius: 1.25rem;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
 
+  &.has-image {
+    width: min(60rem, calc(100vw - 2rem));
+  }
+
   &::backdrop {
     background: rgba(31, 41, 30, 0.55);
     backdrop-filter: blur(3px);
   }
 }
 
+.area-dialog-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--sage-tint);
+
+  img {
+    object-fit: cover;
+  }
+}
+
 .area-dialog-body {
   padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+@media (min-width: 768px) {
+  .has-image .area-dialog-grid {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .area-dialog-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}
+
+.area-list {
+  display: grid;
+  gap: 0.5rem;
+
+  li {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  i {
+    margin-top: 0.3rem;
+    color: var(--sage-green-dark);
+  }
+}
+
+.area-closing {
+  margin-top: 1.25rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--sage-green);
+  font-style: italic;
+}
+
+.area-post {
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: no-preference) {

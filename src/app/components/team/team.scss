@@ -10,6 +10,7 @@
 
   img {
     object-fit: cover;
+    object-position: center 55%;
     transition: transform 0.8s var(--ease-out);
   }
 
