@@ -12,6 +12,7 @@ import { Content, whatsappUrl } from '../../core/content';
 })
 export class Hero {
   private readonly content = inject(Content);
+  protected readonly t = this.content.ui;
   protected readonly site = this.content.site;
   protected readonly whatsapp = computed(() => {
     const contact = this.content.contact();

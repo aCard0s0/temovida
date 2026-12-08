@@ -1,0 +1,197 @@
+{
+  "common": {
+    "skipToContent": "Saltar para o conteúdo",
+    "book": "Marcar consulta",
+    "newWindow": "(abre numa nova janela)",
+    "learnMore": "Saiba mais na",
+    "privacyPolicy": "Política de Privacidade",
+    "cookiePolicy": "Política de Cookies",
+    "whatsapp": "WhatsApp"
+  },
+  "pages": {
+    "home": {
+      "title": "Temovida — Fisioterapia e bem-estar em Barroselas"
+    },
+    "privacy": {
+      "title": "Política de Privacidade — Temovida",
+      "description": "Como a Temovida recolhe, utiliza e protege os seus dados pessoais."
+    },
+    "cookies": {
+      "title": "Política de Cookies — Temovida",
+      "description": "Que cookies e serviços de terceiros são utilizados no sítio da Temovida."
+    },
+    "terms": {
+      "title": "Aviso Legal e Termos de Utilização — Temovida",
+      "description": "Identificação do prestador, termos de utilização e resolução de litígios."
+    },
+    "notFound": {
+      "title": "Página não encontrada — Temovida"
+    }
+  },
+  "header": {
+    "navLabel": "Navegação principal",
+    "bookShort": "Marcar",
+    "bookRest": "consulta",
+    "links": [
+      { "id": "inicio", "label": "Início", "short": "Início", "icon": "fa-house", "mobileOnly": true },
+      { "id": "areas", "label": "Áreas clínicas", "short": "Áreas", "icon": "fa-spa", "mobileOnly": false },
+      { "id": "espaco", "label": "O espaço", "short": "Espaço", "icon": "fa-images", "mobileOnly": false },
+      { "id": "equipa", "label": "Equipa", "short": "Equipa", "icon": "fa-user-group", "mobileOnly": false },
+      { "id": "contactos", "label": "Contactos", "short": "Contactos", "icon": "fa-location-dot", "mobileOnly": false }
+    ]
+  },
+  "home": {
+    "sections": {
+      "hero": "Apresentação",
+      "areas": "Áreas clínicas",
+      "space": "O espaço",
+      "team": "Equipa",
+      "contact": "Contactos"
+    }
+  },
+  "hero": {
+    "areas": "Conhecer as áreas",
+    "whatsapp": "Prefere falar connosco? Envie-nos uma mensagem no WhatsApp"
+  },
+  "stats": {
+    "heading": "A Temovida em números"
+  },
+  "areas": {
+    "eyebrow": "O que fazemos",
+    "title": "Áreas clínicas",
+    "lead": "Cuidados especializados, com um plano pensado para cada pessoa.",
+    "more": "Saber mais",
+    "moreAbout": "sobre {area}",
+    "dialogEyebrow": "Área clínica",
+    "close": "Fechar",
+    "disclaimer": "A informação apresentada é de carácter geral e não dispensa a avaliação prévia por um profissional de saúde.",
+    "instagram": "Ver no Instagram",
+    "whatsappMessage": "Olá! Gostaria de marcar uma consulta de {area}."
+  },
+  "gallery": {
+    "eyebrow": "O espaço e o dia a dia",
+    "title": "Um lugar pensado para o seu bem-estar",
+    "previous": "Anteriores",
+    "next": "Seguintes",
+    "trackLabel": "Galeria de imagens e vídeos da Temovida",
+    "viewVideo": "ver o vídeo",
+    "viewPost": "ver a publicação",
+    "onSource": "no {source}",
+    "sources": {
+      "instagram": "Instagram",
+      "facebook": "Facebook"
+    }
+  },
+  "team": {
+    "eyebrow": "Quem cuida de si",
+    "title": "A nossa equipa",
+    "lead": "Profissionais qualificados e dedicados ao seu bem-estar.",
+    "photoAlt": "Fotografia de {name}",
+    "licence": "Cédula profissional n.º {id}"
+  },
+  "reviews": {
+    "eyebrow": "Avaliações",
+    "title": "O que dizem de nós",
+    "lead": "Opiniões de quem já nos visitou, publicadas no Google.",
+    "consent": "As avaliações são carregadas a partir do Google. Ao aceitar, o seu endereço IP é transmitido à Google, que pode instalar cookies no seu dispositivo, e passamos a mostrar os conteúdos da Google neste sítio.",
+    "accept": "Aceitar e mostrar avaliações",
+    "viewOnGoogle": "Ver no Google",
+    "loading": "A carregar as avaliações…",
+    "stars": "{rating} em 5 estrelas",
+    "countOne": "{count} avaliação no Google",
+    "countMany": "{count} avaliações no Google",
+    "authorNewWindow": "(abre o perfil no Google numa nova janela)",
+    "unavailable": "Ainda não é possível mostrar aqui as avaliações. Pode consultá-las ou deixar a sua diretamente no Google.",
+    "viewAll": "Ver todas no Google",
+    "write": "Deixar uma avaliação",
+    "writeNewWindow": "(abre o Google numa nova janela)"
+  },
+  "contact": {
+    "eyebrow": "Contactos",
+    "title": "Marque a sua consulta",
+    "lead": "Diga-nos como podemos ajudar. Respondemos com a maior brevidade possível.",
+    "whereTitle": "Onde estamos",
+    "address": "Morada",
+    "addressNewWindow": "(abre o mapa numa nova janela)",
+    "phone": "Telefone",
+    "email": "Email",
+    "hoursTitle": "Horário",
+    "weekdays": "Segunda a sexta",
+    "saturday": "Sábado",
+    "sunday": "Domingo e feriados",
+    "followTitle": "Siga-nos",
+    "form": {
+      "title": "Pedido de marcação",
+      "requiredBefore": "Os campos assinalados com",
+      "asterisk": "asterisco",
+      "requiredAfter": "são obrigatórios.",
+      "optional": "(opcional)",
+      "name": "Nome",
+      "nameError": "Indique o seu nome.",
+      "email": "Email",
+      "emailError": "Indique um endereço de email válido.",
+      "phone": "Telefone",
+      "phoneError": "Indique um número de telefone válido, por exemplo 912 345 678.",
+      "area": "Área",
+      "areaEmpty": "Ainda não sei",
+      "date": "Data preferida",
+      "time": "Período preferido",
+      "timeEmpty": "Sem preferência",
+      "timeSlots": ["Manhã", "Início da tarde", "Fim da tarde"],
+      "message": "Mensagem",
+      "messageHelp": "Descreva brevemente o que pretende. Evite partilhar aqui informação clínica detalhada — falaremos disso na consulta.",
+      "messageError": "Escreva a sua mensagem (máximo de 1500 caracteres).",
+      "consentBefore": "Li a",
+      "consentAfter": "e consinto que a Temovida trate os dados que indiquei, incluindo eventuais dados de saúde que eu refira na mensagem, para responder a este pedido de marcação.",
+      "consentError": "Para enviar o pedido precisamos do seu consentimento.",
+      "submit": "Enviar pedido",
+      "sent": "Abrimos o seu programa de email com o pedido já preenchido — envie a mensagem para concluir. Se nada aconteceu, contacte-nos por telefone ou WhatsApp.",
+      "invalid": "Verifique os campos assinalados antes de enviar.",
+      "mailSubject": "Pedido de marcação"
+    },
+    "map": {
+      "title": "Mapa com a localização da Temovida",
+      "consent": "O mapa é disponibilizado pelo Google Maps. Ao aceitar, o seu endereço IP é transmitido à Google, que pode instalar cookies no seu dispositivo, e passamos a mostrar os conteúdos da Google neste sítio.",
+      "accept": "Aceitar e carregar mapa",
+      "directions": "Como chegar",
+      "directionsNewWindow": "(abre o Google Maps numa nova janela)"
+    }
+  },
+  "cookieBanner": {
+    "title": "Cookies e conteúdos da Google",
+    "text": "Este sítio usa apenas um cookie necessário, que guarda esta escolha. Com a sua autorização, carregamos também o mapa do Google Maps e as avaliações do Google: o seu endereço IP é transmitido à Google, que pode instalar cookies no seu dispositivo.",
+    "decline": "Recusar",
+    "accept": "Aceitar"
+  },
+  "whatsappFloat": {
+    "label": "Falar connosco no WhatsApp"
+  },
+  "footer": {
+    "contactsTitle": "Contactos",
+    "legalTitle": "Informação legal",
+    "cookiePreferences": "Preferências de cookies",
+    "terms": "Aviso Legal e Resolução de Litígios",
+    "rights": "© {year} {name}. Todos os direitos reservados.",
+    "identification": {
+      "nipc": "NIPC",
+      "registeredOffice": "Sede",
+      "commercialRegistry": "Registo comercial",
+      "shareCapital": "Capital social",
+      "ersRegistration": "Registo ERS n.º",
+      "ersLicence": "Licença de funcionamento ERS n.º",
+      "clinicalDirector": "Direção clínica"
+    }
+  },
+  "legalPage": {
+    "breadcrumbLabel": "Localização",
+    "home": "Início",
+    "updated": "Última atualização:",
+    "missing": "[a preencher]"
+  },
+  "notFound": {
+    "eyebrow": "Erro 404",
+    "title": "Página não encontrada",
+    "lead": "A página que procura não existe ou foi movida.",
+    "back": "Voltar ao início"
+  }
+}

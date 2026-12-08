@@ -1,15 +1,16 @@
 import { DOCUMENT } from '@angular/common';
 import { effect, inject, Injectable } from '@angular/core';
-import { Meta } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { Content } from './content';
 
-/** Keeps per-page meta description, canonical URL and structured data in sync. */
+/** Keeps the per-page title, meta description, canonical URL and structured data in sync. */
 @Injectable({ providedIn: 'root' })
 export class Seo {
   private readonly document = inject(DOCUMENT);
   private readonly meta = inject(Meta);
+  private readonly title = inject(Title);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly content = inject(Content);
@@ -18,7 +19,7 @@ export class Seo {
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.updatePage());
 
     effect(() => {
-      if (this.content.site() && this.content.contact()) {
+      if (this.content.ui() && this.content.site() && this.content.contact()) {
         this.updatePage();
         this.writeStructuredData();
       }
@@ -31,7 +32,12 @@ export class Seo {
       route = route.firstChild;
     }
     const site = this.content.site();
-    const description: string | undefined = route.snapshot.data['description'] ?? site?.description;
+    const pages: Record<string, { title: string; description?: string }> | undefined = this.content.ui()?.pages;
+    const page = pages?.[route.snapshot.data['page']];
+    if (page) {
+      this.title.setTitle(page.title);
+    }
+    const description = page?.description ?? site?.description;
     if (description) {
       this.meta.updateTag({ name: 'description', content: description });
       this.meta.updateTag({ property: 'og:description', content: description });

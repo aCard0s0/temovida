@@ -1,3 +1,4 @@
+@if (t(); as t) {
 <footer class="site-footer">
   <div class="container">
     <div class="row g-4 g-lg-5">
@@ -21,7 +22,7 @@
       </div>
 
       <div class="col-sm-6 col-lg-4">
-        <h2 class="footer-heading">Contactos</h2>
+        <h2 class="footer-heading">{{ t.footer.contactsTitle }}</h2>
         @if (contact(); as contact) {
           <address class="small mb-0">
             <p class="mb-2">{{ contact.address }}</p>
@@ -32,22 +33,22 @@
       </div>
 
       <div class="col-sm-6 col-lg-4">
-        <h2 class="footer-heading">Informação legal</h2>
+        <h2 class="footer-heading">{{ t.footer.legalTitle }}</h2>
         <ul class="list-unstyled small d-grid gap-2 mb-0">
-          <li><a routerLink="/politica-de-privacidade">Política de Privacidade</a></li>
-          <li><a routerLink="/politica-de-cookies">Política de Cookies</a></li>
-          <li><button type="button" class="footer-button" (click)="consent.bannerOpen.set(true)">Preferências de cookies</button></li>
-          <li><a routerLink="/aviso-legal">Aviso Legal e Resolução de Litígios</a></li>
+          <li><a routerLink="/politica-de-privacidade">{{ t.common.privacyPolicy }}</a></li>
+          <li><a routerLink="/politica-de-cookies">{{ t.common.cookiePolicy }}</a></li>
+          <li><button type="button" class="footer-button" (click)="consent.bannerOpen.set(true)">{{ t.footer.cookiePreferences }}</button></li>
+          <li><a routerLink="/aviso-legal">{{ t.footer.terms }}</a></li>
           @if (legal(); as legal) {
             <li>
               <a [href]="legal.regulator.url" target="_blank" rel="noopener">
-                {{ legal.regulator.label }}<span class="visually-hidden"> (abre numa nova janela)</span>
+                {{ legal.regulator.label }}<span class="visually-hidden"> {{ t.common.newWindow }}</span>
               </a>
             </li>
             <li class="mt-2">
               <a class="complaints-book" [href]="legal.complaintsBook.url" target="_blank" rel="noopener">
                 <i class="fas fa-book-open" aria-hidden="true"></i>
-                {{ legal.complaintsBook.label }}<span class="visually-hidden"> (abre numa nova janela)</span>
+                {{ legal.complaintsBook.label }}<span class="visually-hidden"> {{ t.common.newWindow }}</span>
               </a>
             </li>
           }
@@ -55,6 +56,7 @@
       </div>
     </div>
 
-    <p class="footer-bottom small mb-0">© {{ year }} {{ legal()?.companyName ?? site()?.name }}. Todos os direitos reservados.</p>
+    <p class="footer-bottom small mb-0">{{ t.footer.rights | fill: { year, name: legal()?.companyName ?? site()?.name ?? '' } }}</p>
   </div>
 </footer>
+}

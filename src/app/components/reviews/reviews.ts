@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { Consent } from '../../core/consent';
 import { Content } from '../../core/content';
+import { Fill } from '../../core/fill';
 import { Reveal } from '../../core/reveal';
 
 /** The parts of a Places API (New) "Place Details" response used here. */
@@ -29,14 +30,16 @@ export interface GoogleReview {
  */
 @Component({
   selector: 'app-reviews',
-  imports: [RouterLink, Reveal],
+  imports: [RouterLink, Reveal, Fill],
   templateUrl: './reviews.html',
   styleUrl: './reviews.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Reviews {
   protected readonly consent = inject(Consent);
-  private readonly contact = inject(Content).contact;
+  private readonly content = inject(Content);
+  private readonly contact = this.content.contact;
+  protected readonly t = this.content.ui;
 
   protected readonly config = computed(() => {
     const google = this.contact()?.google;

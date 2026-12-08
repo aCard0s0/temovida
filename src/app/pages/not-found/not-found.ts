@@ -1,17 +1,22 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Content } from '../../core/content';
 
 @Component({
   selector: 'app-not-found',
   imports: [RouterLink],
   template: `
-    <div class="container section text-center">
-      <p class="eyebrow">Erro 404</p>
-      <h1 class="section-title">Página não encontrada</h1>
-      <p class="section-lead mx-auto mb-4">A página que procura não existe ou foi movida.</p>
-      <a class="btn btn-primary btn-lg px-4" routerLink="/">Voltar ao início</a>
-    </div>
+    @if (t(); as t) {
+      <div class="container section text-center">
+        <p class="eyebrow">{{ t.notFound.eyebrow }}</p>
+        <h1 class="section-title">{{ t.notFound.title }}</h1>
+        <p class="section-lead mx-auto mb-4">{{ t.notFound.lead }}</p>
+        <a class="btn btn-primary btn-lg px-4" routerLink="/">{{ t.notFound.back }}</a>
+      </div>
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NotFound {}
+export class NotFound {
+  protected readonly t = inject(Content).ui;
+}

@@ -7,7 +7,7 @@ import { Content, whatsappUrl } from '../../core/content';
     @if (url(); as url) {
       <a class="whatsapp-float" [href]="url" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp" aria-hidden="true"></i>
-        <span class="visually-hidden">Falar connosco no WhatsApp (abre numa nova janela)</span>
+        <span class="visually-hidden">{{ t()?.whatsappFloat?.label }} {{ t()?.common?.newWindow }}</span>
       </a>
     }
   `,
@@ -15,7 +15,9 @@ import { Content, whatsappUrl } from '../../core/content';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class WhatsappFloat {
-  private readonly contact = inject(Content).contact;
+  private readonly content = inject(Content);
+  private readonly contact = this.content.contact;
+  protected readonly t = this.content.ui;
   protected readonly url = computed(() => {
     const contact = this.contact();
     return contact ? whatsappUrl(contact.whatsapp, contact.whatsappMessage) : null;

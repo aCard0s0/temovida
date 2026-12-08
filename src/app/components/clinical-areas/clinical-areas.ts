@@ -1,12 +1,13 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
-import { ClinicalArea, Content, UiState, whatsappUrl } from '../../core/content';
+import { ClinicalArea, Content, fill, UiState, whatsappUrl } from '../../core/content';
+import { Fill } from '../../core/fill';
 import { Reveal } from '../../core/reveal';
 
 @Component({
   selector: 'app-clinical-areas',
-  imports: [Reveal, NgOptimizedImage],
+  imports: [Reveal, NgOptimizedImage, Fill],
   templateUrl: './clinical-areas.html',
   styleUrl: './clinical-areas.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -17,15 +18,15 @@ export class ClinicalAreas {
   private readonly router = inject(Router);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
+  protected readonly t = this.content.ui;
   protected readonly areas = this.content.areas;
   protected readonly selected = signal<ClinicalArea | null>(null);
 
   protected readonly whatsapp = computed(() => {
     const contact = this.content.contact();
     const area = this.selected();
-    return contact && area
-      ? whatsappUrl(contact.whatsapp, `Olá! Gostaria de marcar uma consulta de ${area.title}.`)
-      : null;
+    const t = this.t();
+    return contact && area && t ? whatsappUrl(contact.whatsapp, fill(t.areas.whatsappMessage, { area: area.title })) : null;
   });
 
   protected open(area: ClinicalArea): void {

@@ -1,9 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Content, LegalDocument, LegalPages, one } from '../../core/content';
-
-const MISSING = '[a preencher]';
+import { Content, fill, LegalDocument, LegalPages, one } from '../../core/content';
 
 @Component({
   selector: 'app-legal-page',
@@ -18,6 +16,7 @@ export class LegalPage {
 
   private readonly content = inject(Content);
   private readonly pages = one<LegalPages>('legal-pages');
+  protected readonly t = this.content.ui;
   protected readonly legal = this.content.legal;
 
   /** Values available as `{token}` placeholders inside the legal texts. */
@@ -25,8 +24,9 @@ export class LegalPage {
     const legal = this.legal();
     const contact = this.content.contact();
     const site = this.content.site();
+    const MISSING = this.t()?.legalPage.missing ?? '';
     return {
-      entidade: legal?.companyName ?? site?.name ?? 'Temovida',
+      entidade: legal?.companyName ?? site?.name ?? MISSING,
       nipc: legal?.nipc ?? MISSING,
       sede: legal?.registeredOffice ?? contact?.address ?? MISSING,
       registo: legal?.commercialRegistry ?? MISSING,
@@ -48,14 +48,14 @@ export class LegalPage {
       return undefined;
     }
     const tokens = this.tokens();
-    const fill = (text: string) => text.replace(/\{(\w+)\}/g, (match, key: string) => tokens[key] ?? match);
+    const fillTokens = (text: string) => fill(text, tokens);
     return {
       title: doc.title,
-      intro: fill(doc.intro),
+      intro: fillTokens(doc.intro),
       sections: doc.sections.map((s) => ({
         heading: s.heading,
-        paragraphs: s.paragraphs?.map(fill),
-        items: s.items?.map(fill),
+        paragraphs: s.paragraphs?.map(fillTokens),
+        items: s.items?.map(fillTokens),
       })),
     };
   });

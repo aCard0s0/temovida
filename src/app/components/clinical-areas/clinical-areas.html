@@ -1,8 +1,8 @@
 <div class="container">
   <div class="text-center mx-auto mb-5" appReveal>
-    <p class="eyebrow">O que fazemos</p>
-    <h2 class="section-title">Áreas clínicas</h2>
-    <p class="section-lead mx-auto">Cuidados especializados, com um plano pensado para cada pessoa.</p>
+    <p class="eyebrow">{{ t()?.areas?.eyebrow }}</p>
+    <h2 class="section-title">{{ t()?.areas?.title }}</h2>
+    <p class="section-lead mx-auto">{{ t()?.areas?.lead }}</p>
   </div>
 
   <ul class="row g-4 list-unstyled mb-0">
@@ -22,7 +22,7 @@
             <h3 class="h5 mb-2">{{ area.title }}</h3>
             <p class="text-body-secondary flex-grow-1">{{ area.description }}</p>
             <button type="button" class="btn btn-link area-more p-0 text-start stretched-link" (click)="open(area)">
-              Saber mais<span class="visually-hidden"> sobre {{ area.title }}</span>
+              {{ t()?.areas?.more }}<span class="visually-hidden"> {{ t()?.areas?.moreAbout ?? '' | fill: { area: area.title } }}</span>
               <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
             </button>
           </div>
@@ -45,10 +45,10 @@
         <header class="d-flex align-items-start gap-3 mb-4">
           <span class="icon-badge"><i [class]="area.icon" aria-hidden="true"></i></span>
           <div class="flex-grow-1">
-            <p class="eyebrow mb-1">Área clínica</p>
+            <p class="eyebrow mb-1">{{ t()?.areas?.dialogEyebrow }}</p>
             <h2 id="area-dialog-title" class="h3 mb-0">{{ area.title }}</h2>
           </div>
-          <button type="button" class="btn-close" aria-label="Fechar" (click)="close()"></button>
+          <button type="button" class="btn-close" [attr.aria-label]="t()?.areas?.close" (click)="close()"></button>
         </header>
 
         @for (paragraph of area.paragraphs; track $index) {
@@ -69,23 +69,23 @@
         }
 
         <p class="small text-body-secondary mt-4">
-          A informação apresentada é de carácter geral e não dispensa a avaliação prévia por um profissional de saúde.
+          {{ t()?.areas?.disclaimer }}
         </p>
 
         <footer class="d-flex flex-wrap align-items-center gap-2 mt-4">
           <button type="button" class="btn btn-primary px-4" (click)="book(area)">
-            <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>Marcar consulta
+            <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>{{ t()?.common?.book }}
           </button>
           @if (whatsapp(); as url) {
             <a class="btn btn-outline-primary px-4" [href]="url" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>WhatsApp
-              <span class="visually-hidden">(abre numa nova janela)</span>
+              <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>{{ t()?.common?.whatsapp }}
+              <span class="visually-hidden">{{ t()?.common?.newWindow }}</span>
             </a>
           }
           @if (area.post) {
             <a class="area-post ms-sm-auto" [href]="area.post" target="_blank" rel="noopener">
-              <i class="fab fa-instagram me-1" aria-hidden="true"></i>Ver no Instagram
-              <span class="visually-hidden">(abre numa nova janela)</span>
+              <i class="fab fa-instagram me-1" aria-hidden="true"></i>{{ t()?.areas?.instagram }}
+              <span class="visually-hidden">{{ t()?.common?.newWindow }}</span>
             </a>
           }
         </footer>

@@ -1,8 +1,8 @@
 <div class="container">
   <div class="text-center mx-auto mb-5" appReveal>
-    <p class="eyebrow">Quem cuida de si</p>
-    <h2 class="section-title">A nossa equipa</h2>
-    <p class="section-lead mx-auto">Profissionais qualificados e dedicados ao seu bem-estar.</p>
+    <p class="eyebrow">{{ t()?.team?.eyebrow }}</p>
+    <h2 class="section-title">{{ t()?.team?.title }}</h2>
+    <p class="section-lead mx-auto">{{ t()?.team?.lead }}</p>
   </div>
 
   <ul class="row g-4 justify-content-center list-unstyled mb-0">
@@ -10,7 +10,7 @@
       <li class="col-sm-6 col-lg-4" [appReveal]="i * 120">
         <article class="card card-lift team-card h-100">
           <div class="team-photo">
-            <img [ngSrc]="member.image" [alt]="'Fotografia de ' + member.name" fill sizes="(min-width: 992px) 26rem, 90vw">
+            <img [ngSrc]="member.image" [alt]="t()?.team?.photoAlt ?? '' | fill: { name: member.name }" fill sizes="(min-width: 992px) 26rem, 90vw">
           </div>
           <div class="card-body p-4 text-center">
             <h3 class="h5 mb-1">{{ member.name }}</h3>
@@ -18,7 +18,7 @@
             <p class="text-body-secondary mb-0">{{ member.description }}</p>
             @if (member.professionalId) {
               <p class="small text-body-secondary mt-2 mb-0">
-                Cédula profissional n.º {{ member.professionalId }}@if (member.professionalBody) {
+                {{ t()?.team?.licence ?? '' | fill: { id: member.professionalId } }}@if (member.professionalBody) {
                   — {{ member.professionalBody }}
                 }
               </p>

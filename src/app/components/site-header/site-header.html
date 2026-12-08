@@ -1,12 +1,12 @@
 <header class="site-header" [class.is-scrolled]="scrolled()">
-  <nav class="navbar container flex-nowrap" aria-label="Navegação principal">
+  <nav class="navbar container flex-nowrap" [attr.aria-label]="t()?.header?.navLabel">
     <a class="navbar-brand d-flex align-items-center gap-2 me-0" routerLink="/" fragment="inicio">
       <img ngSrc="assets/images/temovida-menu-logo.png" width="446" height="378" alt="" class="brand-logo" priority>
-      <span class="brand-name">Temovida</span>
+      <span class="brand-name">{{ site()?.name }}</span>
     </a>
 
     <ul class="main-nav list-unstyled mb-0">
-      @for (link of links; track link.id) {
+      @for (link of t()?.header?.links; track link.id) {
         <li class="main-nav-item" [class.d-lg-none]="link.mobileOnly">
           <a
             class="main-nav-link"
@@ -23,7 +23,7 @@
     </ul>
 
     <a class="btn btn-primary book-btn px-3 px-lg-4 ms-lg-3" routerLink="/" fragment="contactos">
-      <i class="far fa-calendar-check me-2 d-lg-none" aria-hidden="true"></i>Marcar<span class="d-none d-sm-inline"> consulta</span>
+      <i class="far fa-calendar-check me-2 d-lg-none" aria-hidden="true"></i>{{ t()?.header?.bookShort }}<span class="d-none d-sm-inline"> {{ t()?.header?.bookRest }}</span>
     </a>
   </nav>
 </header>

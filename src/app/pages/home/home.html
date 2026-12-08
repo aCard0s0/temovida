@@ -1,14 +1,14 @@
-<section id="inicio" aria-label="Apresentação">
+<section id="inicio" [attr.aria-label]="sections()?.hero">
   <app-hero />
 </section>
 
 <app-stats />
 
-<section id="areas" class="section" aria-label="Áreas clínicas">
+<section id="areas" class="section" [attr.aria-label]="sections()?.areas">
   <app-clinical-areas />
 </section>
 
-<section id="espaco" class="section section-beige" aria-label="O espaço">
+<section id="espaco" class="section section-beige" [attr.aria-label]="sections()?.space">
   @defer (on idle) {
     <app-gallery />
   } @placeholder {
@@ -16,7 +16,7 @@
   }
 </section>
 
-<section id="equipa" class="section" aria-label="Equipa">
+<section id="equipa" class="section" [attr.aria-label]="sections()?.team">
   @defer (on idle) {
     <app-team />
   } @placeholder {
@@ -28,7 +28,7 @@
   <app-reviews />
 }
 
-<section id="contactos" class="section section-tint" aria-label="Contactos">
+<section id="contactos" class="section section-tint" [attr.aria-label]="sections()?.contact">
   @defer (on idle) {
     <app-contact />
   } @placeholder {

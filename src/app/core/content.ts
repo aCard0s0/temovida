@@ -81,7 +81,6 @@ export interface SocialLink {
   name: string;
   icon: string;
   url: string;
-  color: string;
 }
 
 export interface ExternalLink {
@@ -121,6 +120,17 @@ export interface LegalDocument {
 
 export type LegalPages = Record<string, LegalDocument>;
 
+/**
+ * Every piece of interface text (labels, headings, messages), from `db/ui.json`.
+ * The type is read from the file itself, so a text that is missing there fails the build.
+ */
+export type UiText = typeof import('../../../db/ui.json');
+
+/** Replaces `{token}` placeholders in a text from the JSON content. */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+}
+
 export function whatsappUrl(phone: string, message: string): string {
   return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 }
@@ -131,6 +141,7 @@ export function whatsappUrl(phone: string, message: string): string {
  */
 @Injectable({ providedIn: 'root' })
 export class Content {
+  readonly ui = one<UiText>('ui');
   readonly site = one<Site>('site');
   readonly stats = list<Stat>('stats');
   readonly areas = list<ClinicalArea>('clinical-areas');

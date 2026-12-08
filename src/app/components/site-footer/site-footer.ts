@@ -2,10 +2,11 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { Consent } from '../../core/consent';
 import { Content } from '../../core/content';
+import { Fill } from '../../core/fill';
 
 @Component({
   selector: 'app-site-footer',
-  imports: [RouterLink],
+  imports: [RouterLink, Fill],
   templateUrl: './site-footer.html',
   styleUrl: './site-footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -13,6 +14,7 @@ import { Content } from '../../core/content';
 export class SiteFooter {
   private readonly content = inject(Content);
   protected readonly consent = inject(Consent);
+  protected readonly t = this.content.ui;
   protected readonly site = this.content.site;
   protected readonly contact = this.content.contact;
   protected readonly legal = this.content.legal;
@@ -21,17 +23,13 @@ export class SiteFooter {
   /** Legal identification lines; entries without a value are not shown. */
   protected readonly identification = computed(() => {
     const legal = this.legal();
-    if (!legal) {
+    const labels = this.t()?.footer.identification;
+    if (!legal || !labels) {
       return [];
     }
-    return [
-      { label: 'NIPC', value: legal.nipc },
-      { label: 'Sede', value: legal.registeredOffice },
-      { label: 'Registo comercial', value: legal.commercialRegistry },
-      { label: 'Capital social', value: legal.shareCapital },
-      { label: 'Registo ERS n.º', value: legal.ersRegistration },
-      { label: 'Licença de funcionamento ERS n.º', value: legal.ersLicence },
-      { label: 'Direção clínica', value: legal.clinicalDirector },
-    ].filter((line): line is { label: string; value: string } => !!line.value);
+    // The labels in `db/ui.json` are keyed by the field of `db/legal.json` they describe.
+    return (Object.keys(labels) as (keyof typeof labels)[])
+      .map((key) => ({ label: labels[key], value: legal[key] }))
+      .filter((line): line is { label: string; value: string } => !!line.value);
   });
 }

@@ -11,5 +11,7 @@ import { Reveal } from '../../core/reveal';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Stats {
-  protected readonly stats = inject(Content).stats;
+  private readonly content = inject(Content);
+  protected readonly t = this.content.ui;
+  protected readonly stats = this.content.stats;
 }

@@ -1,4 +1,4 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, ElementRef, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject } from '@angular/core';
 import { ClinicalAreas } from '../../components/clinical-areas/clinical-areas';
 import { Contact } from '../../components/contact/contact';
 import { Gallery } from '../../components/gallery/gallery';
@@ -6,7 +6,7 @@ import { Reviews } from '../../components/reviews/reviews';
 import { Hero } from '../../components/hero/hero';
 import { Stats } from '../../components/stats/stats';
 import { Team } from '../../components/team/team';
-import { UiState } from '../../core/content';
+import { Content, UiState } from '../../core/content';
 
 @Component({
   selector: 'app-home',
@@ -15,6 +15,10 @@ import { UiState } from '../../core/content';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Home {
+  private readonly t = inject(Content).ui;
+  /** Accessible names of the page sections. */
+  protected readonly sections = computed(() => this.t()?.home.sections);
+
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const ui = inject(UiState);

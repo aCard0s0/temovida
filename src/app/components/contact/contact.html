@@ -1,188 +1,188 @@
-<div class="container">
-  <div class="text-center mx-auto mb-5" appReveal>
-    <p class="eyebrow">Contactos</p>
-    <h2 class="section-title">Marque a sua consulta</h2>
-    <p class="section-lead mx-auto">Diga-nos como podemos ajudar. Respondemos com a maior brevidade possível.</p>
-  </div>
+@if (t(); as t) {
+  @let c = t.contact;
+  @let f = t.contact.form;
+  <div class="container">
+    <div class="text-center mx-auto mb-5" appReveal>
+      <p class="eyebrow">{{ c.eyebrow }}</p>
+      <h2 class="section-title">{{ c.title }}</h2>
+      <p class="section-lead mx-auto">{{ c.lead }}</p>
+    </div>
 
-  @if (info(); as info) {
-    <div class="row g-4 g-lg-5">
-      <div class="col-lg-5" appReveal>
-        <address class="card card-body border-0 shadow-sm p-4 mb-4">
-          <h3 class="h5 mb-3">Onde estamos</h3>
-          <ul class="list-unstyled d-grid gap-2 mb-0">
-            <li>
-              <a class="contact-link" [href]="mapsLink()" target="_blank" rel="noopener">
-                <span class="icon-badge"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
-                <span><span class="contact-label">Morada</span>{{ info.address }}<span class="visually-hidden"> (abre o mapa numa nova janela)</span></span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-link" [href]="'tel:' + info.phone.replaceAll(' ', '')">
-                <span class="icon-badge"><i class="fas fa-phone" aria-hidden="true"></i></span>
-                <span><span class="contact-label">Telefone</span>{{ info.phone }}</span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-link" [href]="'mailto:' + info.email">
-                <span class="icon-badge"><i class="fas fa-envelope" aria-hidden="true"></i></span>
-                <span><span class="contact-label">Email</span>{{ info.email }}</span>
-              </a>
-            </li>
-            <li>
-              <a class="contact-link" [href]="whatsapp()" target="_blank" rel="noopener">
-                <span class="icon-badge"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
-                <span><span class="contact-label">WhatsApp</span>{{ info.whatsapp }}<span class="visually-hidden"> (abre numa nova janela)</span></span>
-              </a>
-            </li>
-          </ul>
-        </address>
+    @if (info(); as info) {
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-5" appReveal>
+          <address class="card card-body border-0 shadow-sm p-4 mb-4">
+            <h3 class="h5 mb-3">{{ c.whereTitle }}</h3>
+            <ul class="list-unstyled d-grid gap-2 mb-0">
+              <li>
+                <a class="contact-link" [href]="mapsLink()" target="_blank" rel="noopener">
+                  <span class="icon-badge"><i class="fas fa-location-dot" aria-hidden="true"></i></span>
+                  <span><span class="contact-label">{{ c.address }}</span>{{ info.address }}<span class="visually-hidden"> {{ c.addressNewWindow }}</span></span>
+                </a>
+              </li>
+              <li>
+                <a class="contact-link" [href]="'tel:' + info.phone.replaceAll(' ', '')">
+                  <span class="icon-badge"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                  <span><span class="contact-label">{{ c.phone }}</span>{{ info.phone }}</span>
+                </a>
+              </li>
+              <li>
+                <a class="contact-link" [href]="'mailto:' + info.email">
+                  <span class="icon-badge"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                  <span><span class="contact-label">{{ c.email }}</span>{{ info.email }}</span>
+                </a>
+              </li>
+              <li>
+                <a class="contact-link" [href]="whatsapp()" target="_blank" rel="noopener">
+                  <span class="icon-badge"><i class="fab fa-whatsapp" aria-hidden="true"></i></span>
+                  <span><span class="contact-label">{{ t.common.whatsapp }}</span>{{ info.whatsapp }}<span class="visually-hidden"> {{ t.common.newWindow }}</span></span>
+                </a>
+              </li>
+            </ul>
+          </address>
 
-        <div class="card card-body border-0 shadow-sm p-4 mb-4">
-          <h3 class="h5 mb-3">Horário</h3>
-          <dl class="hours mb-0">
-            <dt>Segunda a sexta</dt>
-            <dd>{{ info.hours.weekdays }}</dd>
-            <dt>Sábado</dt>
-            <dd>{{ info.hours.saturday }}</dd>
-            <dt>Domingo e feriados</dt>
-            <dd>{{ info.hours.sunday }}</dd>
-          </dl>
+          <div class="card card-body border-0 shadow-sm p-4 mb-4">
+            <h3 class="h5 mb-3">{{ c.hoursTitle }}</h3>
+            <dl class="hours mb-0">
+              <dt>{{ c.weekdays }}</dt>
+              <dd>{{ info.hours.weekdays }}</dd>
+              <dt>{{ c.saturday }}</dt>
+              <dd>{{ info.hours.saturday }}</dd>
+              <dt>{{ c.sunday }}</dt>
+              <dd>{{ info.hours.sunday }}</dd>
+            </dl>
+          </div>
+
+          @if (social().length) {
+            <div class="card card-body border-0 shadow-sm p-4">
+              <h3 class="h5 mb-3">{{ c.followTitle }}</h3>
+              <ul class="list-unstyled d-flex gap-2 mb-0">
+                @for (item of social(); track item.name) {
+                  <li>
+                    <a class="icon-badge social-link" [href]="item.url" target="_blank" rel="noopener">
+                      <i [class]="item.icon" aria-hidden="true"></i>
+                      <span class="visually-hidden">{{ item.name }} {{ t.common.newWindow }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
         </div>
 
-        @if (social().length) {
-          <div class="card card-body border-0 shadow-sm p-4">
-            <h3 class="h5 mb-3">Siga-nos</h3>
-            <ul class="list-unstyled d-flex gap-2 mb-0">
-              @for (item of social(); track item.name) {
-                <li>
-                  <a class="icon-badge social-link" [href]="item.url" target="_blank" rel="noopener">
-                    <i [class]="item.icon" aria-hidden="true"></i>
-                    <span class="visually-hidden">{{ item.name }} (abre numa nova janela)</span>
-                  </a>
-                </li>
+        <div class="col-lg-7" appReveal="120">
+          <form class="card card-body border-0 shadow-sm p-4 p-lg-5" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+            <h3 class="h5 mb-1">{{ f.title }}</h3>
+            <p class="small text-body-secondary mb-4">
+              {{ f.requiredBefore }} <span aria-hidden="true">*</span><span class="visually-hidden">{{ f.asterisk }}</span> {{ f.requiredAfter }}
+            </p>
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="name" class="form-label">{{ f.name }} <span aria-hidden="true">*</span></label>
+                <input id="name" type="text" class="form-control" formControlName="name" autocomplete="name" required
+                       [class.is-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null">
+                @if (invalid('name')) {
+                  <div id="name-error" class="invalid-feedback">{{ f.nameError }}</div>
+                }
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">{{ f.email }} <span aria-hidden="true">*</span></label>
+                <input id="email" type="email" class="form-control" formControlName="email" autocomplete="email" required
+                       [class.is-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'email-error' : null">
+                @if (invalid('email')) {
+                  <div id="email-error" class="invalid-feedback">{{ f.emailError }}</div>
+                }
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">{{ f.phone }} <span class="text-body-secondary">{{ f.optional }}</span></label>
+                <input id="phone" type="tel" class="form-control" formControlName="phone" autocomplete="tel"
+                       [class.is-invalid]="invalid('phone')" [attr.aria-describedby]="invalid('phone') ? 'phone-error' : null">
+                @if (invalid('phone')) {
+                  <div id="phone-error" class="invalid-feedback">{{ f.phoneError }}</div>
+                }
+              </div>
+              <div class="col-md-6">
+                <label for="area" class="form-label">{{ f.area }} <span class="text-body-secondary">{{ f.optional }}</span></label>
+                <select id="area" class="form-select" formControlName="area">
+                  <option value="">{{ f.areaEmpty }}</option>
+                  @for (area of areas(); track area.slug) {
+                    <option [value]="area.title">{{ area.title }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="preferredDate" class="form-label">{{ f.date }} <span class="text-body-secondary">{{ f.optional }}</span></label>
+                <input id="preferredDate" type="date" class="form-control" formControlName="preferredDate" [min]="today">
+              </div>
+              <div class="col-md-6">
+                <label for="preferredTime" class="form-label">{{ f.time }} <span class="text-body-secondary">{{ f.optional }}</span></label>
+                <select id="preferredTime" class="form-select" formControlName="preferredTime">
+                  <option value="">{{ f.timeEmpty }}</option>
+                  @for (slot of f.timeSlots; track slot) {
+                    <option [value]="slot">{{ slot }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="message" class="form-label">{{ f.message }} <span aria-hidden="true">*</span></label>
+                <textarea id="message" class="form-control" rows="4" formControlName="message" required
+                          [class.is-invalid]="invalid('message')" aria-describedby="message-help"></textarea>
+                <div id="message-help" class="form-text">{{ f.messageHelp }}</div>
+                @if (invalid('message')) {
+                  <div class="invalid-feedback d-block">{{ f.messageError }}</div>
+                }
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input id="consent" type="checkbox" class="form-check-input" formControlName="consent" required
+                         [class.is-invalid]="invalid('consent')" [attr.aria-describedby]="invalid('consent') ? 'consent-error' : null">
+                  <label for="consent" class="form-check-label small">
+                    {{ f.consentBefore }} <a routerLink="/politica-de-privacidade">{{ t.common.privacyPolicy }}</a> {{ f.consentAfter }}
+                    <span aria-hidden="true">*</span>
+                  </label>
+                  @if (invalid('consent')) {
+                    <div id="consent-error" class="invalid-feedback">{{ f.consentError }}</div>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">
+              <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>{{ f.submit }}
+            </button>
+
+            <div class="mt-3" role="status" aria-live="polite">
+              @if (sent()) {
+                <p class="alert alert-success mb-0">{{ f.sent }}</p>
+              } @else if (submitted() && form.invalid) {
+                <p class="alert alert-danger mb-0">{{ f.invalid }}</p>
               }
-            </ul>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="map mt-5" appReveal>
+        @if (consent.google()) {
+          <iframe [src]="mapEmbed()" [title]="c.map.title" loading="lazy" referrerpolicy="strict-origin" allowfullscreen></iframe>
+        } @else {
+          <div class="map-consent text-center">
+            <span class="icon-badge mb-3"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
+            <p class="mx-auto mb-1 fw-semibold">{{ info.address }}</p>
+            <p class="small text-body-secondary mx-auto mb-3">
+              {{ c.map.consent }} {{ t.common.learnMore }}
+              <a routerLink="/politica-de-cookies">{{ t.common.cookiePolicy }}</a>.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" class="btn btn-primary px-4" (click)="consent.decide(true)">{{ c.map.accept }}</button>
+              <a class="btn btn-outline-primary px-4" [href]="mapsLink()" target="_blank" rel="noopener">
+                {{ c.map.directions }}<span class="visually-hidden"> {{ c.map.directionsNewWindow }}</span>
+              </a>
+            </div>
           </div>
         }
       </div>
-
-      <div class="col-lg-7" appReveal="120">
-        <form class="card card-body border-0 shadow-sm p-4 p-lg-5" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          <h3 class="h5 mb-1">Pedido de marcação</h3>
-          <p class="small text-body-secondary mb-4">Os campos assinalados com <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> são obrigatórios.</p>
-
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label for="name" class="form-label">Nome <span aria-hidden="true">*</span></label>
-              <input id="name" type="text" class="form-control" formControlName="name" autocomplete="name" required
-                     [class.is-invalid]="invalid('name')" [attr.aria-describedby]="invalid('name') ? 'name-error' : null">
-              @if (invalid('name')) {
-                <div id="name-error" class="invalid-feedback">Indique o seu nome.</div>
-              }
-            </div>
-            <div class="col-md-6">
-              <label for="email" class="form-label">Email <span aria-hidden="true">*</span></label>
-              <input id="email" type="email" class="form-control" formControlName="email" autocomplete="email" required
-                     [class.is-invalid]="invalid('email')" [attr.aria-describedby]="invalid('email') ? 'email-error' : null">
-              @if (invalid('email')) {
-                <div id="email-error" class="invalid-feedback">Indique um endereço de email válido.</div>
-              }
-            </div>
-            <div class="col-md-6">
-              <label for="phone" class="form-label">Telefone <span class="text-body-secondary">(opcional)</span></label>
-              <input id="phone" type="tel" class="form-control" formControlName="phone" autocomplete="tel"
-                     [class.is-invalid]="invalid('phone')" [attr.aria-describedby]="invalid('phone') ? 'phone-error' : null">
-              @if (invalid('phone')) {
-                <div id="phone-error" class="invalid-feedback">Indique um número de telefone válido, por exemplo 912 345 678.</div>
-              }
-            </div>
-            <div class="col-md-6">
-              <label for="area" class="form-label">Área <span class="text-body-secondary">(opcional)</span></label>
-              <select id="area" class="form-select" formControlName="area">
-                <option value="">Ainda não sei</option>
-                @for (area of areas(); track area.slug) {
-                  <option [value]="area.title">{{ area.title }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label for="preferredDate" class="form-label">Data preferida <span class="text-body-secondary">(opcional)</span></label>
-              <input id="preferredDate" type="date" class="form-control" formControlName="preferredDate" [min]="today">
-            </div>
-            <div class="col-md-6">
-              <label for="preferredTime" class="form-label">Período preferido <span class="text-body-secondary">(opcional)</span></label>
-              <select id="preferredTime" class="form-select" formControlName="preferredTime">
-                <option value="">Sem preferência</option>
-                @for (slot of timeSlots; track slot) {
-                  <option [value]="slot">{{ slot }}</option>
-                }
-              </select>
-            </div>
-            <div class="col-12">
-              <label for="message" class="form-label">Mensagem <span aria-hidden="true">*</span></label>
-              <textarea id="message" class="form-control" rows="4" formControlName="message" required
-                        [class.is-invalid]="invalid('message')" aria-describedby="message-help"></textarea>
-              <div id="message-help" class="form-text">
-                Descreva brevemente o que pretende. Evite partilhar aqui informação clínica detalhada — falaremos disso na consulta.
-              </div>
-              @if (invalid('message')) {
-                <div class="invalid-feedback d-block">Escreva a sua mensagem (máximo de 1500 caracteres).</div>
-              }
-            </div>
-            <div class="col-12">
-              <div class="form-check">
-                <input id="consent" type="checkbox" class="form-check-input" formControlName="consent" required
-                       [class.is-invalid]="invalid('consent')" [attr.aria-describedby]="invalid('consent') ? 'consent-error' : null">
-                <label for="consent" class="form-check-label small">
-                  Li a <a routerLink="/politica-de-privacidade">Política de Privacidade</a> e consinto que a Temovida trate os
-                  dados que indiquei, incluindo eventuais dados de saúde que eu refira na mensagem, para responder a este pedido
-                  de marcação. <span aria-hidden="true">*</span>
-                </label>
-                @if (invalid('consent')) {
-                  <div id="consent-error" class="invalid-feedback">Para enviar o pedido precisamos do seu consentimento.</div>
-                }
-              </div>
-            </div>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">
-            <i class="fas fa-paper-plane me-2" aria-hidden="true"></i>Enviar pedido
-          </button>
-
-          <div class="mt-3" role="status" aria-live="polite">
-            @if (sent()) {
-              <p class="alert alert-success mb-0">
-                Abrimos o seu programa de email com o pedido já preenchido — envie a mensagem para concluir. Se nada aconteceu,
-                contacte-nos por telefone ou WhatsApp.
-              </p>
-            } @else if (submitted() && form.invalid) {
-              <p class="alert alert-danger mb-0">Verifique os campos assinalados antes de enviar.</p>
-            }
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div class="map mt-5" appReveal>
-      @if (consent.google()) {
-        <iframe [src]="mapEmbed()" title="Mapa com a localização da Temovida" loading="lazy" referrerpolicy="strict-origin" allowfullscreen></iframe>
-      } @else {
-        <div class="map-consent text-center">
-          <span class="icon-badge mb-3"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
-          <p class="mx-auto mb-1 fw-semibold">{{ info.address }}</p>
-          <p class="small text-body-secondary mx-auto mb-3">
-            O mapa é disponibilizado pelo Google Maps. Ao aceitar, o seu endereço IP é transmitido à Google, que pode
-            instalar cookies no seu dispositivo, e passamos a mostrar os conteúdos da Google neste sítio. Saiba mais na <a routerLink="/politica-de-cookies">Política de Cookies</a>.
-          </p>
-          <div class="d-flex flex-wrap justify-content-center gap-2">
-            <button type="button" class="btn btn-primary px-4" (click)="consent.decide(true)">Aceitar e carregar mapa</button>
-            <a class="btn btn-outline-primary px-4" [href]="mapsLink()" target="_blank" rel="noopener">
-              Como chegar<span class="visually-hidden"> (abre o Google Maps numa nova janela)</span>
-            </a>
-          </div>
-        </div>
-      }
-    </div>
-  }
-</div>
+    }
+  </div>
+}

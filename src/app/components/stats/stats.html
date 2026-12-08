@@ -1,6 +1,6 @@
 <div class="stats">
   <div class="container">
-    <h2 class="visually-hidden">A Temovida em números</h2>
+    <h2 class="visually-hidden">{{ t()?.stats?.heading }}</h2>
     <dl class="row g-4 mb-0 text-center justify-content-center">
       @for (stat of stats(); track stat.title; let i = $index) {
         <div class="col-6 col-md d-flex flex-column-reverse" [appReveal]="i * 90">

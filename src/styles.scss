@@ -4,22 +4,23 @@ $sage-700: #4a6646;
 $sage-800: #3a5137;
 $brown-700: #6f5636;
 
-$primary: $sage-700;
-$secondary: $brown-700;
-$light: #f8f9fa;
-$dark: #2b332a;
-$body-color: #2b332a;
-$headings-font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-$headings-font-weight: 500;
-$border-radius: 0.75rem;
-$border-radius-lg: 1.25rem;
-$btn-border-radius: 50rem;
-$btn-border-radius-lg: 50rem;
-$btn-border-radius-sm: 50rem;
-$btn-font-weight: 500;
-$enable-smooth-scroll: false;
-
-@import 'bootstrap/scss/bootstrap';
+// Bootstrap, configured with the brand palette and shapes.
+@use 'bootstrap/scss/bootstrap' with (
+  $primary: $sage-700,
+  $secondary: $brown-700,
+  $light: #f8f9fa,
+  $dark: #2b332a,
+  $body-color: #2b332a,
+  $headings-font-family: ('Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif),
+  $headings-font-weight: 500,
+  $border-radius: 0.75rem,
+  $border-radius-lg: 1.25rem,
+  $btn-border-radius: 50rem,
+  $btn-border-radius-lg: 50rem,
+  $btn-border-radius-sm: 50rem,
+  $btn-font-weight: 500,
+  $enable-smooth-scroll: false
+);
 
 :root {
   --sage-green: #8faa8b;

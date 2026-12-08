@@ -2,6 +2,7 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import ui from '../../../../db/ui.json';
 import { Consent } from '../../core/consent';
 import { GooglePlace, Reviews } from './reviews';
 
@@ -42,6 +43,7 @@ describe('Reviews', () => {
     el = fixture.nativeElement;
     fixture.detectChanges();
     http.expectOne('db/contact-info.json').flush({ google });
+    http.expectOne('db/ui.json').flush(ui);
     // `Content` loads every db file; settle the ones this component does not use.
     http.match((r) => r.url.startsWith('db/')).forEach((r) => r.flush(null));
     await fixture.whenStable();

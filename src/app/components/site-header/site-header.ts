@@ -1,18 +1,7 @@
 import { NgOptimizedImage } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { UiState } from '../../core/content';
-
-interface NavLink {
-  id: string;
-  /** Full label, used in the desktop header. */
-  label: string;
-  /** Short label and icon, used in the bottom bar on phones and tablets. */
-  short: string;
-  icon: string;
-  /** Only shown in the bottom bar (on desktop the logo already leads home). */
-  mobileOnly?: boolean;
-}
+import { Content, UiState } from '../../core/content';
 
 /**
  * Site navigation. The same list of links is a row in the header on desktop
@@ -29,16 +18,12 @@ interface NavLink {
   },
 })
 export class SiteHeader {
+  private readonly content = inject(Content);
+  /** Texts and the navigation links (`db/ui.json`). */
+  protected readonly t = this.content.ui;
+  protected readonly site = this.content.site;
   protected readonly ui = inject(UiState);
   protected readonly scrolled = signal(false);
-
-  protected readonly links: NavLink[] = [
-    { id: 'inicio', label: 'Início', short: 'Início', icon: 'fa-house', mobileOnly: true },
-    { id: 'areas', label: 'Áreas clínicas', short: 'Áreas', icon: 'fa-spa' },
-    { id: 'espaco', label: 'O espaço', short: 'Espaço', icon: 'fa-images' },
-    { id: 'equipa', label: 'Equipa', short: 'Equipa', icon: 'fa-user-group' },
-    { id: 'contactos', label: 'Contactos', short: 'Contactos', icon: 'fa-location-dot' },
-  ];
 
   protected onScroll(): void {
     this.scrolled.set(window.scrollY > 8);

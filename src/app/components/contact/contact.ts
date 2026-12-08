@@ -20,11 +20,11 @@ export class Contact {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
+  protected readonly t = this.content.ui;
   protected readonly info = this.content.contact;
   protected readonly areas = this.content.areas;
   protected readonly social = this.content.social;
 
-  protected readonly timeSlots = ['Manhã', 'Início da tarde', 'Fim da tarde'];
   protected readonly today = new Date().toISOString().slice(0, 10);
 
   protected readonly form = inject(FormBuilder).nonNullable.group({
@@ -89,22 +89,23 @@ export class Contact {
     this.submitted.set(true);
     this.sent.set(false);
     const info = this.info();
-    if (this.form.invalid || !info) {
+    const labels = this.t()?.contact.form;
+    if (this.form.invalid || !info || !labels) {
       this.host.nativeElement.querySelector<HTMLElement>('form .ng-invalid')?.focus();
       return;
     }
     const v = this.form.getRawValue();
     const lines = [
-      `Nome: ${v.name}`,
-      `Email: ${v.email}`,
-      v.phone ? `Telefone: ${v.phone}` : null,
-      v.area ? `Área: ${v.area}` : null,
-      v.preferredDate ? `Data preferida: ${v.preferredDate}` : null,
-      v.preferredTime ? `Período preferido: ${v.preferredTime}` : null,
+      `${labels.name}: ${v.name}`,
+      `${labels.email}: ${v.email}`,
+      v.phone ? `${labels.phone}: ${v.phone}` : null,
+      v.area ? `${labels.area}: ${v.area}` : null,
+      v.preferredDate ? `${labels.date}: ${v.preferredDate}` : null,
+      v.preferredTime ? `${labels.time}: ${v.preferredTime}` : null,
       '',
       v.message,
     ].filter((line) => line !== null);
-    const subject = `Pedido de marcação${v.area ? ' — ' + v.area : ''}`;
+    const subject = `${labels.mailSubject}${v.area ? ' — ' + v.area : ''}`;
     window.location.href = `mailto:${info.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
     this.sent.set(true);
   }

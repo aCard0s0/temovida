@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Consent } from '../../core/consent';
+import { Content } from '../../core/content';
 
 @Component({
   selector: 'app-cookie-banner',
@@ -11,4 +12,5 @@ import { Consent } from '../../core/consent';
 })
 export class CookieBanner {
   protected readonly consent = inject(Consent);
+  protected readonly t = inject(Content).ui;
 }

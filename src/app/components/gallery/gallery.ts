@@ -1,6 +1,6 @@
 import { NgOptimizedImage } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { Content } from '../../core/content';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Content, fill } from '../../core/content';
 import { Reveal } from '../../core/reveal';
 
 /** Image and video carousel: native scroll-snap, driven by arrows, keyboard, touch or trackpad. */
@@ -12,7 +12,18 @@ import { Reveal } from '../../core/reveal';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Gallery {
-  protected readonly items = inject(Content).gallery;
+  private readonly content = inject(Content);
+  protected readonly t = this.content.ui;
+
+  /** Gallery items with the screen-reader text of their link, e.g. "ver o vídeo no Instagram (abre numa nova janela)". */
+  protected readonly slides = computed(() => {
+    const t = this.t();
+    return this.content.gallery().map((item) => {
+      const action = item.type === 'video' ? t?.gallery.viewVideo : t?.gallery.viewPost;
+      const source = t && item.source ? fill(t.gallery.onSource, { source: t.gallery.sources[item.source] }) : null;
+      return { ...item, linkLabel: [action, source, t?.common.newWindow].filter(Boolean).join(' ') };
+    });
+  });
   private readonly track = viewChild.required<ElementRef<HTMLElement>>('track');
 
   /** Scroll position from 0 (start) to 1 (end). */

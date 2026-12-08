@@ -5,6 +5,7 @@ import { CookieBanner } from './components/cookie-banner/cookie-banner';
 import { SiteFooter } from './components/site-footer/site-footer';
 import { SiteHeader } from './components/site-header/site-header';
 import { WhatsappFloat } from './components/whatsapp-float/whatsapp-float';
+import { Content } from './core/content';
 import { Seo } from './core/seo';
 
 @Component({
@@ -14,6 +15,8 @@ import { Seo } from './core/seo';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {
+  protected readonly t = inject(Content).ui;
+
   constructor() {
     inject(Seo);
     // Keep anchor targets clear of the sticky header.
