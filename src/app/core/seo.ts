@@ -1,22 +1,30 @@
 import { DOCUMENT } from '@angular/common';
 import { effect, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { Content } from './content';
+import { Lang, Language } from './lang';
 
-/** Keeps the per-page title, meta description, canonical URL and structured data in sync. */
+/** Keeps the per-page title, meta description, language, canonical and alternate URLs and structured data in sync. */
 @Injectable({ providedIn: 'root' })
 export class Seo {
   private readonly document = inject(DOCUMENT);
   private readonly meta = inject(Meta);
   private readonly title = inject(Title);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
   private readonly content = inject(Content);
+  private readonly lang = inject(Lang);
 
   constructor() {
+    // `Lang` listens to the same event and was created first, so its page is already up to date here.
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe(() => this.updatePage());
+
+    effect(() => {
+      const { locale, ogLocale } = this.lang.config();
+      this.document.documentElement.lang = locale;
+      this.meta.updateTag({ property: 'og:locale', content: ogLocale });
+    });
 
     effect(() => {
       if (this.content.ui() && this.content.site() && this.content.contact()) {
@@ -27,13 +35,9 @@ export class Seo {
   }
 
   private updatePage(): void {
-    let route = this.route;
-    while (route.firstChild) {
-      route = route.firstChild;
-    }
     const site = this.content.site();
     const pages: Record<string, { title: string; description?: string }> | undefined = this.content.ui()?.pages;
-    const page = pages?.[route.snapshot.data['page']];
+    const page = pages?.[this.lang.page() ?? ''];
     if (page) {
       this.title.setTitle(page.title);
     }
@@ -55,6 +59,27 @@ export class Seo {
         this.document.head.appendChild(link);
       }
       link.href = url;
+      this.writeAlternates(site.url);
+    }
+  }
+
+  /** `hreflang` links that tell search engines where the same page is in each language. */
+  private writeAlternates(siteUrl: string): void {
+    this.document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => link.remove());
+    const alternates = this.lang.alternates();
+    if (!alternates) {
+      return;
+    }
+    const entries: [string, string][] = [
+      ...(Object.keys(alternates) as Language[]).map((language): [string, string] => [language, alternates[language]]),
+      ['x-default', alternates.pt],
+    ];
+    for (const [hreflang, path] of entries) {
+      const link = this.document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = hreflang;
+      link.href = siteUrl + path;
+      this.document.head.appendChild(link);
     }
   }
 

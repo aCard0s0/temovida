@@ -3,7 +3,8 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { Consent } from '../../core/consent';
-import { Content, UiState, whatsappUrl } from '../../core/content';
+import { Content, UiState } from '../../core/content';
+import { Lang } from '../../core/lang';
 import { Reveal } from '../../core/reveal';
 
 @Component({
@@ -17,6 +18,7 @@ export class Contact {
   private readonly content = inject(Content);
   protected readonly consent = inject(Consent);
   private readonly ui = inject(UiState);
+  protected readonly lang = inject(Lang);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
 
@@ -41,10 +43,7 @@ export class Contact {
   protected readonly submitted = signal(false);
   protected readonly sent = signal(false);
 
-  protected readonly whatsapp = computed(() => {
-    const info = this.info();
-    return info ? whatsappUrl(info.whatsapp, info.whatsappMessage) : null;
-  });
+  protected readonly whatsapp = this.content.whatsapp;
 
   protected readonly mapsLink = computed(() => {
     const info = this.info();
@@ -60,8 +59,8 @@ export class Contact {
     const { apiKey, placeId } = info.google;
     const url =
       apiKey && placeId
-        ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=place_id:${encodeURIComponent(placeId)}&language=pt-PT`
-        : `https://www.google.com/maps?q=${encodeURIComponent(info.mapsQuery)}&output=embed`;
+        ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=place_id:${encodeURIComponent(placeId)}&language=${this.lang.config().locale}`
+        : `https://www.google.com/maps?q=${encodeURIComponent(info.mapsQuery)}&hl=${this.lang.config().locale}&output=embed`;
     // The URL is built from our own JSON content, never from visitor input.
     return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   });

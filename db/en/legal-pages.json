@@ -1,0 +1,172 @@
+{
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "This policy explains how {entidade} processes the personal data of people who visit this website or contact us, under Regulation (EU) 2016/679 (GDPR) and Portuguese Law no. 58/2019.",
+    "sections": [
+      {
+        "heading": "1. Data controller",
+        "paragraphs": [
+          "{entidade}, tax ID (NIPC) {nipc}, with registered office at {sede}.",
+          "For any question about your personal data you can contact us at {emailPrivacidade} or by phone on {telefone}."
+        ]
+      },
+      {
+        "heading": "2. What data we process and why",
+        "items": [
+          "Contact and appointment requests: name, email, phone (optional), area of interest, preferred date and time of day, and the text of your message. We use this data only to reply to the request and schedule the appointment.",
+          "Health data: if you mention information about your health in the message, we process it solely to assess and reply to the request. We ask you to share only what is strictly necessary.",
+          "Contact by phone, email or WhatsApp: the data you give us through those channels, for the same purpose.",
+          "This website does not use analytics or advertising cookies, nor does it profile visitors."
+        ]
+      },
+      {
+        "heading": "3. Legal basis",
+        "items": [
+          "Pre-contractual steps taken at your request (Article 6(1)(b) GDPR), to reply to information and appointment requests.",
+          "Explicit consent (Article 9(2)(a) GDPR), given in the form, for the processing of health data you choose to include in the message. You can withdraw your consent at any time, without affecting the lawfulness of processing already carried out.",
+          "Compliance with legal obligations (Article 6(1)(c) GDPR), where applicable, for example regarding invoicing and clinical records."
+        ]
+      },
+      {
+        "heading": "4. How the form is sent",
+        "paragraphs": [
+          "The appointment form does not store or transmit data through this website: when you submit it, your own email program opens with the message filled in, and it only reaches us if you send it."
+        ]
+      },
+      {
+        "heading": "5. Retention period",
+        "paragraphs": [
+          "Contact requests that do not lead to an appointment are deleted within 12 months at most. Client data and clinical records are kept for the periods required by law."
+        ]
+      },
+      {
+        "heading": "6. Recipients and processors",
+        "paragraphs": [
+          "Your data is accessed only by {entidade} professionals bound by a duty of confidentiality. We use service providers (for example, for email and website hosting) who act on our instructions. We do not sell or share data with third parties for marketing purposes.",
+          "If you choose to contact us by WhatsApp or to accept Google content (the Google Maps map and the Google reviews), your data is also processed by those companies, under their own privacy policies, which may involve transfers outside the European Economic Area."
+        ]
+      },
+      {
+        "heading": "7. Your rights",
+        "paragraphs": [
+          "You can, at any time, request access to, rectification or erasure of your data, restriction of processing and data portability, as well as object to processing or withdraw your consent, by writing to {emailPrivacidade}. We reply within one month at most.",
+          "You also have the right to lodge a complaint with the Portuguese data protection authority, Comissão Nacional de Proteção de Dados (www.cnpd.pt)."
+        ]
+      },
+      {
+        "heading": "8. Security",
+        "paragraphs": [
+          "We apply appropriate technical and organisational measures to protect personal data against loss, unauthorised access and improper disclosure."
+        ]
+      },
+      {
+        "heading": "9. Changes to this policy",
+        "paragraphs": [
+          "This policy may be updated. The version in force is always the one published on this page, with its update date."
+        ]
+      }
+    ]
+  },
+  "cookies": {
+    "title": "Cookie Policy",
+    "intro": "This website was designed to work without analytics, advertising or social media cookies. Here we explain what is used and when third-party services are contacted.",
+    "sections": [
+      {
+        "heading": "1. What cookies are",
+        "paragraphs": [
+          "Cookies are small files stored on your device when you visit a website. Under Article 5 of Portuguese Law no. 41/2004, cookies that are not strictly necessary may only be used with your prior consent."
+        ]
+      },
+      {
+        "heading": "2. Cookies used by this website",
+        "paragraphs": [
+          "{entidade} uses a single first-party, strictly necessary cookie on this website: “temovida_consent”, which stores your choice about Google content (accept or decline) for six months, so that we do not ask again on every visit. It contains no personal data and is not shared with third parties. Fonts and icons are served from our own hosting, without using external services."
+        ]
+      },
+      {
+        "heading": "3. Google content, subject to your consent",
+        "items": [
+          "Google Maps: the map in the contact section.",
+          "Google reviews: the rating and the most recent reviews of {entidade}, read in real time from Google, including the name and profile picture of the people who published them.",
+          "In both cases, Google receives your IP address and may place cookies on your device, under Google's privacy policy. If you decline, nothing is requested from Google and the website keeps working: you are shown plain links to Google Maps instead.",
+          "WhatsApp and social media: the links to WhatsApp and to our social media pages are plain links. Those platforms only process your data when you open them, under their own policies."
+        ],
+        "paragraphs": [
+          "On your first visit we ask whether you accept Google content. Only after you accept — in the cookie notice, or with the buttons in the contact and reviews sections — are the following loaded:"
+        ]
+      },
+      {
+        "heading": "4. How to manage cookies",
+        "paragraphs": [
+          "You can change or withdraw your consent at any time under “Cookie preferences”, in the website footer. You can also delete or block cookies in your browser settings. If you have already accepted Google content and want to remove its cookies, delete the browsing data for google.com."
+        ]
+      },
+      {
+        "heading": "5. Contact",
+        "paragraphs": [
+          "For any questions, write to us at {emailPrivacidade}."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Legal Notice and Dispute Resolution",
+    "intro": "Information about the entity responsible for this website, the conditions for using it and the complaint channels available to clients and consumers.",
+    "sections": [
+      {
+        "heading": "1. Provider identification",
+        "paragraphs": [
+          "Information provided under Article 10 of Portuguese Decree-Law no. 7/2004, Article 171 of the Portuguese Companies Code and Regulation no. 1058/2016 of the Portuguese Health Regulatory Authority (Entidade Reguladora da Saúde, ERS)."
+        ],
+        "items": [
+          "Name: {entidade}",
+          "Tax ID (NIPC): {nipc}",
+          "Registered office: {sede}",
+          "Commercial registry: {registo}",
+          "Establishment: {morada}",
+          "Registration with the Health Regulatory Authority (ERS) no.: {ers}",
+          "Operating licence no.: {licenca}",
+          "Contact: {telefone} · {email}",
+          "Supervisory authority: Entidade Reguladora da Saúde (www.ers.pt)"
+        ]
+      },
+      {
+        "heading": "2. Professionals",
+        "paragraphs": [
+          "The healthcare professionals identified on this website are registered with their respective professional bodies or competent authorities. The professional licence number and the issuing body are shown next to each professional, in the “Team” section."
+        ]
+      },
+      {
+        "heading": "3. Information about health services",
+        "paragraphs": [
+          "The content of this website is for information only and does not replace assessment, diagnosis or advice by a healthcare professional. Any treatment depends on a prior assessment.",
+          "Prices are provided on request, before care is given, and the price list is available for consultation at the establishment."
+        ]
+      },
+      {
+        "heading": "4. Complaints",
+        "paragraphs": [
+          "You can file a complaint in the Complaints Book (Livro de Reclamações) available at the establishment or in the online Complaints Book, at {livroUrl}. Complaints about healthcare are reviewed by the Health Regulatory Authority (ERS)."
+        ]
+      },
+      {
+        "heading": "5. Alternative resolution of consumer disputes",
+        "paragraphs": [
+          "In the event of a consumer dispute about services that are not healthcare, the consumer may turn to an alternative dispute resolution body. The competent body for our area is {ral} ({ralUrl}). More information is available on the Portuguese Consumer Portal, at www.consumidor.gov.pt."
+        ]
+      },
+      {
+        "heading": "6. Intellectual property",
+        "paragraphs": [
+          "The texts, images, logos and other content of this website belong to {entidade} or are used with permission, and may not be reproduced without prior consent."
+        ]
+      },
+      {
+        "heading": "7. Governing law",
+        "paragraphs": [
+          "Use of this website is governed by Portuguese law."
+        ]
+      }
+    ]
+  }
+}

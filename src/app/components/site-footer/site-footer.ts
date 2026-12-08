@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Consent } from '../../core/consent';
 import { Content } from '../../core/content';
 import { Fill } from '../../core/fill';
+import { Lang } from '../../core/lang';
 
 @Component({
   selector: 'app-site-footer',
@@ -14,6 +15,7 @@ import { Fill } from '../../core/fill';
 export class SiteFooter {
   private readonly content = inject(Content);
   protected readonly consent = inject(Consent);
+  protected readonly lang = inject(Lang);
   protected readonly t = this.content.ui;
   protected readonly site = this.content.site;
   protected readonly contact = this.content.contact;

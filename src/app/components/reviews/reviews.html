@@ -15,7 +15,7 @@
           <div class="reviews-consent card card-body border-0 shadow-sm text-center mx-auto p-4" appReveal>
             <p class="small text-body-secondary mb-3">
               {{ t.reviews.consent }} {{ t.common.learnMore }}
-              <a routerLink="/politica-de-cookies">{{ t.common.cookiePolicy }}</a>.
+              <a [routerLink]="lang.links().cookies">{{ t.common.cookiePolicy }}</a>.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
               <button type="button" class="btn btn-primary px-4" (click)="consent.decide(true)">{{ t.reviews.accept }}</button>

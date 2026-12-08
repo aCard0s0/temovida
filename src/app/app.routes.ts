@@ -1,31 +1,21 @@
-import { Routes } from '@angular/router';
+import { Route, Routes } from '@angular/router';
+import { LANGUAGES } from './core/lang';
 
+const home = () => import('./pages/home/home').then((m) => m.Home);
 const legalPage = () => import('./pages/legal-page/legal-page').then((m) => m.LegalPage);
 
-/** `data.page` is the key of the page's title and description in `db/ui.json` (see `Seo`). */
+/**
+ * Every page exists once per language, at the paths listed in `LANGUAGES` (`/` and `/en`, ...).
+ * `data.page` is the key of the page's title and description in `ui.json` (see `Seo`).
+ */
+const pages = Object.values(LANGUAGES).flatMap((language): Route[] => [
+  { path: language.home, pathMatch: 'full', data: { page: 'home' }, loadComponent: home },
+  ...Object.entries(language.pages).map(([page, path]): Route => ({ path, data: { page }, loadComponent: legalPage })),
+]);
+
 export const routes: Routes = [
-  {
-    path: '',
-    pathMatch: 'full',
-    data: { page: 'home' },
-    loadComponent: () => import('./pages/home/home').then((m) => m.Home),
-  },
+  ...pages,
   { path: 'home', redirectTo: '' },
-  {
-    path: 'politica-de-privacidade',
-    data: { page: 'privacy' },
-    loadComponent: legalPage,
-  },
-  {
-    path: 'politica-de-cookies',
-    data: { page: 'cookies' },
-    loadComponent: legalPage,
-  },
-  {
-    path: 'aviso-legal',
-    data: { page: 'terms' },
-    loadComponent: legalPage,
-  },
   {
     path: '**',
     data: { page: 'notFound' },

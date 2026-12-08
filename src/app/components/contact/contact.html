@@ -49,7 +49,7 @@
               <dt>{{ c.saturday }}</dt>
               <dd>{{ info.hours.saturday }}</dd>
               <dt>{{ c.sunday }}</dt>
-              <dd>{{ info.hours.sunday }}</dd>
+              <dd>{{ info.hours.sunday ?? c.closed }}</dd>
             </dl>
           </div>
 
@@ -138,7 +138,7 @@
                   <input id="consent" type="checkbox" class="form-check-input" formControlName="consent" required
                          [class.is-invalid]="invalid('consent')" [attr.aria-describedby]="invalid('consent') ? 'consent-error' : null">
                   <label for="consent" class="form-check-label small">
-                    {{ f.consentBefore }} <a routerLink="/politica-de-privacidade">{{ t.common.privacyPolicy }}</a> {{ f.consentAfter }}
+                    {{ f.consentBefore }} <a [routerLink]="lang.links().privacy">{{ t.common.privacyPolicy }}</a> {{ f.consentAfter }}
                     <span aria-hidden="true">*</span>
                   </label>
                   @if (invalid('consent')) {
@@ -172,7 +172,7 @@
             <p class="mx-auto mb-1 fw-semibold">{{ info.address }}</p>
             <p class="small text-body-secondary mx-auto mb-3">
               {{ c.map.consent }} {{ t.common.learnMore }}
-              <a routerLink="/politica-de-cookies">{{ t.common.cookiePolicy }}</a>.
+              <a [routerLink]="lang.links().cookies">{{ t.common.cookiePolicy }}</a>.
             </p>
             <div class="d-flex flex-wrap justify-content-center gap-2">
               <button type="button" class="btn btn-primary px-4" (click)="consent.decide(true)">{{ c.map.accept }}</button>

@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
-import { Content, whatsappUrl } from '../../core/content';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Content } from '../../core/content';
 
 @Component({
   selector: 'app-whatsapp-float',
@@ -16,10 +16,6 @@ import { Content, whatsappUrl } from '../../core/content';
 })
 export class WhatsappFloat {
   private readonly content = inject(Content);
-  private readonly contact = this.content.contact;
   protected readonly t = this.content.ui;
-  protected readonly url = computed(() => {
-    const contact = this.contact();
-    return contact ? whatsappUrl(contact.whatsapp, contact.whatsappMessage) : null;
-  });
+  protected readonly url = this.content.whatsapp;
 }

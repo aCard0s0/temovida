@@ -1,59 +1,56 @@
 # Temovida
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.3.
+Website of the Temovida physiotherapy and wellness clinic: clinical areas, the space, team, reviews and
+contacts, in Portuguese (`/`) and English (`/en`). Angular 20, Bootstrap 5; all content is in `db/`.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Commands
 
 ```bash
-ng generate component component-name
+npm start
 ```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
 ```bash
-ng generate --help
+npm run build
 ```
-
-## Building
-
-To build the project run:
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Content
 
-## Running unit tests
+- Texts and data are JSON files in `db/` (Portuguese) and `db/en/` (English). A text changed in one
+  language must be changed in the other; `npm test` fails when the two get out of step.
+- Images are in `public/assets/images/`.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Publishing
+
+The site is served by GitHub Pages from the `gh-pages` branch, at <https://acard0s0.github.io/temovida/>.
+To publish what is checked out:
 
 ```bash
-ng test
+bash scripts/publish.sh
 ```
 
-## Running end-to-end tests
+## Instagram posts
 
-For end-to-end (e2e) testing, run:
+The "O dia a dia no Instagram" row shows the posts listed in `db/instagram.json`, with their pictures
+in `public/assets/images/instagram/`. Both are rewritten by `scripts/fetch-instagram.mjs`, which the
+`Instagram posts` GitHub workflow runs four times a day; when there is something new it commits it
+and publishes the site.
+
+Setup, once:
+
+1. The Instagram account must be a professional (business or creator) account.
+2. Create an app at [developers.facebook.com](https://developers.facebook.com/apps) with the Instagram product,
+   add the account under "API setup with Instagram login" and press "Generate token" (it needs the
+   `instagram_business_basic` permission).
+3. Save that token as the `INSTAGRAM_TOKEN` secret of the GitHub repository.
+4. The token lasts 60 days. To have the workflow renew it every week, also add a `SECRETS_PAT` secret:
+   a fine-grained personal access token with "Secrets: read and write" on this repository.
+
+To run it by hand:
 
 ```bash
-ng e2e
+INSTAGRAM_TOKEN=... node scripts/fetch-instagram.mjs
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

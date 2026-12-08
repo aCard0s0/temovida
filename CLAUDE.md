@@ -7,12 +7,14 @@ Webapp dedicated to showing and announcing wellness and physiotherapy services (
 - Angular 20 (standalone components), TypeScript ~5.8, SCSS, Bootstrap 5
 - Tests: Karma + Jasmine
 - Static content lives in `db/*.json`; images in `public/assets/images/`
+- Two languages: Portuguese (default, `/`, `db/*.json`) and English (`/en`, `db/en/*.json`). Every text change goes in both; paths per language are in `src/app/core/lang.ts`
 
 ## Commands
 
 - `npm start` — dev server
 - `npm run build` — production build
 - `npm test` — unit tests
+- `bash scripts/publish.sh` — build and publish to GitHub Pages (`gh-pages` branch)
 
 ## Angular best practices
 

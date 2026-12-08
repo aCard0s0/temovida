@@ -6,7 +6,7 @@
           <h2 id="cookie-banner-title" class="h6 mb-1">{{ t.cookieBanner.title }}</h2>
           <p class="small mb-3 mb-lg-0">
             {{ t.cookieBanner.text }} {{ t.common.learnMore }}
-            <a routerLink="/politica-de-cookies">{{ t.common.cookiePolicy }}</a>.
+            <a [routerLink]="lang.links().cookies">{{ t.common.cookiePolicy }}</a>.
           </p>
         </div>
         <div class="d-flex gap-2 flex-shrink-0">

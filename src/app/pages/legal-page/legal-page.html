@@ -1,6 +1,6 @@
 <article class="container section legal">
   @if (document(); as doc) {
-    <nav [attr.aria-label]="t()?.legalPage?.breadcrumbLabel" class="small mb-3"><a routerLink="/">{{ t()?.legalPage?.home }}</a> <span aria-hidden="true">/</span> {{ doc.title }}</nav>
+    <nav [attr.aria-label]="t()?.legalPage?.breadcrumbLabel" class="small mb-3"><a [routerLink]="lang.links().home">{{ t()?.legalPage?.home }}</a> <span aria-hidden="true">/</span> {{ doc.title }}</nav>
     <h1 class="section-title">{{ doc.title }}</h1>
     @if (legal(); as legal) {
       <p class="small text-body-secondary">{{ t()?.legalPage?.updated }} {{ legal.lastUpdated | date: 'dd/MM/yyyy' }}</p>

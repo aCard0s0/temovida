@@ -1,5 +1,6 @@
 import { httpResource } from '@angular/common/http';
-import { computed, Injectable, Signal, signal } from '@angular/core';
+import { computed, inject, Injectable, linkedSignal, Signal, signal } from '@angular/core';
+import { Lang } from './lang';
 
 export interface ImageRef {
   src: string;
@@ -25,11 +26,8 @@ export interface ClinicalArea {
   title: string;
   description: string;
   icon: string;
-  /**
-   * Picture for the card and the details dialog. A photo is cropped to fill (`position` is the CSS
-   * object-position of the crop); an `illustration` is a line drawing shown whole on its own background.
-   */
-  image?: ImageRef & { position?: string; illustration?: boolean };
+  /** Line drawing for the card and the details dialog, shown whole on the colour of its own paper. */
+  image: ImageRef;
   paragraphs: string[];
   /** Heading and entries of the bullet list, e.g. "Em que situações pode ajudar?". */
   listTitle?: string;
@@ -39,22 +37,24 @@ export interface ClinicalArea {
   post?: string;
 }
 
+/** A photo of the clinic, from `db/gallery.json`. */
+export interface GalleryItem extends ImageRef {
+  title: string;
+  description: string;
+}
+
 /**
- * One slide of the gallery carousel.
- * - `image`: `src` is the picture.
- * - `video` with `src`: plays inline (`poster` is the still shown before playing).
- * - `video` without `src`: shows the `poster` and opens `link` (e.g. an Instagram reel).
+ * One of the latest Instagram posts, from `db/instagram.json`. That file and the pictures in
+ * `public/assets/images/instagram/` are rewritten by `scripts/fetch-instagram.mjs`.
  */
-export interface GalleryItem {
+export interface InstagramPost {
+  id: string;
   type: 'image' | 'video';
-  src?: string;
-  poster?: string;
-  alt: string;
-  title?: string;
-  description?: string;
-  /** External page for this item, such as the original social media post. */
-  link?: string;
-  source?: 'instagram' | 'facebook';
+  /** Local copy of the picture (the cover, for a video or an album). */
+  image: string;
+  caption: string;
+  alt: string | null;
+  link: string;
 }
 
 export interface TeamMember {
@@ -73,11 +73,11 @@ export interface ContactInfo {
   phone: string;
   whatsapp: string;
   email: string;
-  hours: { weekdays: string; saturday: string; sunday: string };
+  /** `null` means closed. */
+  hours: { weekdays: string; saturday: string; sunday: string | null };
   mapsQuery: string;
   /** Google Maps Platform browser key and the clinic's Place ID; `null` until configured. */
   google: { apiKey: string | null; placeId: string | null };
-  whatsappMessage: string;
 }
 
 export interface SocialLink {
@@ -125,7 +125,8 @@ export type LegalPages = Record<string, LegalDocument>;
 
 /**
  * Every piece of interface text (labels, headings, messages), from `db/ui.json`.
- * The type is read from the file itself, so a text that is missing there fails the build.
+ * The type is read from the file itself, so a text that is missing there fails the build;
+ * `translations.spec.ts` checks that the other languages have the same texts.
  */
 export type UiText = typeof import('../../../db/ui.json');
 
@@ -139,7 +140,8 @@ export function whatsappUrl(phone: string, message: string): string {
 }
 
 /**
- * Static site content, served from `db/*.json`.
+ * Static site content, served from `db/*.json`. Files with text exist once per language
+ * (Portuguese in `db/`, English in `db/en/`) and follow the language of the page.
  * Each signal is `undefined` / empty until its file has loaded (or if it fails).
  */
 @Injectable({ providedIn: 'root' })
@@ -149,20 +151,39 @@ export class Content {
   readonly stats = list<Stat>('stats');
   readonly areas = list<ClinicalArea>('clinical-areas');
   readonly gallery = list<GalleryItem>('gallery');
+  readonly instagram = list<InstagramPost>('instagram', SHARED);
   readonly team = list<TeamMember>('team');
-  readonly contact = one<ContactInfo>('contact-info');
-  readonly social = list<SocialLink>('social-media');
-  readonly legal = one<LegalInfo>('legal');
+  readonly contact = one<ContactInfo>('contact-info', SHARED);
+  readonly social = list<SocialLink>('social-media', SHARED);
+  readonly legal = one<LegalInfo>('legal', SHARED);
+
+  /** WhatsApp chat with the clinic, opened with the general booking message. */
+  readonly whatsapp = computed(() => {
+    const contact = this.contact();
+    const ui = this.ui();
+    return contact && ui ? whatsappUrl(contact.whatsapp, ui.common.whatsappMessage) : null;
+  });
 }
 
-/** Loads `db/<name>.json`; must be called in an injection context. */
-export function one<T>(name: string): Signal<T | undefined> {
-  const resource = httpResource<T>(() => `db/${name}.json`);
-  return computed(() => (resource.hasValue() ? resource.value() : undefined));
+/** Marks a file that has no text to translate and is the same for every language. */
+const SHARED = false;
+
+/**
+ * Loads `db/<name>.json` in the language of the page (or the single shared file when
+ * `translated` is false); must be called in an injection context.
+ */
+export function one<T>(name: string, translated = true): Signal<T | undefined> {
+  const lang = inject(Lang);
+  const resource = httpResource<T>(() => `db/${translated ? lang.config().folder : ''}${name}.json`);
+  // On a language change the previous texts stay until the new ones arrive, so the page does not collapse.
+  return linkedSignal<T | undefined, T | undefined>({
+    source: () => (resource.hasValue() ? resource.value() : undefined),
+    computation: (value, previous) => value ?? previous?.value,
+  });
 }
 
-function list<T>(name: string): Signal<T[]> {
-  const item = one<T[]>(name);
+function list<T>(name: string, translated = true): Signal<T[]> {
+  const item = one<T[]>(name, translated);
   return computed(() => item() ?? []);
 }
 

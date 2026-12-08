@@ -50,11 +50,33 @@
   color: var(--brown);
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 2.75rem; // 44px touch target
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: 50rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #2b332a;
+  text-decoration: none;
+  transition: background-color 0.3s;
+
+  &:hover {
+    background: #dfe9dd;
+  }
+}
+
 .book-btn {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem; // 44px touch target
-  white-space: nowrap;
+  // `pre` keeps the space between the two words, which are separate flex items.
+  white-space: pre;
 }
 
 // Phones and tablets: tab bar fixed to the bottom of the screen.

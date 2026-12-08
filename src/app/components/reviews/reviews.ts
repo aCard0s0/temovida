@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Consent } from '../../core/consent';
 import { Content } from '../../core/content';
 import { Fill } from '../../core/fill';
+import { Lang } from '../../core/lang';
 import { Reveal } from '../../core/reveal';
 
 /** The parts of a Places API (New) "Place Details" response used here. */
@@ -38,6 +39,7 @@ export interface GoogleReview {
 export class Reviews {
   protected readonly consent = inject(Consent);
   private readonly content = inject(Content);
+  protected readonly lang = inject(Lang);
   private readonly contact = this.content.contact;
   protected readonly t = this.content.ui;
 
@@ -52,7 +54,7 @@ export class Reviews {
     return config && this.consent.google()
       ? {
           url: `https://places.googleapis.com/v1/places/${encodeURIComponent(config.placeId)}`,
-          params: { fields: 'rating,userRatingCount,googleMapsUri,reviews', languageCode: 'pt-PT', key: config.apiKey },
+          params: { fields: 'rating,userRatingCount,googleMapsUri,reviews', languageCode: this.lang.config().locale, key: config.apiKey },
         }
       : undefined;
   });
@@ -62,12 +64,13 @@ export class Reviews {
   /** Overall rating; `null` while loading, on error, or when the listing has no ratings yet. */
   protected readonly summary = computed(() => {
     const place = this.place.hasValue() ? this.place.value() : undefined;
+    const locale = this.lang.config().locale;
     if (!place?.rating || !place.userRatingCount) {
       return null;
     }
     return {
       rating: place.rating,
-      label: place.rating.toLocaleString('pt-PT', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+      label: place.rating.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
       count: place.userRatingCount,
     };
   });

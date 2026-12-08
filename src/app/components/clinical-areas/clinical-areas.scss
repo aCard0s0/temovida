@@ -2,24 +2,11 @@
   overflow: hidden;
 }
 
-.area-media {
+// The pictures are line drawings: shown whole, on the colour of their own paper.
+.area-media,
+.area-dialog-media {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, var(--sage-tint), #dfe8dd);
-
-  img {
-    object-fit: cover;
-    transition: transform 0.8s var(--ease-out);
-  }
-
-  .area-card:hover & img {
-    transform: scale(1.06);
-  }
-}
-
-// Line drawings are shown whole, slightly enlarged, on the colour of their own paper.
-.area-media.is-illustration,
-.area-dialog-media.is-illustration {
   background: #f3e8da;
 
   img {
@@ -27,14 +14,7 @@
   }
 }
 
-// Stacked layout (phones): a taller frame, so the drawing is not shrunk into a wide strip.
-@media (max-width: 767.98px) {
-  .area-dialog-media.is-illustration {
-    aspect-ratio: 4 / 3;
-  }
-}
-
-.area-media.is-illustration {
+.area-media {
   // Enlarged, and clipped back to the frame so the drawing never spills over the card text.
   img {
     transform: scale(1.25);
@@ -46,15 +26,6 @@
     transform: scale(1.32);
     clip-path: inset(12.2%);
   }
-}
-
-.area-media-icon {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 3.5rem;
-  color: rgba(74, 102, 70, 0.35);
 }
 
 .area-badge {
@@ -86,30 +57,16 @@
 }
 
 .area-dialog {
-  width: min(44rem, calc(100vw - 2rem));
+  width: min(60rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
   border-radius: 1.25rem;
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
 
-  &.has-image {
-    width: min(60rem, calc(100vw - 2rem));
-  }
-
   &::backdrop {
     background: rgba(31, 41, 30, 0.55);
     backdrop-filter: blur(3px);
-  }
-}
-
-.area-dialog-media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: var(--sage-tint);
-
-  img {
-    object-fit: cover;
   }
 }
 
@@ -118,7 +75,7 @@
 }
 
 @media (min-width: 768px) {
-  .has-image .area-dialog-grid {
+  .area-dialog-grid {
     display: grid;
     grid-template-columns: 2fr 3fr;
   }

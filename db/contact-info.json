@@ -6,12 +6,11 @@
   "hours": {
     "weekdays": "08:00 - 18:00",
     "saturday": "08:00 - 14:00",
-    "sunday": "Fechado"
+    "sunday": null
   },
   "google": {
     "apiKey": "AIzaSyCbYLKySD56TpeYRxFneKoWt7j8vzMh76Q",
     "placeId": "ChIJ__q_NACtJQ0RlLOMNEkZe60"
   },
-  "mapsQuery": "Temovida, Rua da Feira, Edifício São Pedro Loja C, 4905-341 Barroselas",
-  "whatsappMessage": "Olá! Gostaria de marcar uma consulta na Temovida."
+  "mapsQuery": "Temovida, Rua da Feira, Edifício São Pedro Loja C, 4905-341 Barroselas"
 }

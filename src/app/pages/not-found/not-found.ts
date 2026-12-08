@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Content } from '../../core/content';
+import { Lang } from '../../core/lang';
 
 @Component({
   selector: 'app-not-found',
@@ -11,7 +12,7 @@ import { Content } from '../../core/content';
         <p class="eyebrow">{{ t.notFound.eyebrow }}</p>
         <h1 class="section-title">{{ t.notFound.title }}</h1>
         <p class="section-lead mx-auto mb-4">{{ t.notFound.lead }}</p>
-        <a class="btn btn-primary btn-lg px-4" routerLink="/">{{ t.notFound.back }}</a>
+        <a class="btn btn-primary btn-lg px-4" [routerLink]="lang.links().home">{{ t.notFound.back }}</a>
       </div>
     }
   `,
@@ -19,4 +20,5 @@ import { Content } from '../../core/content';
 })
 export class NotFound {
   protected readonly t = inject(Content).ui;
+  protected readonly lang = inject(Lang);
 }

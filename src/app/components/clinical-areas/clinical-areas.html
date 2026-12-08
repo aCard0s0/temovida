@@ -9,13 +9,8 @@
     @for (area of areas(); track area.slug; let i = $index) {
       <li class="col-sm-6 col-lg-3" [appReveal]="(i % 4) * 90">
         <article class="card card-lift area-card h-100">
-          <div class="area-media" [class.is-illustration]="area.image?.illustration">
-            @if (area.image; as image) {
-              <img [ngSrc]="image.src" [alt]="image.alt" fill sizes="(min-width: 992px) 20rem, (min-width: 576px) 45vw, 92vw"
-                   [style.object-position]="image.position">
-            } @else {
-              <span class="area-media-icon"><i [class]="area.icon" aria-hidden="true"></i></span>
-            }
+          <div class="area-media">
+            <img [ngSrc]="area.image.src" [alt]="area.image.alt" fill sizes="(min-width: 992px) 20rem, (min-width: 576px) 45vw, 92vw">
             <span class="icon-badge area-badge"><i [class]="area.icon" aria-hidden="true"></i></span>
           </div>
           <div class="card-body d-flex flex-column p-4 pt-5">
@@ -32,15 +27,13 @@
   </ul>
 </div>
 
-<dialog #dialog class="area-dialog" [class.has-image]="selected()?.image" aria-labelledby="area-dialog-title"
+<dialog #dialog class="area-dialog" aria-labelledby="area-dialog-title"
         (close)="selected.set(null)" (click)="onDialogClick($event)">
   @if (selected(); as area) {
     <div class="area-dialog-grid">
-      @if (area.image; as image) {
-        <div class="area-dialog-media" [class.is-illustration]="image.illustration">
-          <img [ngSrc]="image.src" [alt]="image.alt" fill sizes="(min-width: 768px) 22rem, 100vw" [style.object-position]="image.position">
-        </div>
-      }
+      <div class="area-dialog-media">
+        <img [ngSrc]="area.image.src" [alt]="area.image.alt" fill sizes="(min-width: 768px) 22rem, 100vw">
+      </div>
       <div class="area-dialog-body">
         <header class="d-flex align-items-start gap-3 mb-4">
           <span class="icon-badge"><i [class]="area.icon" aria-hidden="true"></i></span>

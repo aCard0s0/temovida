@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signa
 import { Router } from '@angular/router';
 import { ClinicalArea, Content, fill, UiState, whatsappUrl } from '../../core/content';
 import { Fill } from '../../core/fill';
+import { Lang } from '../../core/lang';
 import { Reveal } from '../../core/reveal';
 
 @Component({
@@ -16,6 +17,7 @@ export class ClinicalAreas {
   private readonly content = inject(Content);
   private readonly ui = inject(UiState);
   private readonly router = inject(Router);
+  private readonly lang = inject(Lang);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
   protected readonly t = this.content.ui;
@@ -48,6 +50,6 @@ export class ClinicalAreas {
   protected book(area: ClinicalArea): void {
     this.ui.requestedArea.set(area.title);
     this.close();
-    void this.router.navigate(['/'], { fragment: 'contactos' });
+    void this.router.navigate([this.lang.links().home], { fragment: 'contactos' });
   }
 }

@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Content, fill, LegalDocument, LegalPages, one } from '../../core/content';
+import { Lang } from '../../core/lang';
 
 @Component({
   selector: 'app-legal-page',
@@ -17,6 +18,7 @@ export class LegalPage {
   private readonly content = inject(Content);
   private readonly pages = one<LegalPages>('legal-pages');
   protected readonly t = this.content.ui;
+  protected readonly lang = inject(Lang);
   protected readonly legal = this.content.legal;
 
   /** Values available as `{token}` placeholders inside the legal texts. */

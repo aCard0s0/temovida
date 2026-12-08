@@ -1,0 +1,50 @@
+[
+  {
+    "src": "assets/images/carousel/consultorio1.jpeg",
+    "alt": "Temovida's movement room, with a physiotherapist guiding a pregnant woman sitting on an exercise ball",
+    "title": "Movement room",
+    "description": "A spacious room for therapeutic exercise and classes"
+  },
+  {
+    "src": "assets/images/carousel/consultorio2.jpeg",
+    "alt": "Movement room with a mirrored wall and a person doing an exercise on the mat",
+    "title": "Clinical Pilates and Yoga",
+    "description": "Small-group classes, at your own pace"
+  },
+  {
+    "src": "assets/images/carousel/consultorio3.jpeg",
+    "alt": "Temovida's reception, with a light-coloured desk and a receptionist",
+    "title": "Reception",
+    "description": "A warm welcome from the very first moment"
+  },
+  {
+    "src": "assets/images/carousel/consultorio4.jpeg",
+    "alt": "Waiting room with green chairs, pictures on the wall and the illuminated Temovida logo",
+    "title": "Waiting room",
+    "description": "A calm setting to start your appointment"
+  },
+  {
+    "src": "assets/images/carousel/consultorio6.jpeg",
+    "alt": "Physiotherapy treatment room with a treatment table, where a physiotherapist talks to a client",
+    "title": "Treatment rooms",
+    "description": "Privacy and individual attention"
+  },
+  {
+    "src": "assets/images/carousel/consultorio7.jpeg",
+    "alt": "Physiotherapy treatment room where a physiotherapist treats a client lying on the treatment table",
+    "title": "Physiotherapy",
+    "description": "Treatment focused on the cause of the symptoms"
+  },
+  {
+    "src": "assets/images/carousel/consultorio8.jpeg",
+    "alt": "Assessment room where a physiotherapist observes a client's posture next to a model of the spine",
+    "title": "Assessment",
+    "description": "Understanding the origin of the complaints before treating"
+  },
+  {
+    "src": "assets/images/carousel/consultorio5.jpeg",
+    "alt": "Consultation room with a desk, a computer and an anatomical model of the spine",
+    "title": "Consultation room",
+    "description": "Where your personalised plan begins"
+  }
+]

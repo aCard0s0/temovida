@@ -1,7 +1,8 @@
 import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Content, UiState } from '../../core/content';
+import { Lang } from '../../core/lang';
 
 /**
  * Site navigation. The same list of links is a row in the header on desktop
@@ -23,7 +24,14 @@ export class SiteHeader {
   protected readonly t = this.content.ui;
   protected readonly site = this.content.site;
   protected readonly ui = inject(UiState);
+  protected readonly lang = inject(Lang);
   protected readonly scrolled = signal(false);
+
+  /** The page being shown, in the other language (its home page when there is no equivalent). */
+  protected readonly switchLink = computed(() => {
+    const other = this.lang.other();
+    return this.lang.alternates()?.[other] ?? (other === 'pt' ? '/' : '/en');
+  });
 
   protected onScroll(): void {
     this.scrolled.set(window.scrollY > 8);

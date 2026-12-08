@@ -5,7 +5,6 @@
   "projects": {
     "temovida": {
       "projectType": "application",
-      "schematics": {},
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -24,7 +23,7 @@
                 "input": "public"
               },
               {
-                "glob": "*.json",
+                "glob": "**/*.json",
                 "input": "db",
                 "output": "db"
               }
@@ -34,7 +33,14 @@
               "node_modules/@fortawesome/fontawesome-free/css/fontawesome.min.css",
               "node_modules/@fortawesome/fontawesome-free/css/solid.min.css",
               "node_modules/@fortawesome/fontawesome-free/css/brands.min.css"
-            ]
+            ],
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": [
+                  "import"
+                ]
+              }
+            }
           },
           "configurations": {
             "production": {
@@ -72,9 +78,6 @@
           },
           "defaultConfiguration": "development"
         },
-        "extract-i18n": {
-          "builder": "@angular/build:extract-i18n"
-        },
         "test": {
           "builder": "@angular/build:karma",
           "options": {
@@ -89,7 +92,7 @@
                 "input": "public"
               },
               {
-                "glob": "*.json",
+                "glob": "**/*.json",
                 "input": "db",
                 "output": "db"
               }

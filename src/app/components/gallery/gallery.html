@@ -1,59 +1,17 @@
-<div class="container">
-  <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4" appReveal>
-    <div>
-      <p class="eyebrow">{{ t()?.gallery?.eyebrow }}</p>
-      <h2 class="section-title mb-0">{{ t()?.gallery?.title }}</h2>
-    </div>
-    <div class="d-flex gap-2">
-      <button type="button" class="btn btn-outline-primary gallery-arrow" [attr.aria-label]="t()?.gallery?.previous" [disabled]="atStart()" (click)="scroll(-1)">
-        <i class="fas fa-arrow-left" aria-hidden="true"></i>
-      </button>
-      <button type="button" class="btn btn-outline-primary gallery-arrow" [attr.aria-label]="t()?.gallery?.next" [disabled]="atEnd()" (click)="scroll(1)">
-        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-      </button>
-    </div>
-  </div>
-</div>
+@let g = t()?.gallery;
+<app-carousel [slides]="photos()" [label]="g?.trackLabel">
+  <p class="eyebrow">{{ g?.eyebrow }}</p>
+  <h2 class="section-title mb-0">{{ g?.title }}</h2>
+</app-carousel>
 
-<ul #track class="gallery-track list-unstyled mb-0" tabindex="0" [attr.aria-label]="t()?.gallery?.trackLabel"
-    (scroll)="onScroll()" appReveal>
-  @for (item of slides(); track $index) {
-    <li class="gallery-item">
-      <figure class="mb-0">
-        @if (item.type === 'video' && item.src) {
-          <div class="gallery-media">
-            <video [src]="item.src" [poster]="item.poster ?? ''" [attr.aria-label]="item.alt" controls playsinline preload="none"
-                   (play)="onPlay($event)"></video>
-          </div>
-        } @else if (item.link) {
-          <a class="gallery-media" [href]="item.link" target="_blank" rel="noopener">
-            <img [ngSrc]="(item.type === 'video' ? item.poster : item.src) ?? ''" [alt]="item.alt" fill sizes="(min-width: 992px) 24rem, 75vw">
-            @if (item.type === 'video') {
-              <span class="gallery-play" aria-hidden="true"><i class="fas fa-play"></i></span>
-            }
-            @if (item.source) {
-              <span class="gallery-source" aria-hidden="true"><i [class]="'fab fa-' + item.source"></i></span>
-            }
-            <span class="visually-hidden">— {{ item.linkLabel }}</span>
-          </a>
-        } @else {
-          <div class="gallery-media">
-            <img [ngSrc]="item.src ?? ''" [alt]="item.alt" fill sizes="(min-width: 992px) 24rem, 75vw">
-          </div>
-        }
-        @if (item.title) {
-          <figcaption>
-            <strong class="d-block">{{ item.title }}</strong>
-            @if (item.description) {
-              <span>{{ item.description }}</span>
-            }
-          </figcaption>
-        }
-      </figure>
-    </li>
-  }
-</ul>
-
-<div class="container">
-  <div class="gallery-progress" aria-hidden="true"><span [style.transform]="'scaleX(' + (0.12 + progress() * 0.88) + ')'"></span></div>
-</div>
+@if (posts().length) {
+  <app-carousel class="posts" [slides]="posts()" [label]="g?.instagram?.trackLabel">
+    <h3 class="h4 mb-1"><i class="fab fa-instagram me-2" aria-hidden="true"></i>{{ g?.instagram?.title }}</h3>
+    @if (profile(); as profile) {
+      <a class="follow" [href]="profile" target="_blank" rel="noopener">
+        {{ g?.instagram?.follow }}<span class="visually-hidden"> {{ t()?.common?.newWindow }}</span>
+        <i class="fas fa-arrow-up-right-from-square ms-1" aria-hidden="true"></i>
+      </a>
+    }
+  </app-carousel>
+}

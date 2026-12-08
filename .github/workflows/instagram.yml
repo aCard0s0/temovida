@@ -1,0 +1,71 @@
+# Keeps the "O dia a dia no Instagram" row of the site up to date.
+#
+# Secrets (Settings > Secrets and variables > Actions):
+#   INSTAGRAM_TOKEN  long-lived token of the clinic's Instagram account (see README).
+#   SECRETS_PAT      optional: fine-grained personal access token with "Secrets: read and write"
+#                    on this repository. With it, the Instagram token (valid for 60 days) is
+#                    renewed every week; without it, it must be replaced by hand before it expires.
+name: Instagram posts
+
+on:
+  schedule:
+    - cron: '17 */6 * * *' # four times a day
+    - cron: '43 3 * * 1' # weekly token renewal
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: instagram
+
+jobs:
+  update:
+    if: github.event.schedule != '43 3 * * 1'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Fetch the latest posts
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: node scripts/fetch-instagram.mjs
+
+      - name: Commit the changes
+        id: commit
+        run: |
+          git add db/instagram.json public/assets/images/instagram
+          if git diff --cached --quiet; then
+            echo "No new posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the Instagram posts"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Publish the site
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          npm ci
+          bash scripts/publish.sh
+
+  renew-token:
+    if: github.event.schedule == '43 3 * * 1'
+    runs-on: ubuntu-latest
+    env:
+      INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+      GH_TOKEN: ${{ secrets.SECRETS_PAT }}
+    steps:
+      - name: Renew the Instagram token
+        if: env.GH_TOKEN != ''
+        run: |
+          token=$(curl -fsS --get "https://graph.instagram.com/refresh_access_token" \
+            --data-urlencode "grant_type=ig_refresh_token" \
+            --data-urlencode "access_token=$INSTAGRAM_TOKEN" | jq -er .access_token)
+          echo "::add-mask::$token"
+          gh secret set INSTAGRAM_TOKEN --body "$token" --repo "$GITHUB_REPOSITORY"

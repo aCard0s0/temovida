@@ -6,7 +6,8 @@
     "learnMore": "Saiba mais na",
     "privacyPolicy": "Política de Privacidade",
     "cookiePolicy": "Política de Cookies",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "whatsappMessage": "Olá! Gostaria de marcar uma consulta na Temovida."
   },
   "pages": {
     "home": {
@@ -32,6 +33,7 @@
     "navLabel": "Navegação principal",
     "bookShort": "Marcar",
     "bookRest": "consulta",
+    "language": { "short": "EN", "label": "— English version" },
     "links": [
       { "id": "inicio", "label": "Início", "short": "Início", "icon": "fa-house", "mobileOnly": true },
       { "id": "areas", "label": "Áreas clínicas", "short": "Áreas", "icon": "fa-spa", "mobileOnly": false },
@@ -74,13 +76,14 @@
     "title": "Um lugar pensado para o seu bem-estar",
     "previous": "Anteriores",
     "next": "Seguintes",
-    "trackLabel": "Galeria de imagens e vídeos da Temovida",
-    "viewVideo": "ver o vídeo",
-    "viewPost": "ver a publicação",
-    "onSource": "no {source}",
-    "sources": {
-      "instagram": "Instagram",
-      "facebook": "Facebook"
+    "trackLabel": "Fotografias do espaço da Temovida",
+    "viewVideo": "ver o vídeo no Instagram",
+    "viewPost": "ver a publicação no Instagram",
+    "instagram": {
+      "title": "O dia a dia no Instagram",
+      "follow": "Seguir no Instagram",
+      "trackLabel": "Últimas publicações da Temovida no Instagram",
+      "postAlt": "Publicação da Temovida no Instagram"
     }
   },
   "team": {
@@ -120,6 +123,7 @@
     "weekdays": "Segunda a sexta",
     "saturday": "Sábado",
     "sunday": "Domingo e feriados",
+    "closed": "Fechado",
     "followTitle": "Siga-nos",
     "form": {
       "title": "Pedido de marcação",

@@ -1,6 +1,6 @@
 <header class="site-header" [class.is-scrolled]="scrolled()">
   <nav class="navbar container flex-nowrap" [attr.aria-label]="t()?.header?.navLabel">
-    <a class="navbar-brand d-flex align-items-center gap-2 me-0" routerLink="/" fragment="inicio">
+    <a class="navbar-brand d-flex align-items-center gap-2 me-0" [routerLink]="lang.links().home" fragment="inicio">
       <img ngSrc="assets/images/temovida-menu-logo.png" width="446" height="378" alt="" class="brand-logo" priority>
       <span class="brand-name">{{ site()?.name }}</span>
     </a>
@@ -10,7 +10,7 @@
         <li class="main-nav-item" [class.d-lg-none]="link.mobileOnly">
           <a
             class="main-nav-link"
-            routerLink="/"
+            [routerLink]="lang.links().home"
             [fragment]="link.id"
             [class.active]="ui.activeSection() === link.id"
             [attr.aria-current]="ui.activeSection() === link.id ? 'location' : null">
@@ -22,8 +22,18 @@
       }
     </ul>
 
-    <a class="btn btn-primary book-btn px-3 px-lg-4 ms-lg-3" routerLink="/" fragment="contactos">
-      <i class="far fa-calendar-check me-2 d-lg-none" aria-hidden="true"></i>{{ t()?.header?.bookShort }}<span class="d-none d-sm-inline"> {{ t()?.header?.bookRest }}</span>
+    <a
+      class="lang-switch ms-auto ms-lg-2"
+      [routerLink]="switchLink()"
+      [fragment]="ui.activeSection() ?? undefined"
+      [attr.lang]="lang.other()"
+      [attr.hreflang]="lang.other()">
+      <i class="fas fa-globe" aria-hidden="true"></i>{{ t()?.header?.language?.short }}
+      <span class="visually-hidden">{{ t()?.header?.language?.label }}</span>
+    </a>
+
+    <a class="btn btn-primary book-btn px-3 px-lg-4 ms-2" [routerLink]="lang.links().home" fragment="contactos">
+      <i class="fas fa-calendar-check me-2 d-lg-none" aria-hidden="true"></i>{{ t()?.header?.bookShort }}<span class="d-none d-sm-inline"> {{ t()?.header?.bookRest }}</span>
     </a>
   </nav>
 </header>

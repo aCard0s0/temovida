@@ -10,10 +10,10 @@
           <h1 class="hero-title rise-in" style="--i: 1">{{ site.hero.title }}</h1>
           <p class="hero-lead rise-in" style="--i: 2">{{ site.hero.lead }}</p>
           <div class="d-flex flex-wrap gap-3 rise-in" style="--i: 3">
-            <a class="btn btn-primary btn-lg px-4" routerLink="/" fragment="contactos">
+            <a class="btn btn-primary btn-lg px-4" [routerLink]="lang.links().home" fragment="contactos">
               <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>{{ t()?.common?.book }}
             </a>
-            <a class="btn btn-outline-primary btn-lg px-4" routerLink="/" fragment="areas">{{ t()?.hero?.areas }}</a>
+            <a class="btn btn-outline-primary btn-lg px-4" [routerLink]="lang.links().home" fragment="areas">{{ t()?.hero?.areas }}</a>
           </div>
           @if (whatsapp(); as url) {
             <p class="mt-4 mb-0 rise-in" style="--i: 4">

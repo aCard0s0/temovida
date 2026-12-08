@@ -35,10 +35,10 @@
       <div class="col-sm-6 col-lg-4">
         <h2 class="footer-heading">{{ t.footer.legalTitle }}</h2>
         <ul class="list-unstyled small d-grid gap-2 mb-0">
-          <li><a routerLink="/politica-de-privacidade">{{ t.common.privacyPolicy }}</a></li>
-          <li><a routerLink="/politica-de-cookies">{{ t.common.cookiePolicy }}</a></li>
+          <li><a [routerLink]="lang.links().privacy">{{ t.common.privacyPolicy }}</a></li>
+          <li><a [routerLink]="lang.links().cookies">{{ t.common.cookiePolicy }}</a></li>
           <li><button type="button" class="footer-button" (click)="consent.bannerOpen.set(true)">{{ t.footer.cookiePreferences }}</button></li>
-          <li><a routerLink="/aviso-legal">{{ t.footer.terms }}</a></li>
+          <li><a [routerLink]="lang.links().terms">{{ t.footer.terms }}</a></li>
           @if (legal(); as legal) {
             <li>
               <a [href]="legal.regulator.url" target="_blank" rel="noopener">
