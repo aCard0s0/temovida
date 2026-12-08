@@ -2,6 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, DestroyRef, Elemen
 import { ClinicalAreas } from '../../components/clinical-areas/clinical-areas';
 import { Contact } from '../../components/contact/contact';
 import { Gallery } from '../../components/gallery/gallery';
+import { Reviews } from '../../components/reviews/reviews';
 import { Hero } from '../../components/hero/hero';
 import { Stats } from '../../components/stats/stats';
 import { Team } from '../../components/team/team';
@@ -9,7 +10,7 @@ import { UiState } from '../../core/content';
 
 @Component({
   selector: 'app-home',
-  imports: [Hero, Stats, ClinicalAreas, Gallery, Team, Contact],
+  imports: [Hero, Stats, ClinicalAreas, Gallery, Team, Reviews, Contact],
   templateUrl: './home.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

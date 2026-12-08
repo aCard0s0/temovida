@@ -1,0 +1,53 @@
+.reviews-consent {
+  max-width: 40rem;
+}
+
+.rating-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.rating-number {
+  font-family: var(--bs-headings-font-family, Georgia, serif);
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--sage-green-dark);
+}
+
+// Five stars filled up to `--rating` (0–5); the value itself is in the aria-label.
+.stars {
+  display: inline-block;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+
+  &::before {
+    content: '★★★★★';
+    background: linear-gradient(90deg, #d9940b calc(var(--rating) / 5 * 100%), #d3d7d2 0);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+
+.stars-lg {
+  font-size: 1.6rem;
+}
+
+.review-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 8;
+  line-clamp: 8;
+}
+
+.review-author {
+  font-weight: 600;
+  color: inherit;
+  text-underline-offset: 0.2em;
+}

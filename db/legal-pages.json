@@ -43,7 +43,7 @@
         "heading": "6. Destinatários e subcontratantes",
         "paragraphs": [
           "Os seus dados são acedidos apenas por profissionais da {entidade} sujeitos a dever de sigilo. Recorremos a prestadores de serviços (por exemplo, de correio eletrónico e de alojamento do sítio) que atuam segundo as nossas instruções. Não vendemos nem cedemos dados a terceiros para fins de marketing.",
-          "Se optar por contactar-nos por WhatsApp ou por carregar o mapa do Google Maps, os seus dados são também tratados por essas entidades, nos termos das respetivas políticas de privacidade, o que pode implicar transferências para fora do Espaço Económico Europeu."
+          "Se optar por contactar-nos por WhatsApp ou por aceitar os conteúdos da Google (mapa do Google Maps e avaliações do Google), os seus dados são também tratados por essas entidades, nos termos das respetivas políticas de privacidade, o que pode implicar transferências para fora do Espaço Económico Europeu."
         ]
       },
       {
@@ -80,20 +80,25 @@
       {
         "heading": "2. Cookies utilizados por este sítio",
         "paragraphs": [
-          "A {entidade} não instala cookies próprios neste sítio. Os tipos de letra e os ícones são servidos a partir do nosso próprio alojamento, sem recurso a serviços externos. Por esse motivo não lhe é apresentado um aviso de consentimento de cookies."
+          "A {entidade} utiliza neste sítio um único cookie próprio, estritamente necessário: «temovida_consent», que guarda durante seis meses a sua escolha sobre os conteúdos da Google (aceitar ou recusar), para não voltarmos a perguntar em cada visita. Não contém dados pessoais nem é partilhado com terceiros. Os tipos de letra e os ícones são servidos a partir do nosso próprio alojamento, sem recurso a serviços externos."
         ]
       },
       {
-        "heading": "3. Serviços de terceiros ativados por si",
+        "heading": "3. Conteúdos da Google, sujeitos ao seu consentimento",
         "items": [
-          "Google Maps: o mapa da secção de contactos só é carregado depois de clicar em «Carregar mapa». A partir desse momento, a Google recebe o seu endereço IP e pode instalar cookies no seu dispositivo, nos termos da política de privacidade da Google.",
+          "Google Maps: o mapa da secção de contactos.",
+          "Avaliações do Google: a classificação e as avaliações mais recentes da {entidade}, lidas em tempo real a partir do Google, incluindo o nome e a fotografia de perfil de quem as publicou.",
+          "Em ambos os casos, a Google recebe o seu endereço IP e pode instalar cookies no seu dispositivo, nos termos da política de privacidade da Google. Se recusar, nada é pedido à Google e o sítio continua a funcionar: são-lhe apresentadas simples hiperligações para o Google Maps.",
           "WhatsApp e redes sociais: as ligações para o WhatsApp e para as nossas páginas nas redes sociais são simples hiperligações. Só quando as abre é que essas plataformas tratam os seus dados, segundo as respetivas políticas."
+        ],
+        "paragraphs": [
+          "Na primeira visita perguntamos-lhe se aceita os conteúdos da Google. Só depois de aceitar — no aviso de cookies, ou nos botões da secção de contactos e da secção de avaliações — é que são carregados:"
         ]
       },
       {
         "heading": "4. Como gerir cookies",
         "paragraphs": [
-          "Pode eliminar ou bloquear cookies nas definições do seu navegador. Se já carregou o mapa e pretende remover os cookies da Google, elimine os dados de navegação relativos a google.com."
+          "Pode alterar ou retirar o seu consentimento a qualquer momento em «Preferências de cookies», no rodapé do sítio. Pode também eliminar ou bloquear cookies nas definições do seu navegador. Se já aceitou os conteúdos da Google e pretende remover os respetivos cookies, elimine os dados de navegação relativos a google.com."
         ]
       },
       {

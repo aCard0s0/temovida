@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, ElementRef, injec
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { Consent } from '../../core/consent';
 import { Content, UiState, whatsappUrl } from '../../core/content';
 import { Reveal } from '../../core/reveal';
 
@@ -14,6 +15,7 @@ import { Reveal } from '../../core/reveal';
 })
 export class Contact {
   private readonly content = inject(Content);
+  protected readonly consent = inject(Consent);
   private readonly ui = inject(UiState);
   private readonly sanitizer = inject(DomSanitizer);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -38,7 +40,6 @@ export class Contact {
 
   protected readonly submitted = signal(false);
   protected readonly sent = signal(false);
-  protected readonly mapLoaded = signal(false);
 
   protected readonly whatsapp = computed(() => {
     const info = this.info();
@@ -52,12 +53,17 @@ export class Contact {
 
   protected readonly mapEmbed = computed(() => {
     const info = this.info();
+    if (!info) {
+      return null;
+    }
+    // With a key the Maps Embed API pins the clinic's own Google listing; without one it falls back to a search.
+    const { apiKey, placeId } = info.google;
+    const url =
+      apiKey && placeId
+        ? `https://www.google.com/maps/embed/v1/place?key=${encodeURIComponent(apiKey)}&q=place_id:${encodeURIComponent(placeId)}&language=pt-PT`
+        : `https://www.google.com/maps?q=${encodeURIComponent(info.mapsQuery)}&output=embed`;
     // The URL is built from our own JSON content, never from visitor input.
-    return info
-      ? this.sanitizer.bypassSecurityTrustResourceUrl(
-          `https://www.google.com/maps?q=${encodeURIComponent(info.mapsQuery)}&output=embed`,
-        )
-      : null;
+    return this.sanitizer.bypassSecurityTrustResourceUrl(url);
   });
 
   constructor() {

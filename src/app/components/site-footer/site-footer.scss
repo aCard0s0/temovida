@@ -13,6 +13,20 @@
   }
 }
 
+// A button that reads as one of the footer links.
+.footer-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: #cfe0cc;
+  }
+}
+
 .footer-brand {
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   font-size: 1.5rem;

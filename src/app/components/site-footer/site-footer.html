@@ -36,6 +36,7 @@
         <ul class="list-unstyled small d-grid gap-2 mb-0">
           <li><a routerLink="/politica-de-privacidade">Política de Privacidade</a></li>
           <li><a routerLink="/politica-de-cookies">Política de Cookies</a></li>
+          <li><button type="button" class="footer-button" (click)="consent.bannerOpen.set(true)">Preferências de cookies</button></li>
           <li><a routerLink="/aviso-legal">Aviso Legal e Resolução de Litígios</a></li>
           @if (legal(); as legal) {
             <li>

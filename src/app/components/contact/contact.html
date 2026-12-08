@@ -165,18 +165,18 @@
     </div>
 
     <div class="map mt-5" appReveal>
-      @if (mapLoaded()) {
-        <iframe [src]="mapEmbed()" title="Mapa com a localização da Temovida" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>
+      @if (consent.google()) {
+        <iframe [src]="mapEmbed()" title="Mapa com a localização da Temovida" loading="lazy" referrerpolicy="strict-origin" allowfullscreen></iframe>
       } @else {
         <div class="map-consent text-center">
           <span class="icon-badge mb-3"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
           <p class="mx-auto mb-1 fw-semibold">{{ info.address }}</p>
           <p class="small text-body-secondary mx-auto mb-3">
-            O mapa é disponibilizado pelo Google Maps. Ao carregá-lo, o seu endereço IP é transmitido à Google, que pode
-            instalar cookies no seu dispositivo. Saiba mais na <a routerLink="/politica-de-cookies">Política de Cookies</a>.
+            O mapa é disponibilizado pelo Google Maps. Ao aceitar, o seu endereço IP é transmitido à Google, que pode
+            instalar cookies no seu dispositivo, e passamos a mostrar os conteúdos da Google neste sítio. Saiba mais na <a routerLink="/politica-de-cookies">Política de Cookies</a>.
           </p>
           <div class="d-flex flex-wrap justify-content-center gap-2">
-            <button type="button" class="btn btn-primary px-4" (click)="mapLoaded.set(true)">Carregar mapa</button>
+            <button type="button" class="btn btn-primary px-4" (click)="consent.decide(true)">Aceitar e carregar mapa</button>
             <a class="btn btn-outline-primary px-4" [href]="mapsLink()" target="_blank" rel="noopener">
               Como chegar<span class="visually-hidden"> (abre o Google Maps numa nova janela)</span>
             </a>

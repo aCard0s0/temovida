@@ -72,6 +72,8 @@ export interface ContactInfo {
   email: string;
   hours: { weekdays: string; saturday: string; sunday: string };
   mapsQuery: string;
+  /** Google Maps Platform browser key and the clinic's Place ID; `null` until configured. */
+  google: { apiKey: string | null; placeId: string | null };
   whatsappMessage: string;
 }
 

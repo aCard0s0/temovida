@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Consent } from '../../core/consent';
 import { Content } from '../../core/content';
 
 @Component({
@@ -11,6 +12,7 @@ import { Content } from '../../core/content';
 })
 export class SiteFooter {
   private readonly content = inject(Content);
+  protected readonly consent = inject(Consent);
   protected readonly site = this.content.site;
   protected readonly contact = this.content.contact;
   protected readonly legal = this.content.legal;

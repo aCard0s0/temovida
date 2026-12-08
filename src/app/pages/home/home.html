@@ -24,6 +24,10 @@
   }
 </section>
 
+@defer (on idle) {
+  <app-reviews />
+}
+
 <section id="contactos" class="section section-tint" aria-label="Contactos">
   @defer (on idle) {
     <app-contact />

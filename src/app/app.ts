@@ -1,6 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CookieBanner } from './components/cookie-banner/cookie-banner';
 import { SiteFooter } from './components/site-footer/site-footer';
 import { SiteHeader } from './components/site-header/site-header';
 import { WhatsappFloat } from './components/whatsapp-float/whatsapp-float';
@@ -8,7 +9,7 @@ import { Seo } from './core/seo';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, SiteHeader, SiteFooter, WhatsappFloat],
+  imports: [RouterOutlet, CookieBanner, SiteHeader, SiteFooter, WhatsappFloat],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

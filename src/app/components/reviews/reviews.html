@@ -1,0 +1,82 @@
+@if (config()) {
+  <section id="avaliacoes" class="section section-beige" aria-label="Avaliações">
+    <div class="container">
+      <div class="text-center mx-auto mb-5" appReveal>
+        <p class="eyebrow">Avaliações</p>
+        <h2 class="section-title">O que dizem de nós</h2>
+        <p class="section-lead mx-auto">
+          <i class="fab fa-google" aria-hidden="true"></i>
+          Opiniões de quem já nos visitou, publicadas no Google.
+        </p>
+      </div>
+
+      @if (!consent.google()) {
+        <div class="reviews-consent card card-body border-0 shadow-sm text-center mx-auto p-4" appReveal>
+          <p class="small text-body-secondary mb-3">
+            As avaliações são carregadas a partir do Google. Ao aceitar, o seu endereço IP é transmitido à Google, que
+            pode instalar cookies no seu dispositivo, e passamos a mostrar os conteúdos da Google neste sítio. Saiba mais
+            na <a routerLink="/politica-de-cookies">Política de Cookies</a>.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button type="button" class="btn btn-primary px-4" (click)="consent.decide(true)">Aceitar e mostrar avaliações</button>
+            <a class="btn btn-outline-primary px-4" [href]="reviewsLink()" target="_blank" rel="noopener">
+              Ver no Google<span class="visually-hidden"> (abre numa nova janela)</span>
+            </a>
+          </div>
+        </div>
+      } @else {
+        @let summary = this.summary();
+        <div aria-live="polite">
+          @if (loading()) {
+            <p class="text-center text-body-secondary">A carregar as avaliações…</p>
+          } @else if (summary) {
+            <p class="rating-summary" appReveal>
+              <span class="rating-number">{{ summary.label }}</span>
+              <span class="stars stars-lg" role="img" [attr.aria-label]="summary.label + ' em 5 estrelas'" [style.--rating]="summary.rating"></span>
+              <span class="text-body-secondary">{{ summary.count }} {{ summary.count === 1 ? 'avaliação' : 'avaliações' }} no Google</span>
+            </p>
+
+            <ul class="row g-4 justify-content-center list-unstyled mb-0">
+              @for (review of reviews(); track review.name; let i = $index) {
+                <li class="col-md-6 col-lg-4" [appReveal]="i * 90">
+                  <article class="card card-lift h-100">
+                    <div class="card-body p-4 d-flex flex-column gap-3">
+                      <span class="stars" role="img" [attr.aria-label]="review.rating + ' em 5 estrelas'" [style.--rating]="review.rating"></span>
+                      <blockquote class="review-text mb-0">{{ review.text?.text }}</blockquote>
+                      <footer class="d-flex align-items-center gap-3 mt-auto">
+                        @if (review.authorAttribution.photoUri; as photo) {
+                          <img class="rounded-circle" [src]="photo" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">
+                        }
+                        <div>
+                          <a class="review-author" [href]="review.authorAttribution.uri" target="_blank" rel="noopener">
+                            {{ review.authorAttribution.displayName }}<span class="visually-hidden"> (abre o perfil no Google numa nova janela)</span>
+                          </a>
+                          <span class="d-block small text-body-secondary">{{ review.relativePublishTimeDescription }}</span>
+                        </div>
+                      </footer>
+                    </div>
+                  </article>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="text-center text-body-secondary">
+              Ainda não é possível mostrar aqui as avaliações. Pode consultá-las ou deixar a sua diretamente no Google.
+            </p>
+          }
+        </div>
+
+        @if (!loading()) {
+          <div class="d-flex flex-wrap justify-content-center gap-2 mt-5">
+            <a class="btn btn-outline-primary px-4" [href]="reviewsLink()" target="_blank" rel="noopener">
+              Ver todas no Google<span class="visually-hidden"> (abre numa nova janela)</span>
+            </a>
+            <a class="btn btn-primary px-4" [href]="writeReviewLink()" target="_blank" rel="noopener">
+              Deixar uma avaliação<span class="visually-hidden"> (abre o Google numa nova janela)</span>
+            </a>
+          </div>
+        }
+      }
+    </div>
+  </section>
+}

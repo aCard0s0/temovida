@@ -1,0 +1,18 @@
+@if (consent.bannerOpen()) {
+  <section class="cookie-banner" aria-labelledby="cookie-banner-title">
+    <div class="container d-lg-flex align-items-center gap-4">
+      <div>
+        <h2 id="cookie-banner-title" class="h6 mb-1">Cookies e conteúdos da Google</h2>
+        <p class="small mb-3 mb-lg-0">
+          Este sítio usa apenas um cookie necessário, que guarda esta escolha. Com a sua autorização, carregamos também o
+          mapa do Google Maps e as avaliações do Google: o seu endereço IP é transmitido à Google, que pode instalar
+          cookies no seu dispositivo. Saiba mais na <a routerLink="/politica-de-cookies">Política de Cookies</a>.
+        </p>
+      </div>
+      <div class="d-flex gap-2 flex-shrink-0">
+        <button type="button" class="btn btn-outline-primary flex-fill px-4" (click)="consent.decide(false)">Recusar</button>
+        <button type="button" class="btn btn-primary flex-fill px-4" (click)="consent.decide(true)">Aceitar</button>
+      </div>
+    </div>
+  </section>
+}
