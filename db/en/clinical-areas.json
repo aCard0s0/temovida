@@ -1,0 +1,175 @@
+[
+  {
+    "slug": "fisioterapia",
+    "title": "Physiotherapy",
+    "icon": "fas fa-hand-holding-heart",
+    "description": "Prevention and treatment of movement disorders, to relieve pain and restore mobility.",
+    "paragraphs": [
+      "Physiotherapy is a health profession dedicated to preventing and treating disorders of movement and function, aiming to relieve pain, restore mobility and improve quality of life.",
+      "Through therapeutic techniques and specific exercises, it addresses a range of conditions, respecting each person's needs and goals."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia.jpg",
+      "alt": "Illustration of a physiotherapist mobilising the arm of a person lying on a treatment table"
+    },
+    "listTitle": "When can it help?",
+    "items": [
+      "Muscle, joint and ligament injuries",
+      "Back pain and other musculoskeletal conditions",
+      "Post-operative recovery",
+      "Neurological rehabilitation",
+      "Mobility difficulties and functional limitations"
+    ],
+    "closing": "The goal is to recover abilities, promote independence and improve quality of life.",
+    "post": "https://www.instagram.com/p/DfP9taoEaOL/"
+  },
+  {
+    "slug": "fisioterapia-integrativa",
+    "title": "Integrative physiotherapy",
+    "icon": "fas fa-circle-nodes",
+    "description": "Seeing the person as a whole, beyond the symptoms.",
+    "paragraphs": [
+      "Integrative Physiotherapy looks at the person as a whole, considering not only the symptoms but also the different factors that can influence their health and well-being.",
+      "Through a global, individualised approach, it seeks to understand each person's needs and to contribute to balance, function and quality of life."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia-integrativa.jpg",
+      "alt": "Illustration of a therapist treating the neck and shoulder of a seated person"
+    },
+    "listTitle": "What are its main goals?",
+    "items": [
+      "Promote physical and functional well-being",
+      "Help manage pain",
+      "Improve mobility and quality of movement",
+      "Consider the different factors that influence recovery",
+      "Promote a broader, person-centred approach"
+    ],
+    "closing": "Because caring for your health means looking beyond the symptoms.",
+    "post": "https://www.instagram.com/p/DfR8pp5kQoW/"
+  },
+  {
+    "slug": "fisioterapia-pelvica",
+    "title": "Pelvic physiotherapy",
+    "icon": "fas fa-person-pregnant",
+    "description": "Prevention, assessment and treatment of pelvic floor disorders, at every stage of life.",
+    "paragraphs": [
+      "Pelvic Physiotherapy is dedicated to the prevention, assessment and treatment of pelvic floor disorders, considering their relationship with posture, breathing, movement and the way the body functions.",
+      "Through an individualised, global approach, it aims to improve muscle function, body control and quality of life."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia-pelvica.jpg",
+      "alt": "Illustration of the pelvis and the lumbar spine"
+    },
+    "listTitle": "When can it help?",
+    "items": [
+      "Urinary and faecal incontinence",
+      "Pelvic pain and discomfort during intercourse",
+      "Preparing the pelvic floor for pregnancy and childbirth",
+      "Support during pregnancy and postnatal recovery",
+      "Recovery after pelvic surgery",
+      "Constipation and difficulty with bowel movements",
+      "Pelvic floor disorders in childhood and adolescence"
+    ],
+    "closing": "Did you know it is not just for women? It is for women, men, children and young people, supporting different needs and stages of life. Caring for the pelvic floor is caring for health and well-being at every stage of life.",
+    "post": "https://www.instagram.com/p/DfSeNLJkRgF/"
+  },
+  {
+    "slug": "fisioterapia-pediatrica",
+    "title": "Paediatric physiotherapy and osteopathy",
+    "icon": "fas fa-baby",
+    "description": "Support for babies and children through the different stages of their development.",
+    "paragraphs": [
+      "Paediatric Physiotherapy and Osteopathy support babies and children through the different stages of their development, aiming to promote movement, well-being and function.",
+      "Through a gentle approach suited to each child's age and needs, different assessment and treatment strategies are used."
+    ],
+    "image": {
+      "src": "assets/images/areas/pediatrica.jpg",
+      "alt": "Illustration of a therapist and a child sitting on the floor, touching hands"
+    },
+    "listTitle": "When can they help?",
+    "items": [
+      "Relieving muscle tension the baby may have built up in the womb and during birth",
+      "Motor development disorders",
+      "Congenital torticollis and postural asymmetries",
+      "Difficulties with postural control and balance",
+      "Mobility disorders",
+      "Musculoskeletal conditions",
+      "Monitoring of child development"
+    ],
+    "closing": "Every child has their own pace. Our goal is to support and promote healthy, functional development.",
+    "post": "https://www.instagram.com/p/DfW6zBZERnC/"
+  },
+  {
+    "slug": "fisioterapia-ao-domicilio",
+    "title": "Home physiotherapy",
+    "icon": "fas fa-house-medical",
+    "description": "Physiotherapy care in the comfort of your home, with no need to travel.",
+    "paragraphs": [
+      "Home Physiotherapy lets you receive physiotherapy care in the comfort of your home, with no need to travel.",
+      "It is intended for people with mobility difficulties, recovering from surgery, with functional limitations or who need care in their usual environment."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia-ao-domicilio.jpg",
+      "alt": "Illustration of a physiotherapist supporting a person walking with a walking frame"
+    },
+    "listTitle": "When can it help?",
+    "items": [
+      "Recovery after surgery or injury",
+      "Rehabilitation after a stroke",
+      "Difficulties with walking and mobility",
+      "Regaining strength and function",
+      "Fall prevention",
+      "Support for people with reduced mobility"
+    ],
+    "closing": "The goal is to promote independence, function and quality of life, with close care centred on each person's needs. Your recovery, in the comfort of your home!"
+  },
+  {
+    "slug": "pilates-clinico",
+    "title": "APPI clinical Pilates",
+    "icon": "fas fa-child-reaching",
+    "description": "Therapeutic exercise with mindful movements, coordinated with breathing.",
+    "paragraphs": [
+      "Clinical Pilates is a therapeutic exercise approach that improves posture, strength, mobility and body control through mindful movements coordinated with breathing.",
+      "The APPI method (Australian Physiotherapy and Pilates Institute) adapts the principles of Pilates to Physiotherapy, valuing the correct execution of the exercises and their suitability for each person's abilities and needs."
+    ],
+    "image": {
+      "src": "assets/images/areas/pilates-clinico.jpg",
+      "alt": "Illustration of an instructor guiding a Pilates exercise on the mat"
+    },
+    "listTitle": "What are the main benefits?",
+    "items": [
+      "Improve posture and body alignment",
+      "Strengthen the muscles and promote stability",
+      "Increase mobility and flexibility",
+      "Improve body control and awareness",
+      "Support functional recovery and help prevent overload"
+    ],
+    "closing": "The goal is to promote more mindful, efficient and safe movement, contributing to a better quality of life.",
+    "post": "https://www.instagram.com/p/DfW7xfnEXNs/"
+  },
+  {
+    "slug": "yoga",
+    "title": "Yoga",
+    "icon": "fas fa-spa",
+    "description": "Movement, breathing and focus for physical and mental well-being.",
+    "paragraphs": [
+      "Yoga is a practice that combines movement, breathing and focus, fostering the connection between body and mind and contributing to physical and mental well-being.",
+      "Through different postures and breathing techniques, it develops body awareness, balance and flexibility, respecting each person's pace and abilities."
+    ],
+    "image": {
+      "src": "assets/images/areas/yoga.jpg",
+      "alt": "Illustration of a person sitting in a meditation pose"
+    },
+    "listTitle": "What are its main benefits?",
+    "items": [
+      "Improve flexibility and mobility",
+      "Promote balance and posture",
+      "Develop body awareness",
+      "Help reduce stress and tension",
+      "Promote relaxation and well-being",
+      "Improve concentration and quality of life"
+    ],
+    "closing": "Find your balance, take care of yourself and set aside a moment for your well-being.",
+    "post": "https://www.instagram.com/p/Dfhu6wIEQar/"
+  }
+]

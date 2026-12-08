@@ -1,0 +1,18 @@
+{
+  "name": "Temovida",
+  "tagline": [
+    "Therapy",
+    "Movement",
+    "Life"
+  ],
+  "url": "https://www.temovida.pt",
+  "description": "Temovida — integrative physiotherapy, pelvic and paediatric physiotherapy, clinical Pilates and Yoga in Barroselas, Viana do Castelo, Portugal. Taking care of yourself starts here.",
+  "hero": {
+    "title": "Taking care of yourself starts here",
+    "lead": "Temovida offers integrative physiotherapy, in which each person is seen as a whole, aiming to treat the cause of the symptoms rather than just relieving them.",
+    "image": {
+      "src": "assets/images/carousel/consultorio1.jpeg",
+      "alt": "Temovida's therapeutic exercise room, with a therapist guiding a client"
+    }
+  }
+}

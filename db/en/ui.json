@@ -1,0 +1,202 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "book": "Book an appointment",
+    "newWindow": "(opens in a new window)",
+    "learnMore": "Learn more in the",
+    "privacyPolicy": "Privacy Policy",
+    "cookiePolicy": "Cookie Policy",
+    "whatsapp": "WhatsApp",
+    "whatsappMessage": "Hello! I would like to book an appointment at Temovida."
+  },
+  "pages": {
+    "home": {
+      "title": "Temovida — Physiotherapy and well-being in Barroselas"
+    },
+    "privacy": {
+      "title": "Privacy Policy — Temovida",
+      "description": "How Temovida collects, uses and protects your personal data."
+    },
+    "cookies": {
+      "title": "Cookie Policy — Temovida",
+      "description": "Which cookies and third-party services are used on the Temovida website."
+    },
+    "terms": {
+      "title": "Legal Notice and Terms of Use — Temovida",
+      "description": "Provider identification, terms of use and dispute resolution."
+    },
+    "notFound": {
+      "title": "Page not found — Temovida"
+    }
+  },
+  "header": {
+    "navLabel": "Main navigation",
+    "bookShort": "Book",
+    "bookRest": "appointment",
+    "language": { "short": "PT", "label": "— Versão em português" },
+    "links": [
+      { "id": "inicio", "label": "Home", "short": "Home", "icon": "fa-house", "mobileOnly": true },
+      { "id": "areas", "label": "Clinical areas", "short": "Areas", "icon": "fa-spa", "mobileOnly": false },
+      { "id": "espaco", "label": "The space", "short": "Space", "icon": "fa-images", "mobileOnly": false },
+      { "id": "equipa", "label": "Team", "short": "Team", "icon": "fa-user-group", "mobileOnly": false },
+      { "id": "avaliacoes", "label": "Reviews", "short": "Reviews", "icon": "fa-star", "mobileOnly": false },
+      { "id": "contactos", "label": "Contact", "short": "Contact", "icon": "fa-location-dot", "mobileOnly": false }
+    ]
+  },
+  "home": {
+    "sections": {
+      "hero": "Introduction",
+      "areas": "Clinical areas",
+      "space": "The space",
+      "team": "Team",
+      "contact": "Contact"
+    }
+  },
+  "hero": {
+    "areas": "Explore our areas",
+    "whatsapp": "Prefer to talk to us? Send us a message on WhatsApp"
+  },
+  "stats": {
+    "heading": "Temovida in numbers"
+  },
+  "areas": {
+    "eyebrow": "What we do",
+    "title": "Clinical areas",
+    "lead": "Specialised care, with a plan designed for each person.",
+    "more": "Learn more",
+    "moreAbout": "about {area}",
+    "dialogEyebrow": "Clinical area",
+    "close": "Close",
+    "disclaimer": "The information provided is general in nature and does not replace a prior assessment by a healthcare professional.",
+    "instagram": "View on Instagram",
+    "whatsappMessage": "Hello! I would like to book an appointment for {area}."
+  },
+  "gallery": {
+    "eyebrow": "The space and our day-to-day",
+    "title": "A place designed for your well-being",
+    "previous": "Previous",
+    "next": "Next",
+    "trackLabel": "Photos of the Temovida space",
+    "viewVideo": "watch the video on Instagram",
+    "viewPost": "view the post on Instagram",
+    "instagram": {
+      "title": "Day to day on Instagram",
+      "follow": "Follow on Instagram",
+      "trackLabel": "Temovida's latest Instagram posts",
+      "postAlt": "Temovida post on Instagram"
+    }
+  },
+  "team": {
+    "eyebrow": "Who looks after you",
+    "title": "Our team",
+    "lead": "Qualified professionals dedicated to your well-being.",
+    "photoAlt": "Photo of {name}",
+    "licence": "Professional licence no. {id}"
+  },
+  "reviews": {
+    "eyebrow": "Reviews",
+    "title": "What people say about us",
+    "lead": "Opinions from people who have visited us, published on Google.",
+    "consent": "The reviews are loaded from Google. If you accept, your IP address is sent to Google, which may place cookies on your device, and we will show Google content on this website.",
+    "accept": "Accept and show reviews",
+    "viewOnGoogle": "View on Google",
+    "loading": "Loading the reviews…",
+    "stars": "{rating} out of 5 stars",
+    "countOne": "{count} review on Google",
+    "countMany": "{count} reviews on Google",
+    "authorNewWindow": "(opens the Google profile in a new window)",
+    "unavailable": "The reviews cannot be shown here yet. You can read them or leave your own directly on Google.",
+    "viewAll": "View all on Google",
+    "write": "Leave a review",
+    "writeNewWindow": "(opens Google in a new window)"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Book your appointment",
+    "lead": "Tell us how we can help. We will reply as soon as possible.",
+    "whereTitle": "Where to find us",
+    "address": "Address",
+    "addressNewWindow": "(opens the map in a new window)",
+    "phone": "Phone",
+    "email": "Email",
+    "hoursTitle": "Opening hours",
+    "weekdays": "Monday to Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday and public holidays",
+    "closed": "Closed",
+    "followTitle": "Follow us",
+    "form": {
+      "title": "Appointment request",
+      "requiredBefore": "Fields marked with an",
+      "asterisk": "asterisk",
+      "requiredAfter": "are required.",
+      "optional": "(optional)",
+      "name": "Name",
+      "nameError": "Enter your name.",
+      "email": "Email",
+      "emailError": "Enter a valid email address.",
+      "phone": "Phone",
+      "phoneError": "Enter a valid phone number, for example +351 912 345 678.",
+      "area": "Area",
+      "areaEmpty": "I don't know yet",
+      "date": "Preferred date",
+      "time": "Preferred time of day",
+      "timeEmpty": "No preference",
+      "timeSlots": ["Morning", "Early afternoon", "Late afternoon"],
+      "message": "Message",
+      "messageHelp": "Briefly describe what you are looking for. Please avoid sharing detailed clinical information here — we will talk about it at the appointment.",
+      "messageError": "Write your message (1500 characters at most).",
+      "consentBefore": "I have read the",
+      "consentAfter": "and I consent to Temovida processing the data I have provided, including any health data I mention in the message, in order to reply to this appointment request.",
+      "consentError": "We need your consent to send the request.",
+      "submit": "Send request",
+      "sent": "We have opened your email program with the request already filled in — send the message to finish. If nothing happened, contact us by phone or WhatsApp.",
+      "invalid": "Check the highlighted fields before sending.",
+      "mailSubject": "Appointment request"
+    },
+    "map": {
+      "title": "Map showing where Temovida is",
+      "consent": "The map is provided by Google Maps. If you accept, your IP address is sent to Google, which may place cookies on your device, and we will show Google content on this website.",
+      "accept": "Accept and load map",
+      "directions": "Get directions",
+      "directionsNewWindow": "(opens Google Maps in a new window)"
+    }
+  },
+  "cookieBanner": {
+    "title": "Cookies and Google content",
+    "text": "This website uses only one necessary cookie, which stores this choice. With your permission, we also load the Google Maps map and the Google reviews: your IP address is sent to Google, which may place cookies on your device.",
+    "decline": "Decline",
+    "accept": "Accept"
+  },
+  "whatsappFloat": {
+    "label": "Talk to us on WhatsApp"
+  },
+  "footer": {
+    "contactsTitle": "Contact",
+    "legalTitle": "Legal information",
+    "cookiePreferences": "Cookie preferences",
+    "terms": "Legal Notice and Dispute Resolution",
+    "rights": "© {year} {name}. All rights reserved.",
+    "identification": {
+      "nipc": "Tax ID (NIPC)",
+      "registeredOffice": "Registered office",
+      "commercialRegistry": "Commercial registry",
+      "shareCapital": "Share capital",
+      "ersRegistration": "ERS registration no.",
+      "ersLicence": "ERS operating licence no.",
+      "clinicalDirector": "Clinical director"
+    }
+  },
+  "legalPage": {
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "updated": "Last updated:",
+    "missing": "[to be completed]"
+  },
+  "notFound": {
+    "eyebrow": "Error 404",
+    "title": "Page not found",
+    "lead": "The page you are looking for does not exist or has been moved.",
+    "back": "Back to home"
+  }
+}

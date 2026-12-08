@@ -10,8 +10,7 @@
     ],
     "image": {
       "src": "assets/images/areas/fisioterapia.jpg",
-      "alt": "Ilustração de um fisioterapeuta a mobilizar o braço de uma pessoa deitada na marquesa",
-      "illustration": true
+      "alt": "Ilustração de um fisioterapeuta a mobilizar o braço de uma pessoa deitada na marquesa"
     },
     "listTitle": "Em que situações pode ajudar?",
     "items": [
@@ -35,8 +34,7 @@
     ],
     "image": {
       "src": "assets/images/areas/fisioterapia-integrativa.jpg",
-      "alt": "Ilustração de um terapeuta a tratar o pescoço e o ombro de uma pessoa sentada",
-      "illustration": true
+      "alt": "Ilustração de um terapeuta a tratar o pescoço e o ombro de uma pessoa sentada"
     },
     "listTitle": "Quais os seus principais objetivos?",
     "items": [
@@ -60,8 +58,7 @@
     ],
     "image": {
       "src": "assets/images/areas/fisioterapia-pelvica.jpg",
-      "alt": "Ilustração da bacia e da coluna lombar",
-      "illustration": true
+      "alt": "Ilustração da bacia e da coluna lombar"
     },
     "listTitle": "Em que situações pode ajudar?",
     "items": [
@@ -87,8 +84,7 @@
     ],
     "image": {
       "src": "assets/images/areas/pediatrica.jpg",
-      "alt": "Ilustração de uma terapeuta e de uma criança sentadas no chão, a tocar as mãos",
-      "illustration": true
+      "alt": "Ilustração de uma terapeuta e de uma criança sentadas no chão, a tocar as mãos"
     },
     "listTitle": "Em que situações podem ajudar?",
     "items": [
@@ -114,8 +110,7 @@
     ],
     "image": {
       "src": "assets/images/areas/fisioterapia-ao-domicilio.jpg",
-      "alt": "Ilustração de uma fisioterapeuta a apoiar uma pessoa que caminha com um andarilho",
-      "illustration": true
+      "alt": "Ilustração de uma fisioterapeuta a apoiar uma pessoa que caminha com um andarilho"
     },
     "listTitle": "Em que situações pode ajudar?",
     "items": [
@@ -139,8 +134,7 @@
     ],
     "image": {
       "src": "assets/images/areas/pilates-clinico.jpg",
-      "alt": "Ilustração de uma instrutora a orientar um exercício de Pilates no tapete",
-      "illustration": true
+      "alt": "Ilustração de uma instrutora a orientar um exercício de Pilates no tapete"
     },
     "listTitle": "Quais os principais benefícios?",
     "items": [
@@ -164,8 +158,7 @@
     ],
     "image": {
       "src": "assets/images/areas/yoga.jpg",
-      "alt": "Ilustração de uma pessoa sentada em posição de meditação",
-      "illustration": true
+      "alt": "Ilustração de uma pessoa sentada em posição de meditação"
     },
     "listTitle": "Quais os seus principais benefícios?",
     "items": [
@@ -178,23 +171,5 @@
     ],
     "closing": "Encontre o seu equilíbrio, cuide de si e reserve um momento para o seu bem-estar.",
     "post": "https://www.instagram.com/p/Dfhu6wIEQar/"
-  },
-  {
-    "slug": "osteoetiopatia",
-    "title": "Osteoetiopatia",
-    "icon": "fas fa-bone",
-    "description": "Abordagem manual centrada na origem das queixas.",
-    "paragraphs": [
-      "Consulta de osteoetiopatia, uma abordagem manual que procura identificar e tratar a causa das queixas."
-    ]
-  },
-  {
-    "slug": "terapia-da-fala",
-    "title": "Terapia da fala",
-    "icon": "fas fa-comment-dots",
-    "description": "Terapia miofuncional neopediátrica para bebés e crianças.",
-    "paragraphs": [
-      "Consulta de terapia da fala com intervenção miofuncional neopediátrica."
-    ]
   }
 ]
