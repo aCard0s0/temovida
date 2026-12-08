@@ -37,6 +37,7 @@
       { "id": "areas", "label": "Áreas clínicas", "short": "Áreas", "icon": "fa-spa", "mobileOnly": false },
       { "id": "espaco", "label": "O espaço", "short": "Espaço", "icon": "fa-images", "mobileOnly": false },
       { "id": "equipa", "label": "Equipa", "short": "Equipa", "icon": "fa-user-group", "mobileOnly": false },
+      { "id": "avaliacoes", "label": "Avaliações", "short": "Opiniões", "icon": "fa-star", "mobileOnly": false },
       { "id": "contactos", "label": "Contactos", "short": "Contactos", "icon": "fa-location-dot", "mobileOnly": false }
     ]
   },
