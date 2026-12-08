@@ -8,7 +8,12 @@ cd "$(dirname "$0")/.."
 
 npm run build -- --base-href "${BASE_HREF:-/temovida/}"
 out=dist/temovida/browser
-cp "$out/index.html" "$out/404.html" # GitHub Pages answers deep links such as /en with this page
+cp "$out/index.html" "$out/404.html" # GitHub Pages answers unknown addresses with this page
+# A copy of the app at every page of the sitemap, so those addresses answer 200 rather than 404.
+for path in $(sed -n 's#.*<loc>https\?://[^/]*/\(..*\)</loc>.*#\1#p' public/sitemap.xml); do
+  mkdir -p "$out/$path"
+  cp "$out/index.html" "$out/$path/index.html"
+done
 touch "$out/.nojekyll"
 
 tree=$(mktemp -d)
