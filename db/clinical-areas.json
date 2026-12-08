@@ -10,8 +10,8 @@
     ],
     "image": {
       "src": "assets/images/areas/fisioterapia.jpg",
-      "alt": "Fisioterapeuta a tratar a mão de uma utente sobre a marquesa",
-      "position": "center 60%"
+      "alt": "Ilustração de um fisioterapeuta a mobilizar o braço de uma pessoa deitada na marquesa",
+      "illustration": true
     },
     "listTitle": "Em que situações pode ajudar?",
     "items": [
@@ -28,15 +28,15 @@
     "slug": "fisioterapia-integrativa",
     "title": "Fisioterapia integrativa",
     "icon": "fas fa-circle-nodes",
-    "description": "Olhar para a pessoa como um todo: não só os sintomas, mas a sua causa.",
+    "description": "Olhar para a pessoa como um todo, para além dos sintomas.",
     "paragraphs": [
-      "A Fisioterapia Integrativa procura olhar para a pessoa como um todo, considerando não só os sintomas, mas a sua causa.",
+      "A Fisioterapia Integrativa procura olhar para a pessoa como um todo, considerando não só os sintomas, mas também os diferentes fatores que podem influenciar a sua saúde e bem-estar.",
       "Através de uma abordagem global e individualizada, procura compreender as necessidades de cada pessoa e contribuir para o equilíbrio, a funcionalidade e a qualidade de vida."
     ],
     "image": {
-      "src": "assets/images/carousel/consultorio8.jpeg",
-      "alt": "Fisioterapeuta a avaliar a postura de uma utente num gabinete da Temovida",
-      "position": "center 55%"
+      "src": "assets/images/areas/fisioterapia-integrativa.jpg",
+      "alt": "Ilustração de um terapeuta a tratar o pescoço e o ombro de uma pessoa sentada",
+      "illustration": true
     },
     "listTitle": "Quais os seus principais objetivos?",
     "items": [
@@ -60,21 +60,20 @@
     ],
     "image": {
       "src": "assets/images/areas/fisioterapia-pelvica.jpg",
-      "alt": "Fisioterapeuta a tratar o abdómen de uma utente deitada na marquesa",
-      "position": "center 25%"
+      "alt": "Ilustração da bacia e da coluna lombar",
+      "illustration": true
     },
     "listTitle": "Em que situações pode ajudar?",
     "items": [
       "Incontinência urinária e fecal",
-      "Dor pélvica e desconforto nas relações sexuais",
-      "Preparação para o parto",
+      "Dor pélvica e desconforto nas relações",
+      "Preparação do pavimento pélvico para a gravidez e o parto",
       "Acompanhamento durante a gravidez e recuperação no pós-parto",
-      "Recuperação após cirurgias abdominais e pélvicas",
+      "Recuperação após cirurgias pélvicas",
       "Obstipação e dificuldades na evacuação",
-      "Prolapsos pélvicos",
       "Alterações do pavimento pélvico na infância e adolescência"
     ],
-    "closing": "Não é uma área exclusiva das mulheres: destina-se a mulheres, homens, crianças e jovens, acompanhando diferentes necessidades e fases da vida.",
+    "closing": "Sabia que não é uma área exclusiva das mulheres? Destina-se a mulheres, homens, crianças e jovens, acompanhando diferentes necessidades e fases da vida. Cuidar do pavimento pélvico é cuidar da saúde e do bem-estar em todas as fases da vida.",
     "post": "https://www.instagram.com/p/DfSeNLJkRgF/"
   },
   {
@@ -88,12 +87,12 @@
     ],
     "image": {
       "src": "assets/images/areas/pediatrica.jpg",
-      "alt": "Profissional da Temovida com um bebé ao colo durante uma consulta",
-      "position": "center 35%"
+      "alt": "Ilustração de uma terapeuta e de uma criança sentadas no chão, a tocar as mãos",
+      "illustration": true
     },
     "listTitle": "Em que situações podem ajudar?",
     "items": [
-      "Tensões musculares que o bebé possa ter acumulado durante a gestação e no momento do parto",
+      "Aliviar as tensões musculares que o bebé possa ter acumulado desde o tempo em que estava na barriga e no momento do parto",
       "Alterações do desenvolvimento motor",
       "Torcicolo congénito e assimetrias posturais",
       "Dificuldades no controlo postural e equilíbrio",
@@ -105,25 +104,49 @@
     "post": "https://www.instagram.com/p/DfW6zBZERnC/"
   },
   {
+    "slug": "fisioterapia-ao-domicilio",
+    "title": "Fisioterapia ao domicílio",
+    "icon": "fas fa-house-medical",
+    "description": "Acompanhamento fisioterapêutico no conforto da sua casa, sem necessidade de deslocações.",
+    "paragraphs": [
+      "A Fisioterapia ao Domicílio permite beneficiar de acompanhamento fisioterapêutico no conforto da sua casa, sem necessidade de deslocações.",
+      "É uma solução direcionada a pessoas com dificuldades de mobilidade, em recuperação pós-operatória, com limitações funcionais ou que necessitem de acompanhamento no seu ambiente habitual."
+    ],
+    "image": {
+      "src": "assets/images/areas/fisioterapia-ao-domicilio.jpg",
+      "alt": "Ilustração de uma fisioterapeuta a apoiar uma pessoa que caminha com um andarilho",
+      "illustration": true
+    },
+    "listTitle": "Em que situações pode ajudar?",
+    "items": [
+      "Recuperação após cirurgias ou lesões",
+      "Reabilitação após AVC",
+      "Dificuldades na marcha e mobilidade",
+      "Recuperação da força e funcionalidade",
+      "Prevenção de quedas",
+      "Acompanhamento de pessoas com mobilidade reduzida"
+    ],
+    "closing": "O objetivo é promover a autonomia, a funcionalidade e a qualidade de vida, com um acompanhamento próximo e centrado nas necessidades de cada pessoa. A sua recuperação, no conforto de casa!"
+  },
+  {
     "slug": "pilates-clinico",
     "title": "Pilates clínico APPI",
     "icon": "fas fa-child-reaching",
     "description": "Exercício terapêutico com movimentos conscientes, coordenados com a respiração.",
     "paragraphs": [
       "O Pilates Clínico é uma abordagem de exercício terapêutico que promove a melhoria da postura, força, mobilidade e controlo corporal, através de movimentos conscientes e coordenados com a respiração.",
-      "O método APPI (Australian Physiotherapy and Pilates Institute) adapta os princípios do Pilates à Fisioterapia, valorizando a execução correta dos exercícios e a sua adequação às capacidades e necessidades de cada pessoa.",
-      "Propomos começar com uma aula individual, ao seu ritmo, para depois integrar as aulas de grupo."
+      "O método APPI (Australian Physiotherapy and Pilates Institute) adapta os princípios do Pilates à Fisioterapia, valorizando a execução correta dos exercícios e a sua adequação às capacidades e necessidades de cada pessoa."
     ],
     "image": {
       "src": "assets/images/areas/pilates-clinico.jpg",
-      "alt": "Aula de grupo de Pilates clínico na sala de movimento da Temovida",
-      "position": "center 60%"
+      "alt": "Ilustração de uma instrutora a orientar um exercício de Pilates no tapete",
+      "illustration": true
     },
     "listTitle": "Quais os principais benefícios?",
     "items": [
       "Melhorar a postura e o alinhamento corporal",
       "Fortalecer a musculatura e promover a estabilidade",
-      "Aumentar a mobilidade e a flexibilidade",
+      "Aumentar a mobilidade e flexibilidade",
       "Melhorar o controlo e a consciência corporal",
       "Contribuir para a recuperação funcional e prevenção de sobrecargas"
     ],
@@ -141,8 +164,8 @@
     ],
     "image": {
       "src": "assets/images/areas/yoga.jpg",
-      "alt": "Aula de Yoga na Temovida, com as participantes de braços erguidos",
-      "position": "center 40%"
+      "alt": "Ilustração de uma pessoa sentada em posição de meditação",
+      "illustration": true
     },
     "listTitle": "Quais os seus principais benefícios?",
     "items": [

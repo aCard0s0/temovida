@@ -25,8 +25,11 @@ export interface ClinicalArea {
   title: string;
   description: string;
   icon: string;
-  /** Photo for the card and the details dialog; `position` is a CSS object-position for the crop. */
-  image?: ImageRef & { position?: string };
+  /**
+   * Picture for the card and the details dialog. A photo is cropped to fill (`position` is the CSS
+   * object-position of the crop); an `illustration` is a line drawing shown whole on its own background.
+   */
+  image?: ImageRef & { position?: string; illustration?: boolean };
   paragraphs: string[];
   /** Heading and entries of the bullet list, e.g. "Em que situações pode ajudar?". */
   listTitle?: string;

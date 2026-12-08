@@ -81,7 +81,8 @@
   justify-content: center;
   gap: 0.15rem;
   height: var(--bottom-nav-height);
-  font-size: 0.75rem;
+  // Six tabs share the width: slightly smaller labels on the narrowest phones.
+  font-size: clamp(0.6875rem, 3.1vw, 0.75rem);
   font-weight: 500;
   color: #4d574c;
   text-decoration: none;

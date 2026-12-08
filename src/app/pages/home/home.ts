@@ -39,8 +39,13 @@ export class Home {
         },
         { rootMargin: '-45% 0px -50% 0px' },
       );
-      host.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
+      const watch = () => host.querySelectorAll('section[id]').forEach((section) => observer.observe(section));
+      watch();
+      // Deferred sections (such as the reviews) are added to the page later.
+      const added = new MutationObserver(watch);
+      added.observe(host, { childList: true, subtree: true });
       destroyRef.onDestroy(() => {
+        added.disconnect();
         observer.disconnect();
         ui.activeSection.set(null);
       });

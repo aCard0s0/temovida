@@ -17,6 +17,37 @@
   }
 }
 
+// Line drawings are shown whole, slightly enlarged, on the colour of their own paper.
+.area-media.is-illustration,
+.area-dialog-media.is-illustration {
+  background: #f3e8da;
+
+  img {
+    object-fit: contain;
+  }
+}
+
+// Stacked layout (phones): a taller frame, so the drawing is not shrunk into a wide strip.
+@media (max-width: 767.98px) {
+  .area-dialog-media.is-illustration {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.area-media.is-illustration {
+  // Enlarged, and clipped back to the frame so the drawing never spills over the card text.
+  img {
+    transform: scale(1.25);
+    clip-path: inset(10%);
+    transition: transform 0.8s var(--ease-out), clip-path 0.8s var(--ease-out);
+  }
+
+  .area-card:hover & img {
+    transform: scale(1.32);
+    clip-path: inset(12.2%);
+  }
+}
+
 .area-media-icon {
   position: absolute;
   inset: 0;

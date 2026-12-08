@@ -5,11 +5,11 @@
     <p class="section-lead mx-auto">{{ t()?.areas?.lead }}</p>
   </div>
 
-  <ul class="row g-4 list-unstyled mb-0">
+  <ul class="row g-4 justify-content-center list-unstyled mb-0">
     @for (area of areas(); track area.slug; let i = $index) {
       <li class="col-sm-6 col-lg-3" [appReveal]="(i % 4) * 90">
         <article class="card card-lift area-card h-100">
-          <div class="area-media">
+          <div class="area-media" [class.is-illustration]="area.image?.illustration">
             @if (area.image; as image) {
               <img [ngSrc]="image.src" [alt]="image.alt" fill sizes="(min-width: 992px) 20rem, (min-width: 576px) 45vw, 92vw"
                    [style.object-position]="image.position">
@@ -37,7 +37,7 @@
   @if (selected(); as area) {
     <div class="area-dialog-grid">
       @if (area.image; as image) {
-        <div class="area-dialog-media">
+        <div class="area-dialog-media" [class.is-illustration]="image.illustration">
           <img [ngSrc]="image.src" [alt]="image.alt" fill sizes="(min-width: 768px) 22rem, 100vw" [style.object-position]="image.position">
         </div>
       }
