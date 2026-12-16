@@ -30,7 +30,7 @@ export class SiteHeader {
   /** The page being shown, in the other language (its home page when there is no equivalent). */
   protected readonly switchLink = computed(() => {
     const other = this.lang.other();
-    return this.lang.alternates()?.[other] ?? (other === 'pt' ? '/' : '/en');
+    return this.content.alternates()?.[other] ?? (other === 'pt' ? '/' : '/en');
   });
 
   protected onScroll(): void {

@@ -16,6 +16,8 @@ interface LanguageConfig {
   folder: string;
   /** Route paths, without the leading slash. */
   home: string;
+  /** Parent path of the clinical area pages; the last part comes from `clinical-areas.json`. */
+  areas: string;
   pages: Record<PageKey, string>;
 }
 
@@ -26,6 +28,7 @@ export const LANGUAGES: Record<Language, LanguageConfig> = {
     ogLocale: 'pt_PT',
     folder: 'pt/',
     home: '',
+    areas: 'areas',
     pages: { privacy: 'politica-de-privacidade', cookies: 'politica-de-cookies', terms: 'aviso-legal' },
   },
   en: {
@@ -33,6 +36,7 @@ export const LANGUAGES: Record<Language, LanguageConfig> = {
     ogLocale: 'en_GB',
     folder: 'en/',
     home: 'en',
+    areas: 'en/areas',
     pages: { privacy: 'en/privacy-policy', cookies: 'en/cookie-policy', terms: 'en/legal-notice' },
   },
 };
@@ -42,7 +46,7 @@ export function languageOf(url: string): Language {
 }
 
 /** Router links of the site's pages in one language. */
-function linksOf(language: Language): { home: string } & Record<PageKey, string> {
+export function linksOf(language: Language): { home: string } & Record<PageKey, string> {
   const { home, pages } = LANGUAGES[language];
   return {
     home: `/${home}`,
@@ -61,20 +65,13 @@ export class Lang {
   readonly current = signal<Language>(languageOf(inject(Location).path()));
   /** `data.page` of the route being shown. */
   readonly page = signal<string | undefined>(undefined);
+  /** Last part of the address of a clinical area page (`:area` of the route). */
+  readonly areaPath = signal<string | null>(null);
 
   readonly other = computed<Language>(() => (this.current() === 'pt' ? 'en' : 'pt'));
   readonly config = computed(() => LANGUAGES[this.current()]);
   /** Router links in the current language. */
   readonly links = computed(() => linksOf(this.current()));
-
-  /** Router link of the current page in each language; `null` when the page is not a translatable one (404). */
-  readonly alternates = computed<Record<Language, string> | null>(() => {
-    const page = this.page();
-    const link = (language: Language) => (linksOf(language) as Record<string, string | undefined>)[page ?? ''];
-    const pt = link('pt');
-    const en = link('en');
-    return pt && en ? { pt, en } : null;
-  });
 
   constructor() {
     this.router.events.pipe(filter((e) => e instanceof NavigationEnd)).subscribe((e) => {
@@ -84,6 +81,7 @@ export class Lang {
       }
       this.current.set(languageOf(e.urlAfterRedirects));
       this.page.set(route.snapshot.data['page']);
+      this.areaPath.set(route.snapshot.paramMap.get('area'));
     });
   }
 }

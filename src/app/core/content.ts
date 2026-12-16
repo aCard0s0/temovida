@@ -1,6 +1,6 @@
 import { httpResource } from '@angular/common/http';
 import { computed, inject, Injectable, linkedSignal, Signal, signal } from '@angular/core';
-import { Lang } from './lang';
+import { Lang, Language, LANGUAGES, linksOf } from './lang';
 
 export interface ImageRef {
   src: string;
@@ -22,7 +22,16 @@ export interface Stat {
 }
 
 export interface ClinicalArea {
+  /** Identifies the area, the same in every language. */
   slug: string;
+  /** The area's own page; without it the area has no page and only appears on the home page. */
+  page?: {
+    /** Last part of the page's address in each language, e.g. `fisioterapia-pelvica` in `/areas/fisioterapia-pelvica`. */
+    path: Record<Language, string>;
+    /** `<title>` and meta description. */
+    title: string;
+    description: string;
+  };
   title: string;
   description: string;
   icon: string;
@@ -145,6 +154,11 @@ export function fill(text: string, values: Record<string, string | number>): str
   return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
 }
 
+/** Router link of an area's page, or `null` when it has none. */
+export function areaLink(area: ClinicalArea, language: Language): string | null {
+  return area.page ? `/${LANGUAGES[language].areas}/${area.page.path[language]}` : null;
+}
+
 export function whatsappUrl(phone: string, message: string): string {
   return `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`;
 }
@@ -156,6 +170,8 @@ export function whatsappUrl(phone: string, message: string): string {
  */
 @Injectable({ providedIn: 'root' })
 export class Content {
+  private readonly lang = inject(Lang);
+
   readonly ui = one<UiText>('ui');
   readonly site = one<Site>('site');
   readonly stats = list<Stat>('stats');
@@ -172,6 +188,23 @@ export class Content {
     const contact = this.contact();
     const ui = this.ui();
     return contact && ui ? whatsappUrl(contact.whatsapp, ui.common.whatsappMessage) : null;
+  });
+
+  /** The area whose page is being shown. */
+  readonly area = computed(() => {
+    const path = this.lang.areaPath();
+    return path ? this.areas().find((area) => area.page?.path[this.lang.current()] === path) : undefined;
+  });
+
+  /** Router link of the current page in each language; `null` when the page is not a translatable one (404). */
+  readonly alternates = computed<Record<Language, string> | null>(() => {
+    const area = this.area();
+    const page = this.lang.page() ?? '';
+    const link = (language: Language) =>
+      area ? areaLink(area, language) : (linksOf(language) as Record<string, string | undefined>)[page];
+    const pt = link('pt');
+    const en = link('en');
+    return pt && en ? { pt, en } : null;
   });
 }
 
@@ -202,6 +235,6 @@ function list<T>(name: string, translated = true): Signal<T[]> {
 export class UiState {
   /** Id of the home section currently in view (drives the header highlight). */
   readonly activeSection = signal<string | null>(null);
-  /** Area the visitor asked to book from the details dialog. */
+  /** Area the visitor asked to book, from its page or its details dialog. */
   readonly requestedArea = signal<string | null>(null);
 }

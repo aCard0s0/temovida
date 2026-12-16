@@ -45,7 +45,7 @@ Webapp dedicated to showing and announcing wellness and physiotherapy services (
 
 ### Routing
 - Lazy-load feature routes with `loadComponent`.
-- Give each route a `data.page` key; its title and meta description live in `db/pt/ui.json` and `db/en/ui.json` (`pages`) and are applied by `Seo`.
+- Give each route a `data.page` key; its title and meta description live in `db/pt/ui.json` and `db/en/ui.json` (`pages`; clinical areas: `page` in `clinical-areas.json`) and are applied by `Seo`.
 
 ### Forms
 - Reactive forms (typed) for contact/booking forms; validate inputs.

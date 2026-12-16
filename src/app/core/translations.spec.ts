@@ -15,7 +15,7 @@ import ptUi from '../../../db/pt/ui.json';
 import { languageOf } from './lang';
 
 /** Fields that are data rather than text, so they must be identical in every language. */
-const SAME = new Set(['slug', 'id', 'icon', 'src', 'post', 'url', 'number', 'mobileOnly', 'image', 'poster', 'fullName', 'professionalBody', 'professionalId']);
+const SAME = new Set(['slug', 'id', 'icon', 'src', 'post', 'url', 'number', 'mobileOnly', 'image', 'poster', 'fullName', 'professionalBody', 'professionalId', 'pt', 'en']);
 
 const tokens = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 
@@ -59,6 +59,23 @@ describe('English content (db/en)', () => {
   for (const [name, pt, en] of files) {
     it(`${name}.json has the same structure as the Portuguese file`, () => {
       expect(differences(pt, en, name)).toEqual([]);
+    });
+  }
+});
+
+describe('Clinical area pages', () => {
+  for (const [name, areas] of [['pt', ptAreas], ['en', enAreas]] as const) {
+    it(`have their own address, title and description in ${name}`, () => {
+      const pages = areas.flatMap(({ page }) => (page ? [page] : []));
+      for (const values of [pages.map((p) => p.path[name]), pages.map((p) => p.title), pages.map((p) => p.description)]) {
+        expect(new Set(values).size).toBe(pages.length);
+      }
+      for (const { path, title, description } of pages) {
+        expect(path[name]).toMatch(/^[a-z]+(-[a-z]+)*$/);
+        expect(title).toContain('Barroselas');
+        expect(title.length).withContext(title).toBeLessThanOrEqual(70);
+        expect(description.length).withContext(description).toBeLessThanOrEqual(165);
+      }
     });
   }
 });

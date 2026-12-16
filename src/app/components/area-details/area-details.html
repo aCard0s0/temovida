@@ -1,0 +1,37 @@
+@let details = area();
+@for (paragraph of details.paragraphs; track $index) {
+  <p>{{ paragraph }}</p>
+}
+
+@if (details.items?.length) {
+  <h2 class="h5 mt-4 mb-3">{{ details.listTitle }}</h2>
+  <ul class="area-list list-unstyled">
+    @for (item of details.items; track item) {
+      <li><i class="fas fa-check" aria-hidden="true"></i>{{ item }}</li>
+    }
+  </ul>
+}
+
+@if (details.closing) {
+  <p class="area-closing">{{ details.closing }}</p>
+}
+
+<p class="small text-body-secondary mt-4">{{ t()?.areas?.disclaimer }}</p>
+
+<div class="d-flex flex-wrap align-items-center gap-2 mt-4">
+  <a class="btn btn-primary px-4" [routerLink]="lang.links().home" fragment="contactos" (click)="book()">
+    <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>{{ t()?.common?.book }}
+  </a>
+  @if (whatsapp(); as url) {
+    <a class="btn btn-outline-primary px-4" [href]="url" target="_blank" rel="noopener">
+      <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>{{ t()?.common?.whatsapp }}
+      <span class="visually-hidden">{{ t()?.common?.newWindow }}</span>
+    </a>
+  }
+  @if (details.post) {
+    <a class="area-post ms-sm-auto" [href]="details.post" target="_blank" rel="noopener">
+      <i class="fab fa-instagram me-1" aria-hidden="true"></i>{{ t()?.areas?.instagram }}
+      <span class="visually-hidden">{{ t()?.common?.newWindow }}</span>
+    </a>
+  }
+</div>

@@ -1,4 +1,5 @@
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, ElementRef, inject } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { ClinicalAreas } from '../../components/clinical-areas/clinical-areas';
 import { Contact } from '../../components/contact/contact';
 import { Gallery } from '../../components/gallery/gallery';
@@ -23,6 +24,26 @@ export class Home {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const ui = inject(UiState);
     const destroyRef = inject(DestroyRef);
+    const target = inject(ActivatedRoute).snapshot.fragment;
+
+    // Coming from another page to a section (`/#contactos`): the sections above it are deferred and grow
+    // after the router has scrolled, so hold the section in place until they settle or the visitor acts.
+    afterNextRender(() => {
+      if (!target || !('ResizeObserver' in window)) {
+        return;
+      }
+      const resize = new ResizeObserver(() => document.getElementById(target)?.scrollIntoView({ behavior: 'instant' }));
+      const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+      const stop = () => {
+        resize.disconnect();
+        clearTimeout(timer);
+        inputs.forEach((type) => window.removeEventListener(type, stop));
+      };
+      const timer = setTimeout(stop, 3000);
+      inputs.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+      resize.observe(document.body);
+      destroyRef.onDestroy(stop);
+    });
 
     // Scroll-spy: tell the header which section crosses the middle of the viewport.
     afterNextRender(() => {

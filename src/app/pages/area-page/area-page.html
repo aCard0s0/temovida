@@ -1,0 +1,43 @@
+@if (area(); as area) {
+  <div class="container section area-page">
+    <nav [attr.aria-label]="t()?.legalPage?.breadcrumbLabel" class="small mb-4">
+      <a [routerLink]="lang.links().home">{{ t()?.legalPage?.home }}</a> <span class="mx-1" aria-hidden="true">/</span>
+      <a [routerLink]="lang.links().home" fragment="areas">{{ t()?.areas?.title }}</a> <span class="mx-1" aria-hidden="true">/</span>
+      <span aria-current="page">{{ area.title }}</span>
+    </nav>
+
+    <article class="row g-4 g-lg-5">
+      <div class="col-lg-7">
+        <p class="eyebrow">{{ t()?.areas?.pageEyebrow }}</p>
+        <h1 class="section-title">{{ area.title }}</h1>
+        <p class="section-lead mb-4">{{ area.description }}</p>
+        <app-area-details [area]="area" />
+      </div>
+      <div class="col-lg-5">
+        @if (area.video; as video) {
+          <video class="area-picture" controls playsinline preload="none" [src]="video.src" [poster]="video.poster" [attr.aria-label]="video.alt"></video>
+        } @else {
+          @let picture = area.photo ?? area.image;
+          <div class="area-picture" [class.drawing]="!area.photo">
+            <img [ngSrc]="picture.src" [alt]="picture.alt" fill priority sizes="(min-width: 992px) 33rem, 92vw">
+          </div>
+        }
+      </div>
+    </article>
+
+    <nav class="mt-5 pt-4" aria-labelledby="other-areas">
+      <h2 id="other-areas" class="h4 mb-3">{{ t()?.areas?.others }}</h2>
+      <ul class="row g-3 list-unstyled mb-0">
+        @for (other of others(); track other.link) {
+          <li class="col-sm-6 col-lg-4">
+            <a class="card card-lift other-area" [routerLink]="other.link">
+              <span class="icon-badge"><i [class]="other.icon" aria-hidden="true"></i></span>{{ other.title }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+} @else if (unknown()) {
+  <app-not-found />
+}

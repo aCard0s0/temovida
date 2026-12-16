@@ -21,6 +21,8 @@ npm test
 
 - Texts and data are JSON files in `db/pt/` (Portuguese) and `db/en/` (English); files directly in `db/` are shared. A text changed in one
   language must be changed in the other; `npm test` fails when the two get out of step.
+- A clinical area has its own page (`/areas/...`, `/en/areas/...`) when its entry in `clinical-areas.json` has a `page`: the address in
+  each language (the same in both files), the title and the meta description. Add the addresses to `public/sitemap.xml` too.
 - Images and videos are in `public/assets/media/`. Everything in `public/` is published as it is, so save
   web-sized copies there (photos about 1350 px on the long side, H.264 videos of a few MB), not the originals.
 
@@ -28,7 +30,8 @@ npm test
 
 The site is served by GitHub Pages from the `gh-pages` branch, at <https://acard0s0.github.io/temovida/>.
 The build writes every page as a complete HTML file (prerendering), so search engines get the texts without
-running JavaScript; a new page needs its address in `public/sitemap.xml` too. To publish what is checked out:
+running JavaScript; a new page needs its address in `public/sitemap.xml` too. `scripts/check-build.sh`
+checks that every page of the sitemap was built with its texts, and the publish script runs it. To publish what is checked out:
 
 ```bash
 bash scripts/publish.sh

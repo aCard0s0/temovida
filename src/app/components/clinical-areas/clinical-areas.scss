@@ -116,33 +116,6 @@
   }
 }
 
-.area-list {
-  display: grid;
-  gap: 0.5rem;
-
-  li {
-    display: flex;
-    gap: 0.6rem;
-  }
-
-  i {
-    margin-top: 0.3rem;
-    color: var(--sage-green-dark);
-  }
-}
-
-.area-closing {
-  margin-top: 1.25rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--sage-green);
-  font-style: italic;
-}
-
-.area-post {
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .area-dialog[open] {
     animation: dialog-in 0.35s var(--ease-out);
