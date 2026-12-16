@@ -4,7 +4,7 @@
     "name": "Tânia",
     "specialty": "Fisioterapeuta",
     "description": "Cofundadora da Temovida, a Tânia dedica-se especialmente à saúde pélvica da mulher, do homem e da criança. Com cerca de 11 anos de experiência clínica e formação especializada nesta área, procura compreender cada pessoa de forma individualizada, identificando a origem dos sintomas e promovendo uma melhor qualidade de vida.",
-    "image": "assets/media/team/tania-loureiro.jpg",
+    "image": "assets/media/team/tania-monteiro.jpg",
     "fullName": "Tânia Rocha Monteiro",
     "professionalBody": "Ordem dos Fisioterapeutas",
     "professionalId": "11685"
@@ -24,7 +24,7 @@
     "name": "Bianca",
     "specialty": "Fisioterapeuta",
     "description": "Recém-licenciada em Fisioterapia, a Bianca tem formação em Pilates Clínico segundo o método APPI. Acredita numa fisioterapia individualizada, que vai além do alívio dos sintomas, procurando compreender cada pessoa como um todo. Valoriza o movimento, a prevenção e a promoção da saúde e do bem-estar ao longo da vida.",
-    "image": "assets/media/team/bianca.jpg",
+    "image": "assets/media/team/bianca-barros.jpg",
     "fullName": "Ana Bianca Sampaio Barros",
     "professionalBody": "Ordem dos Fisioterapeutas",
     "professionalId": "16666"
@@ -34,7 +34,7 @@
     "name": "Catarina",
     "specialty": "Professora de Yoga",
     "description": "A Catarina vê o Yoga como uma oportunidade para abrandar o ritmo, encontrar equilíbrio e cuidar do corpo e da mente. Através de práticas que combinam meditação, movimento consciente e relaxamento, procura proporcionar um espaço acolhedor, onde cada pessoa pode desenvolver a sua mobilidade, reduzir as tensões do dia a dia e encontrar momentos de tranquilidade.",
-    "image": null,
+    "image": "assets/media/team/catarina-pereira.jpg",
     "fullName": null,
     "professionalBody": null,
     "professionalId": null
@@ -44,7 +44,7 @@
     "name": "Filipa",
     "specialty": "Rececionista",
     "description": "A Filipa é quem dá as boas-vindas a quem chega à Temovida, tendo um papel essencial no primeiro contacto com a nossa equipa. Com simpatia, atenção e disponibilidade, acompanha cada pessoa desde o primeiro momento, ajudando a esclarecer dúvidas, agendar consultas e encontrar o serviço mais adequado às suas necessidades. Acredita que o cuidado começa muito antes da primeira sessão, na forma como recebemos e acompanhamos cada pessoa.",
-    "image": null,
+    "image": "assets/media/team/filipa-machado.jpg",
     "fullName": null,
     "professionalBody": null,
     "professionalId": null
