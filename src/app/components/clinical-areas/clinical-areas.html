@@ -31,8 +31,13 @@
         (close)="selected.set(null)" (click)="onDialogClick($event)">
   @if (selected(); as area) {
     <div class="area-dialog-grid">
-      <div class="area-dialog-media">
-        <img [ngSrc]="area.image.src" [alt]="area.image.alt" fill sizes="(min-width: 768px) 22rem, 100vw">
+      <div class="area-dialog-media" [class.real]="area.video || area.photo">
+        @if (area.video; as video) {
+          <video controls playsinline preload="none" [src]="video.src" [poster]="video.poster" [attr.aria-label]="video.alt"></video>
+        } @else {
+          @let picture = area.photo ?? area.image;
+          <img [ngSrc]="picture.src" [alt]="picture.alt" fill sizes="(min-width: 768px) 24rem, 100vw">
+        }
       </div>
       <div class="area-dialog-body">
         <header class="d-flex align-items-start gap-3 mb-4">

@@ -20,7 +20,7 @@ import { Lang } from '../../core/lang';
 })
 export class SiteHeader {
   private readonly content = inject(Content);
-  /** Texts and the navigation links (`db/ui.json`). */
+  /** Texts and the navigation links (`db/<language>/ui.json`). */
   protected readonly t = this.content.ui;
   protected readonly site = this.content.site;
   protected readonly ui = inject(UiState);

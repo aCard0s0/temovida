@@ -1,4 +1,4 @@
-import ptAreas from '../../../db/clinical-areas.json';
+import ptAreas from '../../../db/pt/clinical-areas.json';
 import enAreas from '../../../db/en/clinical-areas.json';
 import enGallery from '../../../db/en/gallery.json';
 import enLegalPages from '../../../db/en/legal-pages.json';
@@ -6,16 +6,16 @@ import enSite from '../../../db/en/site.json';
 import enStats from '../../../db/en/stats.json';
 import enTeam from '../../../db/en/team.json';
 import enUi from '../../../db/en/ui.json';
-import ptGallery from '../../../db/gallery.json';
-import ptLegalPages from '../../../db/legal-pages.json';
-import ptSite from '../../../db/site.json';
-import ptStats from '../../../db/stats.json';
-import ptTeam from '../../../db/team.json';
-import ptUi from '../../../db/ui.json';
+import ptGallery from '../../../db/pt/gallery.json';
+import ptLegalPages from '../../../db/pt/legal-pages.json';
+import ptSite from '../../../db/pt/site.json';
+import ptStats from '../../../db/pt/stats.json';
+import ptTeam from '../../../db/pt/team.json';
+import ptUi from '../../../db/pt/ui.json';
 import { languageOf } from './lang';
 
 /** Fields that are data rather than text, so they must be identical in every language. */
-const SAME = new Set(['slug', 'id', 'icon', 'src', 'post', 'url', 'number', 'mobileOnly', 'image']);
+const SAME = new Set(['slug', 'id', 'icon', 'src', 'post', 'url', 'number', 'mobileOnly', 'image', 'poster']);
 
 const tokens = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 

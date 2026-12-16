@@ -19,9 +19,10 @@ npm test
 
 ## Content
 
-- Texts and data are JSON files in `db/` (Portuguese) and `db/en/` (English). A text changed in one
+- Texts and data are JSON files in `db/pt/` (Portuguese) and `db/en/` (English); files directly in `db/` are shared. A text changed in one
   language must be changed in the other; `npm test` fails when the two get out of step.
-- Images are in `public/assets/images/`.
+- Images and videos are in `public/assets/media/`. Everything in `public/` is published as it is, so save
+  web-sized copies there (photos about 1350 px on the long side, H.264 videos of a few MB), not the originals.
 
 ## Publishing
 
@@ -35,7 +36,7 @@ bash scripts/publish.sh
 ## Instagram posts
 
 The "O dia a dia no Instagram" row shows the posts listed in `db/instagram.json`, with their pictures
-in `public/assets/images/instagram/`. Both are rewritten by `scripts/fetch-instagram.mjs`, which the
+in `public/assets/media/instagram/`. Both are rewritten by `scripts/fetch-instagram.mjs`, which the
 `Instagram posts` GitHub workflow runs four times a day; when there is something new it commits it
 and publishes the site.
 

@@ -26,8 +26,11 @@ export interface ClinicalArea {
   title: string;
   description: string;
   icon: string;
-  /** Line drawing for the card and the details dialog, shown whole on the colour of its own paper. */
+  /** Line drawing for the card, shown whole on the colour of its own paper. */
   image: ImageRef;
+  /** What the details dialog shows instead of the drawing: a silent video or, without one, a photo. */
+  video?: ImageRef & { poster: string };
+  photo?: ImageRef;
   paragraphs: string[];
   /** Heading and entries of the bullet list, e.g. "Em que situações pode ajudar?". */
   listTitle?: string;
@@ -37,7 +40,7 @@ export interface ClinicalArea {
   post?: string;
 }
 
-/** A photo of the clinic, from `db/gallery.json`. */
+/** A photo of the clinic, from `db/<language>/gallery.json`. */
 export interface GalleryItem extends ImageRef {
   title: string;
   description: string;
@@ -45,7 +48,7 @@ export interface GalleryItem extends ImageRef {
 
 /**
  * One of the latest Instagram posts, from `db/instagram.json`. That file and the pictures in
- * `public/assets/images/instagram/` are rewritten by `scripts/fetch-instagram.mjs`.
+ * `public/assets/media/instagram/` are rewritten by `scripts/fetch-instagram.mjs`.
  */
 export interface InstagramPost {
   id: string;
@@ -124,11 +127,11 @@ export interface LegalDocument {
 export type LegalPages = Record<string, LegalDocument>;
 
 /**
- * Every piece of interface text (labels, headings, messages), from `db/ui.json`.
+ * Every piece of interface text (labels, headings, messages), from `db/<language>/ui.json`.
  * The type is read from the file itself, so a text that is missing there fails the build;
  * `translations.spec.ts` checks that the other languages have the same texts.
  */
-export type UiText = typeof import('../../../db/ui.json');
+export type UiText = typeof import('../../../db/pt/ui.json');
 
 /** Replaces `{token}` placeholders in a text from the JSON content. */
 export function fill(text: string, values: Record<string, string | number>): string {
@@ -140,8 +143,8 @@ export function whatsappUrl(phone: string, message: string): string {
 }
 
 /**
- * Static site content, served from `db/*.json`. Files with text exist once per language
- * (Portuguese in `db/`, English in `db/en/`) and follow the language of the page.
+ * Static site content, served from `db/`. Files with text exist once per language
+ * (`db/pt/` and `db/en/`) and follow the language of the page; the files directly in `db/` are shared.
  * Each signal is `undefined` / empty until its file has loaded (or if it fails).
  */
 @Injectable({ providedIn: 'root' })
@@ -169,7 +172,7 @@ export class Content {
 const SHARED = false;
 
 /**
- * Loads `db/<name>.json` in the language of the page (or the single shared file when
+ * Loads `db/<language>/<name>.json` in the language of the page (or the shared `db/<name>.json` when
  * `translated` is false); must be called in an injection context.
  */
 export function one<T>(name: string, translated = true): Signal<T | undefined> {

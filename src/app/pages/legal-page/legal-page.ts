@@ -12,7 +12,7 @@ import { Lang } from '../../core/lang';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LegalPage {
-  /** Key of the document in `db/legal-pages.json`, bound from route data. */
+  /** Key of the document in `db/<language>/legal-pages.json`, bound from route data. */
   readonly page = input.required<string>();
 
   private readonly content = inject(Content);
