@@ -29,9 +29,11 @@ export class LegalPage {
     const MISSING = this.t()?.legalPage.missing ?? '';
     return {
       entidade: legal?.companyName ?? site?.name ?? MISSING,
+      forma: legal?.legalForm ?? MISSING,
       nipc: legal?.nipc ?? MISSING,
       sede: legal?.registeredOffice ?? contact?.address ?? MISSING,
       registo: legal?.commercialRegistry ?? MISSING,
+      capital: legal?.shareCapital ?? MISSING,
       ers: legal?.ersRegistration ?? MISSING,
       licenca: legal?.ersLicence ?? MISSING,
       morada: contact?.address ?? MISSING,
@@ -50,6 +52,7 @@ export class LegalPage {
       return undefined;
     }
     const tokens = this.tokens();
+    const missing = this.t()?.legalPage.missing;
     const fillTokens = (text: string) => fill(text, tokens);
     return {
       title: doc.title,
@@ -57,7 +60,8 @@ export class LegalPage {
       sections: doc.sections.map((s) => ({
         heading: s.heading,
         paragraphs: s.paragraphs?.map(fillTokens),
-        items: s.items?.map(fillTokens),
+        // An identification line with no value yet (e.g. the operating licence) is left out.
+        items: s.items?.map(fillTokens).filter((item) => !missing || !item.includes(missing)),
       })),
     };
   });

@@ -10,14 +10,21 @@
       <li class="col-sm-6 col-lg-4" [appReveal]="i * 120">
         <article class="card card-lift team-card h-100">
           <div class="team-photo">
-            <img [ngSrc]="member.image" [alt]="t()?.team?.photoAlt ?? '' | fill: { name: member.name }" fill sizes="(min-width: 992px) 26rem, 90vw">
+            @if (member.image) {
+              <img [ngSrc]="member.image" [alt]="t()?.team?.photoAlt ?? '' | fill: { name: member.name }" fill sizes="(min-width: 992px) 26rem, 90vw">
+            } @else {
+              <i class="fa-solid fa-user team-placeholder" aria-hidden="true"></i>
+            }
           </div>
           <div class="card-body p-4 text-center">
             <h3 class="h5 mb-1">{{ member.name }}</h3>
             <p class="team-role mb-2">{{ member.specialty }}</p>
             <p class="text-body-secondary mb-0">{{ member.description }}</p>
             @if (member.professionalId) {
-              <p class="small text-body-secondary mt-2 mb-0">
+              <p class="small text-body-secondary mt-3 mb-0">
+                @if (member.fullName) {
+                  <span class="d-block">{{ member.fullName }}</span>
+                }
                 {{ t()?.team?.licence ?? '' | fill: { id: member.professionalId } }}@if (member.professionalBody) {
                   — {{ member.professionalBody }}
                 }

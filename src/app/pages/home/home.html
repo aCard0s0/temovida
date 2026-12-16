@@ -9,7 +9,7 @@
 </section>
 
 <section id="espaco" class="section section-beige" [attr.aria-label]="sections()?.space">
-  @defer (on idle) {
+  @defer (on idle; hydrate on idle) {
     <app-gallery />
   } @placeholder {
     <div class="section-placeholder"></div>
@@ -17,19 +17,19 @@
 </section>
 
 <section id="equipa" class="section" [attr.aria-label]="sections()?.team">
-  @defer (on idle) {
+  @defer (on idle; hydrate on idle) {
     <app-team />
   } @placeholder {
     <div class="section-placeholder"></div>
   }
 </section>
 
-@defer (on idle) {
+@defer (on idle; hydrate on idle) {
   <app-reviews />
 }
 
 <section id="contactos" class="section section-tint" [attr.aria-label]="sections()?.contact">
-  @defer (on idle) {
+  @defer (on idle; hydrate on idle) {
     <app-contact />
   } @placeholder {
     <div class="section-placeholder"></div>

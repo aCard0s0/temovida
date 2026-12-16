@@ -14,6 +14,16 @@
     transition: transform 0.8s var(--ease-out);
   }
 
+  .team-placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--sage-green-dark);
+    font-size: 7rem;
+    opacity: 0.4;
+  }
+
   .team-card:hover & img {
     transform: scale(1.06);
   }

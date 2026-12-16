@@ -132,11 +132,12 @@ body {
 .btn {
   transition: transform 0.2s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
 
-  &:hover {
+  // A transform would confine the click area of a `stretched-link` to the button itself.
+  &:not(.stretched-link):hover {
     transform: translateY(-2px);
   }
 
-  &:active {
+  &:not(.stretched-link):active {
     transform: translateY(0);
   }
 }

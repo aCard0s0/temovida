@@ -1,28 +1,51 @@
 [
   {
     "id": 1,
-    "name": "Tania Loureiro",
-    "specialty": "Fisioterapeuta pélvica",
-    "description": "Dedica-se à saúde pélvica, na gravidez, no pós-parto e ao longo da vida.",
+    "name": "Tânia",
+    "specialty": "Fisioterapeuta",
+    "description": "Cofundadora da Temovida, a Tânia dedica-se especialmente à saúde pélvica da mulher, do homem e da criança. Com cerca de 11 anos de experiência clínica e formação especializada nesta área, procura compreender cada pessoa de forma individualizada, identificando a origem dos sintomas e promovendo uma melhor qualidade de vida.",
     "image": "assets/media/team/tania-loureiro.jpg",
-    "professionalBody": null,
-    "professionalId": null
+    "fullName": "Tânia Rocha Monteiro",
+    "professionalBody": "Ordem dos Fisioterapeutas",
+    "professionalId": "11685"
   },
   {
     "id": 2,
-    "name": "Marco Loureiro",
+    "name": "Marco",
     "specialty": "Fisioterapeuta",
-    "description": "Olha para cada pessoa de forma global, procurando tratar a causa dos sintomas e não apenas aliviá-los.",
+    "description": "Cofundador da Temovida, o Marco conta com cerca de 11 anos de experiência clínica. Com formação em posturologia, terapia manual osteoetiopática, tratamento de pontos gatilho e ecografia músculo-esquelética funcional, procura identificar a origem das queixas e desenvolver uma abordagem direcionada às necessidades de cada pessoa.",
     "image": "assets/media/team/marco-loureiro.jpg",
-    "professionalBody": null,
-    "professionalId": null
+    "fullName": "Marco António Soares Loureiro",
+    "professionalBody": "Ordem dos Fisioterapeutas",
+    "professionalId": "11683"
   },
   {
     "id": 3,
     "name": "Bianca",
-    "specialty": "Fisioterapeuta · Pilates clínico APPI",
-    "description": "Licenciada em Fisioterapia e formada em Pilates clínico segundo o método APPI. Acredita numa fisioterapia que procura a origem das queixas e que também serve para prevenir.",
+    "specialty": "Fisioterapeuta",
+    "description": "Recém-licenciada em Fisioterapia, a Bianca tem formação em Pilates Clínico segundo o método APPI. Acredita numa fisioterapia individualizada, que vai além do alívio dos sintomas, procurando compreender cada pessoa como um todo. Valoriza o movimento, a prevenção e a promoção da saúde e do bem-estar ao longo da vida.",
     "image": "assets/media/team/bianca.jpg",
+    "fullName": "Ana Bianca Sampaio Barros",
+    "professionalBody": "Ordem dos Fisioterapeutas",
+    "professionalId": "16666"
+  },
+  {
+    "id": 4,
+    "name": "Catarina",
+    "specialty": "Professora de Yoga",
+    "description": "A Catarina vê o Yoga como uma oportunidade para abrandar o ritmo, encontrar equilíbrio e cuidar do corpo e da mente. Através de práticas que combinam meditação, movimento consciente e relaxamento, procura proporcionar um espaço acolhedor, onde cada pessoa pode desenvolver a sua mobilidade, reduzir as tensões do dia a dia e encontrar momentos de tranquilidade.",
+    "image": null,
+    "fullName": null,
+    "professionalBody": null,
+    "professionalId": null
+  },
+  {
+    "id": 5,
+    "name": "Filipa",
+    "specialty": "Rececionista",
+    "description": "A Filipa é quem dá as boas-vindas a quem chega à Temovida, tendo um papel essencial no primeiro contacto com a nossa equipa. Com simpatia, atenção e disponibilidade, acompanha cada pessoa desde o primeiro momento, ajudando a esclarecer dúvidas, agendar consultas e encontrar o serviço mais adequado às suas necessidades. Acredita que o cuidado começa muito antes da primeira sessão, na forma como recebemos e acompanhamos cada pessoa.",
+    "image": null,
+    "fullName": null,
     "professionalBody": null,
     "professionalId": null
   }

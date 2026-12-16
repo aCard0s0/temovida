@@ -65,14 +65,18 @@ export interface TeamMember {
   name: string;
   specialty: string;
   description: string;
-  image: string;
-  /** Professional body (e.g. "Ordem dos Fisioterapeutas") and licence number. */
+  /** `null` shows a placeholder until there is a photo. */
+  image: string | null;
+  /** Registered name, professional body and licence number, required for health professionals (Regulamento ERS n.º 1058/2016). */
+  fullName: string | null;
   professionalBody: string | null;
   professionalId: string | null;
 }
 
 export interface ContactInfo {
   address: string;
+  /** The same address in the parts search engines ask for (schema.org PostalAddress). */
+  postalAddress: Record<string, string>;
   phone: string;
   whatsapp: string;
   email: string;
@@ -104,9 +108,12 @@ export interface LegalInfo {
   shareCapital: string | null;
   ersRegistration: string | null;
   ersLicence: string | null;
-  clinicalDirector: string | null;
+  /** Physiotherapist in charge of the unit (Portaria n.º 88/2024/1, art. 15). */
+  technicalDirector: string | null;
   privacyEmail: string;
   lastUpdated: string;
+  /** Who made the website. */
+  author: ExternalLink;
   complaintsBook: ExternalLink;
   regulator: ExternalLink;
   adr: ExternalLink;

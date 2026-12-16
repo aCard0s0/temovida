@@ -8,12 +8,10 @@ cd "$(dirname "$0")/.."
 
 npm run build -- --base-href "${BASE_HREF:-/temovida/}"
 out=dist/temovida/browser
-cp "$out/index.html" "$out/404.html" # GitHub Pages answers unknown addresses with this page
-# A copy of the app at every page of the sitemap, so those addresses answer 200 rather than 404.
-for path in $(sed -nE 's#.*<loc>https?://[^/]*/(.+)</loc>.*#\1#p' public/sitemap.xml); do
-  mkdir -p "$out/$path"
-  cp "$out/index.html" "$out/$path/index.html"
-done
+# The texts must be in the HTML itself, for search engines; an empty page does not fail the build.
+grep -q 'app-hero' "$out/index.html" && grep -q '<h1' "$out/index.html" || { echo "The pages were prerendered empty." >&2; exit 1; }
+# The build writes every page as HTML; GitHub Pages answers unknown addresses with the empty app.
+mv "$out/index.csr.html" "$out/404.html"
 touch "$out/.nojekyll"
 
 tree=$(mktemp -d)

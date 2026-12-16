@@ -71,6 +71,18 @@
   &:hover i {
     transform: translateX(4px);
   }
+
+  // The focus ring goes around the whole card, which is what opens the details.
+  &:focus-visible {
+    outline: 0;
+    box-shadow: none;
+
+    &::after {
+      outline: 3px solid var(--sage-green-dark);
+      outline-offset: -3px;
+      border-radius: var(--bs-border-radius);
+    }
+  }
 }
 
 .area-dialog {
