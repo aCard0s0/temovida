@@ -37,6 +37,11 @@ checks that every page of the sitemap was built with its texts, and the publish 
 bash scripts/publish.sh
 ```
 
+## Google
+
+What the owner must do in Search Console and Google Business Profile is in [docs/google.md](docs/google.md), in
+Portuguese. Verification is by DNS, so it needs no code here.
+
 ## Instagram posts
 
 The "O dia a dia no Instagram" row shows the posts listed in `db/instagram.json`, with their pictures
