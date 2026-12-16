@@ -14,7 +14,8 @@ Webapp dedicated to showing and announcing wellness and physiotherapy services (
 - `npm start` — dev server
 - `npm run build` — production build
 - `npm test` — unit tests
-- `bash scripts/publish.sh` — build and publish to GitHub Pages (`gh-pages` branch)
+- `node scripts/deploy.mjs` — build and publish to Firebase Hosting, www.temovida.pt (needs `GCLOUD_TOKEN`, see README)
+- `bash scripts/publish.sh` — build and publish the older copy on GitHub Pages (`gh-pages` branch)
 
 ## Angular best practices
 

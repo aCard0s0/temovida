@@ -16,7 +16,7 @@
           "Pedidos de contacto e de marcação: nome, email, telefone (opcional), área pretendida, data e período preferidos e o texto da sua mensagem. Usamos estes dados apenas para responder ao pedido e agendar a consulta.",
           "Dados de saúde: se referir na mensagem informação sobre o seu estado de saúde, tratamo-la exclusivamente para avaliar e responder ao pedido. Pedimos-lhe que partilhe apenas o estritamente necessário.",
           "Contactos por telefone, email ou WhatsApp: os dados que nos transmitir por esses meios, para a mesma finalidade.",
-          "Dados técnicos de acesso: ao visitar o sítio, o fornecedor de alojamento (atualmente o GitHub Pages, da GitHub, Inc.) recebe o seu endereço IP e dados do pedido, necessários para entregar as páginas e garantir a segurança do serviço.",
+          "Dados técnicos de acesso: ao visitar o sítio, o fornecedor de alojamento (atualmente o Firebase Hosting, da Google) recebe o seu endereço IP e dados do pedido, necessários para entregar as páginas e garantir a segurança do serviço.",
           "Este sítio não utiliza cookies de análise ou de publicidade, não cria perfis dos visitantes nem toma decisões automatizadas.",
           "Os campos obrigatórios do formulário são necessários para respondermos ao pedido; sem eles não o conseguimos tratar. Os restantes são facultativos."
         ]

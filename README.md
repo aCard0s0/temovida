@@ -28,14 +28,18 @@ npm test
 
 ## Publishing
 
-The site is served by GitHub Pages from the `gh-pages` branch, at <https://acard0s0.github.io/temovida/>.
+The site is served by Firebase Hosting, in the Google Cloud project `temovida-site`, at <https://www.temovida.pt>
+(also <https://temovida-site.web.app>). The domain and the mail are at dominios.pt (cPanel); only the web records point to Firebase.
 The build writes every page as a complete HTML file (prerendering), so search engines get the texts without
 running JavaScript; a new page needs its address in `public/sitemap.xml` too. `scripts/check-build.sh`
-checks that every page of the sitemap was built with its texts, and the publish script runs it. To publish what is checked out:
+checks that every page of the sitemap was built with its texts, and both publish scripts run it. To publish what is checked out,
+signed in to `gcloud` with an account that can edit the project:
 
 ```bash
-bash scripts/publish.sh
+GCLOUD_TOKEN=$(gcloud auth print-access-token) node scripts/deploy.mjs
 ```
+
+The older copy at <https://acard0s0.github.io/temovida/> (GitHub Pages, `gh-pages` branch) is published with `bash scripts/publish.sh`.
 
 ## Google
 
