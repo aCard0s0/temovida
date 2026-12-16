@@ -4,7 +4,7 @@
     "name": "Tânia",
     "specialty": "Physiotherapist",
     "description": "Co-founder of Temovida, Tânia is especially dedicated to pelvic health in women, men and children. With around 11 years of clinical experience and specialised training in this area, Tânia seeks to understand each person individually, identifying the origin of the symptoms and promoting a better quality of life.",
-    "image": "assets/media/team/tania-loureiro.jpg",
+    "image": "assets/media/team/tania-monteiro.jpg",
     "fullName": "Tânia Rocha Monteiro",
     "professionalBody": "Ordem dos Fisioterapeutas",
     "professionalId": "11685"
@@ -24,7 +24,7 @@
     "name": "Bianca",
     "specialty": "Physiotherapist",
     "description": "A recent Physiotherapy graduate, Bianca is trained in clinical Pilates under the APPI method. Bianca believes in individualised physiotherapy that goes beyond relieving symptoms and seeks to understand each person as a whole, valuing movement, prevention and the promotion of health and well-being throughout life.",
-    "image": "assets/media/team/bianca.jpg",
+    "image": "assets/media/team/bianca-barros.jpg",
     "fullName": "Ana Bianca Sampaio Barros",
     "professionalBody": "Ordem dos Fisioterapeutas",
     "professionalId": "16666"
@@ -34,7 +34,7 @@
     "name": "Catarina",
     "specialty": "Yoga teacher",
     "description": "Catarina sees Yoga as an opportunity to slow down, find balance and take care of body and mind. Through practices that combine meditation, mindful movement and relaxation, Catarina aims to provide a welcoming space where each person can develop their mobility, reduce everyday tension and find moments of tranquillity.",
-    "image": null,
+    "image": "assets/media/team/catarina-pereira.jpg",
     "fullName": null,
     "professionalBody": null,
     "professionalId": null
@@ -44,7 +44,7 @@
     "name": "Filipa",
     "specialty": "Receptionist",
     "description": "Filipa welcomes everyone who arrives at Temovida, playing an essential role in the first contact with our team. Friendly, attentive and always available, Filipa supports each person from the very first moment, helping to answer questions, book appointments and find the service best suited to their needs. Filipa believes that care begins long before the first session, in the way we welcome and support each person.",
-    "image": null,
+    "image": "assets/media/team/filipa-machado.jpg",
     "fullName": null,
     "professionalBody": null,
     "professionalId": null
