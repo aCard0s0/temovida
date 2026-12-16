@@ -14,6 +14,23 @@
   }
 }
 
+// Photos and videos of the clinic are portrait and fill the frame, unlike the drawings.
+.area-dialog-media.real {
+  aspect-ratio: 1;
+
+  img,
+  video {
+    object-fit: cover;
+  }
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
 .area-media {
   // Enlarged, and clipped back to the frame so the drawing never spills over the card text.
   img {
@@ -80,7 +97,8 @@
     grid-template-columns: 2fr 3fr;
   }
 
-  .area-dialog-media {
+  .area-dialog-media,
+  .area-dialog-media.real {
     aspect-ratio: auto;
     min-height: 100%;
   }

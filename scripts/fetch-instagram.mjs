@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Saves the latest Instagram posts of the clinic's account into the site:
-// the list in db/instagram.json and one picture per post in public/assets/images/instagram/.
+// the list in db/instagram.json and one picture per post in public/assets/media/instagram/.
 // The site only ever serves those local copies, so visitors never contact Instagram.
 //
 //   INSTAGRAM_TOKEN=<long-lived token> node scripts/fetch-instagram.mjs
@@ -16,7 +16,7 @@ const FIELDS = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestam
 const EXTENSIONS = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const imagesDir = join(root, 'public/assets/images/instagram');
+const imagesDir = join(root, 'public/assets/media/instagram');
 const token = process.env.INSTAGRAM_TOKEN;
 
 if (!token) {
@@ -75,7 +75,7 @@ for (let media of list.data ?? []) {
   posts.push({
     id: media.id,
     type: isVideo ? 'video' : 'image',
-    image: `assets/images/instagram/${file}`,
+    image: `assets/media/instagram/${file}`,
     caption: cleanCaption(media.caption),
     alt: media.alt_text || null,
     link: media.permalink,

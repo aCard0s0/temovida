@@ -6,8 +6,8 @@ Webapp dedicated to showing and announcing wellness and physiotherapy services (
 
 - Angular 20 (standalone components), TypeScript ~5.8, SCSS, Bootstrap 5
 - Tests: Karma + Jasmine
-- Static content lives in `db/*.json`; images in `public/assets/images/`
-- Two languages: Portuguese (default, `/`, `db/*.json`) and English (`/en`, `db/en/*.json`). Every text change goes in both; paths per language are in `src/app/core/lang.ts`
+- Static content lives in `db/`; web-sized images and videos in `public/assets/media/` (never camera originals)
+- Two languages: Portuguese (default, `/`, `db/pt/*.json`) and English (`/en`, `db/en/*.json`); files directly in `db/` are shared. Every text change goes in both; paths per language are in `src/app/core/lang.ts`
 
 ## Commands
 
@@ -20,7 +20,7 @@ Webapp dedicated to showing and announcing wellness and physiotherapy services (
 
 ### TypeScript
 - Strict typing; prefer type inference when obvious; avoid `any` (use `unknown`).
-- Define interfaces/types for all data loaded from `db/*.json`.
+- Define interfaces/types for all data loaded from `db/`.
 
 ### Components
 - Standalone only; do NOT set `standalone: true` (default in Angular 20+).
@@ -45,7 +45,7 @@ Webapp dedicated to showing and announcing wellness and physiotherapy services (
 
 ### Routing
 - Lazy-load feature routes with `loadComponent`.
-- Give each route a `data.page` key; its title and meta description live in `db/ui.json` (`pages`) and are applied by `Seo`.
+- Give each route a `data.page` key; its title and meta description live in `db/pt/ui.json` and `db/en/ui.json` (`pages`) and are applied by `Seo`.
 
 ### Forms
 - Reactive forms (typed) for contact/booking forms; validate inputs.

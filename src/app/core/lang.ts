@@ -12,7 +12,7 @@ interface LanguageConfig {
   /** BCP 47 tag, used for `<html lang>`, number formatting and the Google services. */
   locale: string;
   ogLocale: string;
-  /** Folder of the translated files inside `db/`; empty for the default language. */
+  /** Folder of the translated files inside `db/`. */
   folder: string;
   /** Route paths, without the leading slash. */
   home: string;
@@ -24,7 +24,7 @@ export const LANGUAGES: Record<Language, LanguageConfig> = {
   pt: {
     locale: 'pt-PT',
     ogLocale: 'pt_PT',
-    folder: '',
+    folder: 'pt/',
     home: '',
     pages: { privacy: 'politica-de-privacidade', cookies: 'politica-de-cookies', terms: 'aviso-legal' },
   },

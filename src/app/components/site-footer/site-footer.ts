@@ -29,7 +29,7 @@ export class SiteFooter {
     if (!legal || !labels) {
       return [];
     }
-    // The labels in `db/ui.json` are keyed by the field of `db/legal.json` they describe.
+    // The labels in `db/<language>/ui.json` are keyed by the field of `db/legal.json` they describe.
     return (Object.keys(labels) as (keyof typeof labels)[])
       .map((key) => ({ label: labels[key], value: legal[key] }))
       .filter((line): line is { label: string; value: string } => !!line.value);
