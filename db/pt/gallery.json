@@ -1,0 +1,62 @@
+[
+  {
+    "src": "assets/media/temovida/recepcao.jpg",
+    "alt": "Receção da Temovida, onde uma rececionista sorri para uma utente ao balcão",
+    "title": "Receção",
+    "description": "Um acolhimento próximo desde o primeiro momento"
+  },
+  {
+    "src": "assets/media/temovida/sala-de-movimento.jpg",
+    "alt": "Sala de movimento ampla, com iluminação linear no teto, bolas de exercício e as portas dos gabinetes 1 e 2",
+    "title": "Sala de movimento",
+    "description": "Espaço amplo para exercício terapêutico e aulas"
+  },
+  {
+    "src": "assets/media/fisio-pelvica/consulta.jpg",
+    "alt": "Fisioterapeuta sentada à secretária a ouvir uma utente, junto a uma estante com livros e bonecas",
+    "title": "Consulta",
+    "description": "Começamos por ouvir a sua história"
+  },
+  {
+    "src": "assets/media/fisio-integrative/explicacao.jpg",
+    "alt": "Fisioterapeuta a explicar com um modelo colorido do crânio, com um cartaz dos músculos na parede",
+    "title": "Explicação",
+    "description": "Perceber a origem das queixas antes de tratar"
+  },
+  {
+    "src": "assets/media/fisio-integrative/tratamento.jpg",
+    "alt": "Fisioterapeuta a mobilizar o ombro de uma utente deitada de lado",
+    "title": "Terapia manual",
+    "description": "Tratamento centrado na causa dos sintomas"
+  },
+  {
+    "src": "assets/media/fisio-pelvica/tratamento.jpg",
+    "alt": "Gabinete com marquesa, onde uma fisioterapeuta trata o pescoço de uma utente deitada e coberta com uma manta",
+    "title": "Gabinetes de tratamento",
+    "description": "Privacidade e atenção individual"
+  },
+  {
+    "src": "assets/media/pilates/correcao.jpg",
+    "alt": "Instrutora a corrigir a postura de uma aluna inclinada para a frente num tapete de Pilates",
+    "title": "Pilates clínico",
+    "description": "Cada exercício acompanhado e corrigido de perto"
+  },
+  {
+    "src": "assets/media/yoga/aula.jpg",
+    "alt": "Aula de Yoga em grupo, com os participantes em posição de guerreiro sobre os tapetes",
+    "title": "Yoga",
+    "description": "Aulas em grupo, ao seu ritmo"
+  },
+  {
+    "src": "assets/media/temovida/equipamento.jpg",
+    "alt": "Canto da sala com parede de espelhos, um tapete infantil e bolas de exercício",
+    "title": "Para todas as idades",
+    "description": "Material adaptado a adultos e crianças"
+  },
+  {
+    "src": "assets/media/temovida/entrada.jpg",
+    "alt": "Fachada da Temovida, com o letreiro por cima das montras decoradas com o logótipo",
+    "title": "A entrada",
+    "description": "Encontre-nos pelo letreiro, em Barroselas"
+  }
+]

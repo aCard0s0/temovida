@@ -9,7 +9,7 @@
       "Through therapeutic techniques and specific exercises, it addresses a range of conditions, respecting each person's needs and goals."
     ],
     "image": {
-      "src": "assets/images/areas/fisioterapia.jpg",
+      "src": "assets/media/areas/fisioterapia.jpg",
       "alt": "Illustration of a physiotherapist mobilising the arm of a person lying on a treatment table"
     },
     "listTitle": "When can it help?",
@@ -17,7 +17,6 @@
       "Muscle, joint and ligament injuries",
       "Back pain and other musculoskeletal conditions",
       "Post-operative recovery",
-      "Neurological rehabilitation",
       "Mobility difficulties and functional limitations"
     ],
     "closing": "The goal is to recover abilities, promote independence and improve quality of life.",
@@ -33,8 +32,13 @@
       "Through a global, individualised approach, it seeks to understand each person's needs and to contribute to balance, function and quality of life."
     ],
     "image": {
-      "src": "assets/images/areas/fisioterapia-integrativa.jpg",
+      "src": "assets/media/areas/fisioterapia-integrativa.jpg",
       "alt": "Illustration of a therapist treating the neck and shoulder of a seated person"
+    },
+    "video": {
+      "src": "assets/media/fisio-integrative/avaliacao-video.mp4",
+      "poster": "assets/media/fisio-integrative/avaliacao-video.jpg",
+      "alt": "Silent video: a physiotherapist assesses the mobility of a client's lower back, standing and bending forward"
     },
     "listTitle": "What are its main goals?",
     "items": [
@@ -57,8 +61,12 @@
       "Through an individualised, global approach, it aims to improve muscle function, body control and quality of life."
     ],
     "image": {
-      "src": "assets/images/areas/fisioterapia-pelvica.jpg",
+      "src": "assets/media/areas/fisioterapia-pelvica.jpg",
       "alt": "Illustration of the pelvis and the lumbar spine"
+    },
+    "photo": {
+      "src": "assets/media/fisio-pelvica/avaliacao.jpg",
+      "alt": "Physiotherapist caring for a client lying on the treatment table, covered with a blanket"
     },
     "listTitle": "When can it help?",
     "items": [
@@ -83,7 +91,7 @@
       "Through a gentle approach suited to each child's age and needs, different assessment and treatment strategies are used."
     ],
     "image": {
-      "src": "assets/images/areas/pediatrica.jpg",
+      "src": "assets/media/areas/pediatrica.jpg",
       "alt": "Illustration of a therapist and a child sitting on the floor, touching hands"
     },
     "listTitle": "When can they help?",
@@ -109,13 +117,12 @@
       "It is intended for people with mobility difficulties, recovering from surgery, with functional limitations or who need care in their usual environment."
     ],
     "image": {
-      "src": "assets/images/areas/fisioterapia-ao-domicilio.jpg",
+      "src": "assets/media/areas/fisioterapia-ao-domicilio.jpg",
       "alt": "Illustration of a physiotherapist supporting a person walking with a walking frame"
     },
     "listTitle": "When can it help?",
     "items": [
       "Recovery after surgery or injury",
-      "Rehabilitation after a stroke",
       "Difficulties with walking and mobility",
       "Regaining strength and function",
       "Fall prevention",
@@ -133,8 +140,13 @@
       "The APPI method (Australian Physiotherapy and Pilates Institute) adapts the principles of Pilates to Physiotherapy, valuing the correct execution of the exercises and their suitability for each person's abilities and needs."
     ],
     "image": {
-      "src": "assets/images/areas/pilates-clinico.jpg",
+      "src": "assets/media/areas/pilates-clinico.jpg",
       "alt": "Illustration of an instructor guiding a Pilates exercise on the mat"
+    },
+    "video": {
+      "src": "assets/media/pilates/aula-video.mp4",
+      "poster": "assets/media/pilates/aula-video.jpg",
+      "alt": "Silent video: a clinical Pilates class, with participants lying on mats exercising with a ring"
     },
     "listTitle": "What are the main benefits?",
     "items": [
@@ -157,8 +169,13 @@
       "Through different postures and breathing techniques, it develops body awareness, balance and flexibility, respecting each person's pace and abilities."
     ],
     "image": {
-      "src": "assets/images/areas/yoga.jpg",
+      "src": "assets/media/areas/yoga.jpg",
       "alt": "Illustration of a person sitting in a meditation pose"
+    },
+    "video": {
+      "src": "assets/media/yoga/aula-video.mp4",
+      "poster": "assets/media/yoga/aula-video.jpg",
+      "alt": "Silent video: relaxation in a Yoga class at the end of the day, with the instructor sitting by the window"
     },
     "listTitle": "What are its main benefits?",
     "items": [

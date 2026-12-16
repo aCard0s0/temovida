@@ -4,16 +4,16 @@
     "name": "Tania Loureiro",
     "specialty": "Pelvic physiotherapist",
     "description": "Dedicated to pelvic health, during pregnancy, after childbirth and throughout life.",
-    "image": "assets/images/team/user-placeholder-female.jpg",
+    "image": "assets/media/team/tania-loureiro.jpg",
     "professionalBody": null,
     "professionalId": null
   },
   {
     "id": 2,
     "name": "Marco Loureiro",
-    "specialty": "Neurologist",
-    "description": "A reference in neurology with international training.",
-    "image": "assets/images/team/user-placeholder-male.jpg",
+    "specialty": "Physiotherapist",
+    "description": "Sees each person as a whole, aiming to treat the cause of the symptoms rather than just relieving them.",
+    "image": "assets/media/team/marco-loureiro.jpg",
     "professionalBody": null,
     "professionalId": null
   },
@@ -22,7 +22,7 @@
     "name": "Bianca",
     "specialty": "Physiotherapist · APPI clinical Pilates",
     "description": "Holds a degree in Physiotherapy and trained in clinical Pilates under the APPI method. She believes in physiotherapy that looks for the origin of the complaints and that also serves to prevent them.",
-    "image": "assets/images/social/bianca.jpg",
+    "image": "assets/media/team/bianca.jpg",
     "professionalBody": null,
     "professionalId": null
   }

@@ -1,50 +1,62 @@
 [
   {
-    "src": "assets/images/carousel/consultorio1.jpeg",
-    "alt": "Temovida's movement room, with a physiotherapist guiding a pregnant woman sitting on an exercise ball",
-    "title": "Movement room",
-    "description": "A spacious room for therapeutic exercise and classes"
-  },
-  {
-    "src": "assets/images/carousel/consultorio2.jpeg",
-    "alt": "Movement room with a mirrored wall and a person doing an exercise on the mat",
-    "title": "Clinical Pilates and Yoga",
-    "description": "Small-group classes, at your own pace"
-  },
-  {
-    "src": "assets/images/carousel/consultorio3.jpeg",
-    "alt": "Temovida's reception, with a light-coloured desk and a receptionist",
+    "src": "assets/media/temovida/recepcao.jpg",
+    "alt": "Temovida's reception, where a receptionist smiles at a client across the desk",
     "title": "Reception",
     "description": "A warm welcome from the very first moment"
   },
   {
-    "src": "assets/images/carousel/consultorio4.jpeg",
-    "alt": "Waiting room with green chairs, pictures on the wall and the illuminated Temovida logo",
-    "title": "Waiting room",
-    "description": "A calm setting to start your appointment"
+    "src": "assets/media/temovida/sala-de-movimento.jpg",
+    "alt": "Spacious movement room with linear ceiling lights, exercise balls and the doors to treatment rooms 1 and 2",
+    "title": "Movement room",
+    "description": "A spacious room for therapeutic exercise and classes"
   },
   {
-    "src": "assets/images/carousel/consultorio6.jpeg",
-    "alt": "Physiotherapy treatment room with a treatment table, where a physiotherapist talks to a client",
+    "src": "assets/media/fisio-pelvica/consulta.jpg",
+    "alt": "Physiotherapist sitting at a desk listening to a client, next to a bookcase with books and dolls",
+    "title": "Consultation",
+    "description": "We start by listening to your story"
+  },
+  {
+    "src": "assets/media/fisio-integrative/explicacao.jpg",
+    "alt": "Physiotherapist explaining with a coloured model of the skull, with a muscle chart on the wall",
+    "title": "Explanation",
+    "description": "Understanding the origin of the complaints before treating"
+  },
+  {
+    "src": "assets/media/fisio-integrative/tratamento.jpg",
+    "alt": "Physiotherapist mobilising the shoulder of a client lying on their side",
+    "title": "Manual therapy",
+    "description": "Treatment focused on the cause of the symptoms"
+  },
+  {
+    "src": "assets/media/fisio-pelvica/tratamento.jpg",
+    "alt": "Treatment room where a physiotherapist treats the neck of a client lying on the table, covered with a blanket",
     "title": "Treatment rooms",
     "description": "Privacy and individual attention"
   },
   {
-    "src": "assets/images/carousel/consultorio7.jpeg",
-    "alt": "Physiotherapy treatment room where a physiotherapist treats a client lying on the treatment table",
-    "title": "Physiotherapy",
-    "description": "Treatment focused on the cause of the symptoms"
+    "src": "assets/media/pilates/correcao.jpg",
+    "alt": "Instructor correcting the posture of a participant bending forward on a Pilates mat",
+    "title": "Clinical Pilates",
+    "description": "Every exercise closely guided and corrected"
   },
   {
-    "src": "assets/images/carousel/consultorio8.jpeg",
-    "alt": "Assessment room where a physiotherapist observes a client's posture next to a model of the spine",
-    "title": "Assessment",
-    "description": "Understanding the origin of the complaints before treating"
+    "src": "assets/media/yoga/aula.jpg",
+    "alt": "Group Yoga class, with the participants in a warrior pose on their mats",
+    "title": "Yoga",
+    "description": "Group classes, at your own pace"
   },
   {
-    "src": "assets/images/carousel/consultorio5.jpeg",
-    "alt": "Consultation room with a desk, a computer and an anatomical model of the spine",
-    "title": "Consultation room",
-    "description": "Where your personalised plan begins"
+    "src": "assets/media/temovida/equipamento.jpg",
+    "alt": "Corner of the room with a mirrored wall, a children's mat and exercise balls",
+    "title": "For all ages",
+    "description": "Equipment suited to adults and children"
+  },
+  {
+    "src": "assets/media/temovida/entrada.jpg",
+    "alt": "Temovida's facade, with the sign above windows decorated with the logo",
+    "title": "The entrance",
+    "description": "Look for our sign in Barroselas"
   }
 ]
