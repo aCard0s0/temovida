@@ -1,0 +1,1 @@
+import{G as e,ab as n}from"./chunk-TN2D5NU4.js";var m=class i{transform(t,r){return n(t,r)}static \u0275fac=function(r){return new(r||i)};static \u0275pipe=e({name:"fill",type:i,pure:!0})};export{m as a};

@@ -11,7 +11,7 @@
   },
   "pages": {
     "home": {
-      "title": "Temovida — Fisioterapia e bem-estar em Barroselas"
+      "title": "Fisioterapia em Barroselas, Viana do Castelo — Temovida"
     },
     "privacy": {
       "title": "Política de Privacidade — Temovida",
@@ -96,7 +96,8 @@
   "reviews": {
     "eyebrow": "Avaliações",
     "title": "O que dizem de nós",
-    "lead": "Opiniões de quem já nos visitou, publicadas no Google.",
+    "lead": "Opiniões publicadas no Google.",
+    "verification": "As avaliações são publicadas no Google por utilizadores dessa plataforma. A Temovida não verifica se os seus autores utilizaram efetivamente os nossos serviços.",
     "consent": "As avaliações são carregadas a partir do Google. Ao aceitar, o seu endereço IP é transmitido à Google, que pode instalar cookies no seu dispositivo, e passamos a mostrar os conteúdos da Google neste sítio.",
     "accept": "Aceitar e mostrar avaliações",
     "viewOnGoogle": "Ver no Google",
@@ -177,6 +178,7 @@
     "cookiePreferences": "Preferências de cookies",
     "terms": "Aviso Legal e Resolução de Litígios",
     "rights": "© {year} {name}. Todos os direitos reservados.",
+    "author": "Desenvolvido por",
     "identification": {
       "nipc": "NIPC",
       "registeredOffice": "Sede",
@@ -184,7 +186,7 @@
       "shareCapital": "Capital social",
       "ersRegistration": "Registo ERS n.º",
       "ersLicence": "Licença de funcionamento ERS n.º",
-      "clinicalDirector": "Direção clínica"
+      "technicalDirector": "Direção técnica"
     }
   },
   "legalPage": {

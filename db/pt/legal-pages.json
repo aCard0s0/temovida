@@ -16,7 +16,9 @@
           "Pedidos de contacto e de marcação: nome, email, telefone (opcional), área pretendida, data e período preferidos e o texto da sua mensagem. Usamos estes dados apenas para responder ao pedido e agendar a consulta.",
           "Dados de saúde: se referir na mensagem informação sobre o seu estado de saúde, tratamo-la exclusivamente para avaliar e responder ao pedido. Pedimos-lhe que partilhe apenas o estritamente necessário.",
           "Contactos por telefone, email ou WhatsApp: os dados que nos transmitir por esses meios, para a mesma finalidade.",
-          "Este sítio não utiliza cookies de análise ou de publicidade, nem cria perfis dos visitantes."
+          "Dados técnicos de acesso: ao visitar o sítio, o fornecedor de alojamento (atualmente o GitHub Pages, da GitHub, Inc.) recebe o seu endereço IP e dados do pedido, necessários para entregar as páginas e garantir a segurança do serviço.",
+          "Este sítio não utiliza cookies de análise ou de publicidade, não cria perfis dos visitantes nem toma decisões automatizadas.",
+          "Os campos obrigatórios do formulário são necessários para respondermos ao pedido; sem eles não o conseguimos tratar. Os restantes são facultativos."
         ]
       },
       {
@@ -24,6 +26,8 @@
         "items": [
           "Diligências pré-contratuais a seu pedido (artigo 6.º, n.º 1, alínea b) do RGPD), para responder a pedidos de informação e de marcação.",
           "Consentimento explícito (artigo 9.º, n.º 2, alínea a) do RGPD), prestado no formulário, para o tratamento de dados de saúde que decida incluir na mensagem. Pode retirar o consentimento em qualquer momento, sem comprometer a licitude do tratamento já efetuado.",
+          "Interesse legítimo em disponibilizar o sítio de forma segura (artigo 6.º, n.º 1, alínea f) do RGPD), para os dados técnicos de acesso.",
+          "Prestação de cuidados de saúde por profissionais sujeitos a sigilo (artigo 9.º, n.º 2, alínea h) do RGPD), para os dados de saúde dos utentes em acompanhamento.",
           "Cumprimento de obrigações legais (artigo 6.º, n.º 1, alínea c) do RGPD), quando aplicável, por exemplo em matéria de faturação e de registos clínicos."
         ]
       },
@@ -43,7 +47,8 @@
         "heading": "6. Destinatários e subcontratantes",
         "paragraphs": [
           "Os seus dados são acedidos apenas por profissionais da {entidade} sujeitos a dever de sigilo. Recorremos a prestadores de serviços (por exemplo, de correio eletrónico e de alojamento do sítio) que atuam segundo as nossas instruções. Não vendemos nem cedemos dados a terceiros para fins de marketing.",
-          "Se optar por contactar-nos por WhatsApp ou por aceitar os conteúdos da Google (mapa do Google Maps e avaliações do Google), os seus dados são também tratados por essas entidades, nos termos das respetivas políticas de privacidade, o que pode implicar transferências para fora do Espaço Económico Europeu."
+          "Se optar por contactar-nos por WhatsApp ou por aceitar os conteúdos da Google (mapa do Google Maps e avaliações do Google), os seus dados são também tratados por essas entidades, nos termos das respetivas políticas de privacidade, o que pode implicar transferências para fora do Espaço Económico Europeu.",
+          "O fornecedor de alojamento do sítio está sediado nos Estados Unidos da América. Pode pedir-nos informação sobre as transferências de dados e as respetivas garantias através de {emailPrivacidade}."
         ]
       },
       {
@@ -120,6 +125,8 @@
         ],
         "items": [
           "Denominação: {entidade}",
+          "Forma jurídica: {forma}",
+          "Capital social: {capital}",
           "NIPC: {nipc}",
           "Sede: {sede}",
           "Registo comercial: {registo}",
@@ -133,26 +140,31 @@
       {
         "heading": "2. Profissionais",
         "paragraphs": [
-          "Os profissionais de saúde identificados neste sítio estão inscritos nas respetivas ordens ou entidades competentes. O número da cédula profissional e a entidade emitente são indicados junto de cada profissional, na secção «Equipa»."
+          "Os fisioterapeutas identificados neste sítio exercem com o título profissional de fisioterapeuta, atribuído em Portugal, e estão inscritos na Ordem dos Fisioterapeutas (www.ordemdosfisioterapeutas.pt). O nome, o número da cédula profissional e a entidade emitente são indicados junto de cada um, na secção «Equipa».",
+          "O acesso à profissão e o seu exercício regem-se pelo Estatuto da Ordem dos Fisioterapeutas, aprovado pela Lei n.º 122/2019, de 30 de setembro, na sua redação atual."
         ]
       },
       {
         "heading": "3. Informação sobre serviços de saúde",
         "paragraphs": [
           "Os conteúdos deste sítio têm carácter informativo e não substituem a avaliação, o diagnóstico ou o aconselhamento por um profissional de saúde. A realização de qualquer tratamento depende de avaliação prévia.",
-          "Os preços dos serviços são prestados a pedido, antes da prestação dos cuidados, e a tabela de preços encontra-se disponível para consulta no estabelecimento."
+          "Os preços não são publicados neste sítio. São comunicados a pedido, pelos contactos acima, e sempre antes da prestação dos cuidados.",
+          "A {entidade} não tem convenções, acordos ou protocolos com seguradoras, subsistemas de saúde ou o Serviço Nacional de Saúde. Emitimos fatura com os dados necessários para que possa pedir o reembolso à sua entidade, que decide segundo as condições que tiver contratado com ela."
         ]
       },
       {
         "heading": "4. Reclamações",
         "paragraphs": [
-          "Pode apresentar reclamação no Livro de Reclamações disponível no estabelecimento ou no Livro de Reclamações Eletrónico, em {livroUrl}. As reclamações relativas a cuidados de saúde são apreciadas pela Entidade Reguladora da Saúde."
+          "Pode apresentar reclamação no Livro de Reclamações disponível no estabelecimento ou no Livro de Reclamações Eletrónico, em {livroUrl}. Respondemos no prazo máximo de 10 dias úteis.",
+          "As reclamações relativas a cuidados de saúde são apreciadas pela Entidade Reguladora da Saúde, à qual também pode dirigir-se diretamente, em www.ers.pt."
         ]
       },
       {
         "heading": "5. Resolução alternativa de litígios de consumo",
         "paragraphs": [
-          "Em caso de litígio de consumo relativo a serviços que não constituam cuidados de saúde, o consumidor pode recorrer a uma entidade de resolução alternativa de litígios. A entidade competente para a nossa área é o {ral} ({ralUrl}). Mais informações no Portal do Consumidor, em www.consumidor.gov.pt."
+          "A {entidade} aderiu ao {ral} ({ralUrl}). Em caso de litígio de consumo, o consumidor pode recorrer a esta entidade de resolução alternativa de litígios, nos termos da Lei n.º 144/2015, de 8 de setembro.",
+          "Delegação de Viana do Castelo: Interface de Transportes, Av. Humberto Delgado, 4900-317 Viana do Castelo · 258 809 335 (chamada para a rede fixa nacional) · ciab.viana@cm-viana-castelo.pt.",
+          "Esta lei não abrange os serviços de saúde prestados aos doentes por profissionais do setor para avaliar, manter ou reabilitar o seu estado de saúde. Nesses casos, pode reclamar junto da Entidade Reguladora da Saúde. Mais informações no Portal do Consumidor, em www.consumidor.gov.pt."
         ]
       },
       {
