@@ -48,8 +48,7 @@ const { name: version } = await post(`sites/${PROJECT}/versions`, {
   config: {
     trailingSlashBehavior: 'REMOVE', // the canonical addresses have no slash at the end
     headers: [
-      // Without `includeSubDomains`, which would close webmail.temovida.pt and cpanel.temovida.pt to browsers.
-      { glob: '**', headers: { 'Strict-Transport-Security': 'max-age=31556926', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' } },
+      { glob: '**', headers: { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'X-Frame-Options': 'SAMEORIGIN' } },
       // The expressions must match the whole path. Pages and texts are checked for changes on every visit; files with a hash in the name never change.
       cache('/([^.]*|.*\\.(html|json|xml|txt))', 'no-cache'),
       cache('/([^/]+-[A-Z0-9]{8}\\.(js|css)|media/.*)', 'public, max-age=31536000, immutable'),
