@@ -1,5 +1,12 @@
 {
   "address": "Rua da Feira, Edifício São Pedro Loja C 4905-341 Barroselas e Carvoeiro",
+  "postalAddress": {
+    "streetAddress": "Rua da Feira, Edifício São Pedro, Loja C",
+    "postalCode": "4905-341",
+    "addressLocality": "Barroselas",
+    "addressRegion": "Viana do Castelo",
+    "addressCountry": "PT"
+  },
   "phone": "+351 928 371 062",
   "whatsapp": "+351 928 371 062",
   "email": "geral@temovida.pt",

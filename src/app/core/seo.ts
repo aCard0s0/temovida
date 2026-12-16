@@ -27,7 +27,7 @@ export class Seo {
     });
 
     effect(() => {
-      if (this.content.ui() && this.content.site() && this.content.contact()) {
+      if (this.content.ui() && this.content.site() && this.content.contact() && this.content.legal()) {
         this.updatePage();
         this.writeStructuredData();
       }
@@ -47,6 +47,11 @@ export class Seo {
       this.meta.updateTag({ property: 'og:description', content: description });
     }
     this.meta.updateTag({ property: 'og:title', content: this.document.title });
+    if (this.lang.page() === 'notFound') {
+      this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    } else {
+      this.meta.removeTag('name="robots"');
+    }
 
     if (site) {
       const path = this.router.url.split(/[?#]/)[0];
@@ -86,20 +91,30 @@ export class Seo {
   private writeStructuredData(): void {
     const site = this.content.site();
     const contact = this.content.contact();
-    if (!site || !contact) {
+    const legal = this.content.legal();
+    if (!site || !contact || !legal) {
       return;
     }
     const data = {
       '@context': 'https://schema.org',
-      '@type': 'MedicalBusiness',
+      '@type': ['MedicalBusiness', 'Physiotherapy'],
+      '@id': `${site.url}/#temovida`,
       name: site.name,
+      legalName: legal.companyName,
+      taxID: legal.nipc,
       description: site.description,
       url: site.url,
+      logo: `${site.url}/assets/media/temovida-menu-logo.png`,
       image: `${site.url}/${site.hero.image.src}`,
       telephone: contact.phone,
       email: contact.email,
-      address: { '@type': 'PostalAddress', streetAddress: contact.address, addressCountry: 'PT' },
+      address: { '@type': 'PostalAddress', ...contact.postalAddress },
       openingHours: [`Mo-Fr ${contact.hours.weekdays.replace(/\s/g, '')}`, `Sa ${contact.hours.saturday.replace(/\s/g, '')}`],
+      sameAs: this.content.social().map((link) => link.url),
+      makesOffer: this.content.areas().map((area) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: area.title, description: area.description },
+      })),
     };
     let script = this.document.head.querySelector<HTMLScriptElement>('script[type="application/ld+json"]');
     if (!script) {

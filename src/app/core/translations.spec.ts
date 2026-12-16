@@ -15,7 +15,7 @@ import ptUi from '../../../db/pt/ui.json';
 import { languageOf } from './lang';
 
 /** Fields that are data rather than text, so they must be identical in every language. */
-const SAME = new Set(['slug', 'id', 'icon', 'src', 'post', 'url', 'number', 'mobileOnly', 'image', 'poster']);
+const SAME = new Set(['slug', 'id', 'icon', 'src', 'post', 'url', 'number', 'mobileOnly', 'image', 'poster', 'fullName', 'professionalBody', 'professionalId']);
 
 const tokens = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort().join();
 

@@ -56,7 +56,15 @@
       </div>
     </div>
 
-    <p class="footer-bottom small mb-0">{{ t.footer.rights | fill: { year, name: legal()?.companyName ?? site()?.name ?? '' } }}</p>
+    <div class="footer-bottom small d-flex flex-wrap justify-content-between gap-2">
+      <p class="mb-0">{{ t.footer.rights | fill: { year, name: legal()?.companyName ?? site()?.name ?? '' } }}</p>
+      @if (legal()?.author; as author) {
+        <p class="mb-0">
+          {{ t.footer.author }}
+          <a [href]="author.url" target="_blank" rel="author noopener">{{ author.label }}<span class="visually-hidden"> {{ t.common.newWindow }}</span></a>
+        </p>
+      }
+    </div>
   </div>
 </footer>
 }

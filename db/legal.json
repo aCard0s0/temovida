@@ -1,15 +1,19 @@
 {
-  "companyName": null,
-  "legalForm": null,
-  "nipc": null,
-  "registeredOffice": null,
-  "commercialRegistry": null,
-  "shareCapital": null,
+  "companyName": "Temovida, Lda",
+  "legalForm": "Sociedade por quotas",
+  "nipc": "518660850",
+  "registeredOffice": "Rua da Feira, Edifício São Pedro C, 4905-341 Barroselas, Viana do Castelo",
+  "commercialRegistry": "Conservatória do Registo Predial/Comercial de Barcelos, n.º 518660850",
+  "shareCapital": "5.000,00 €",
   "ersRegistration": "E 183400",
   "ersLicence": null,
-  "clinicalDirector": null,
+  "technicalDirector": null,
   "privacyEmail": "geral@temovida.pt",
-  "lastUpdated": "2026-12-05",
+  "lastUpdated": "2026-12-16",
+  "author": {
+    "label": "bitstobe.pt",
+    "url": "https://bitstobe.pt"
+  },
   "complaintsBook": {
     "label": "Livro de Reclamações Eletrónico",
     "url": "https://www.livroreclamacoes.pt/Inicio/"

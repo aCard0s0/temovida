@@ -16,7 +16,9 @@
           "Contact and appointment requests: name, email, phone (optional), area of interest, preferred date and time of day, and the text of your message. We use this data only to reply to the request and schedule the appointment.",
           "Health data: if you mention information about your health in the message, we process it solely to assess and reply to the request. We ask you to share only what is strictly necessary.",
           "Contact by phone, email or WhatsApp: the data you give us through those channels, for the same purpose.",
-          "This website does not use analytics or advertising cookies, nor does it profile visitors."
+          "Technical access data: when you visit the website, the hosting provider (currently GitHub Pages, by GitHub, Inc.) receives your IP address and request data, needed to deliver the pages and keep the service secure.",
+          "This website does not use analytics or advertising cookies, does not profile visitors and does not make automated decisions.",
+          "The required fields of the form are needed for us to reply to the request; without them we cannot handle it. The others are optional."
         ]
       },
       {
@@ -24,6 +26,8 @@
         "items": [
           "Pre-contractual steps taken at your request (Article 6(1)(b) GDPR), to reply to information and appointment requests.",
           "Explicit consent (Article 9(2)(a) GDPR), given in the form, for the processing of health data you choose to include in the message. You can withdraw your consent at any time, without affecting the lawfulness of processing already carried out.",
+          "Legitimate interest in providing the website securely (Article 6(1)(f) GDPR), for technical access data.",
+          "Provision of healthcare by professionals bound by confidentiality (Article 9(2)(h) GDPR), for the health data of clients in our care.",
           "Compliance with legal obligations (Article 6(1)(c) GDPR), where applicable, for example regarding invoicing and clinical records."
         ]
       },
@@ -43,7 +47,8 @@
         "heading": "6. Recipients and processors",
         "paragraphs": [
           "Your data is accessed only by {entidade} professionals bound by a duty of confidentiality. We use service providers (for example, for email and website hosting) who act on our instructions. We do not sell or share data with third parties for marketing purposes.",
-          "If you choose to contact us by WhatsApp or to accept Google content (the Google Maps map and the Google reviews), your data is also processed by those companies, under their own privacy policies, which may involve transfers outside the European Economic Area."
+          "If you choose to contact us by WhatsApp or to accept Google content (the Google Maps map and the Google reviews), your data is also processed by those companies, under their own privacy policies, which may involve transfers outside the European Economic Area.",
+          "The website's hosting provider is based in the United States of America. You can ask us for information about data transfers and their safeguards at {emailPrivacidade}."
         ]
       },
       {
@@ -120,6 +125,8 @@
         ],
         "items": [
           "Name: {entidade}",
+          "Legal form: {forma} (private limited company)",
+          "Share capital: {capital}",
           "Tax ID (NIPC): {nipc}",
           "Registered office: {sede}",
           "Commercial registry: {registo}",
@@ -133,26 +140,31 @@
       {
         "heading": "2. Professionals",
         "paragraphs": [
-          "The healthcare professionals identified on this website are registered with their respective professional bodies or competent authorities. The professional licence number and the issuing body are shown next to each professional, in the “Team” section."
+          "The physiotherapists identified on this website practise under the professional title of physiotherapist (fisioterapeuta), awarded in Portugal, and are registered with the Portuguese physiotherapists' professional body, Ordem dos Fisioterapeutas (www.ordemdosfisioterapeutas.pt). The name, professional licence number and issuing body are shown next to each of them, in the “Team” section.",
+          "Access to the profession and its practice are governed by the Statute of the Ordem dos Fisioterapeutas, approved by Portuguese Law no. 122/2019 of 30 September, as currently in force."
         ]
       },
       {
         "heading": "3. Information about health services",
         "paragraphs": [
           "The content of this website is for information only and does not replace assessment, diagnosis or advice by a healthcare professional. Any treatment depends on a prior assessment.",
-          "Prices are provided on request, before care is given, and the price list is available for consultation at the establishment."
+          "Prices are not published on this website. They are provided on request, through the contacts above, and always before care is given.",
+          "{entidade} has no agreements or protocols with insurers, health subsystems or the Portuguese National Health Service. We issue an invoice with the details you need to request reimbursement from your insurer or scheme, which decides under the terms you have agreed with it."
         ]
       },
       {
         "heading": "4. Complaints",
         "paragraphs": [
-          "You can file a complaint in the Complaints Book (Livro de Reclamações) available at the establishment or in the online Complaints Book, at {livroUrl}. Complaints about healthcare are reviewed by the Health Regulatory Authority (ERS)."
+          "You can file a complaint in the Complaints Book (Livro de Reclamações) available at the establishment or in the online Complaints Book, at {livroUrl}. We reply within 10 working days at most.",
+          "Complaints about healthcare are reviewed by the Health Regulatory Authority (ERS), which you can also contact directly, at www.ers.pt."
         ]
       },
       {
         "heading": "5. Alternative resolution of consumer disputes",
         "paragraphs": [
-          "In the event of a consumer dispute about services that are not healthcare, the consumer may turn to an alternative dispute resolution body. The competent body for our area is {ral} ({ralUrl}). More information is available on the Portuguese Consumer Portal, at www.consumidor.gov.pt."
+          "{entidade} has joined {ral} ({ralUrl}). In the event of a consumer dispute, the consumer may turn to this alternative dispute resolution body, under Portuguese Law no. 144/2015 of 8 September.",
+          "Viana do Castelo office: Interface de Transportes, Av. Humberto Delgado, 4900-317 Viana do Castelo · +351 258 809 335 (call to the Portuguese landline network) · ciab.viana@cm-viana-castelo.pt.",
+          "This law does not cover health services provided to patients by health professionals to assess, maintain or restore their state of health. In those cases, you can complain to the Health Regulatory Authority (ERS). More information is available on the Portuguese Consumer Portal, at www.consumidor.gov.pt."
         ]
       },
       {

@@ -27,7 +27,8 @@ npm test
 ## Publishing
 
 The site is served by GitHub Pages from the `gh-pages` branch, at <https://acard0s0.github.io/temovida/>.
-To publish what is checked out:
+The build writes every page as a complete HTML file (prerendering), so search engines get the texts without
+running JavaScript; a new page needs its address in `public/sitemap.xml` too. To publish what is checked out:
 
 ```bash
 bash scripts/publish.sh

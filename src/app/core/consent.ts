@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { inject, Injectable, signal } from '@angular/core';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 
 const COOKIE = 'temovida_consent';
 /** The choice is asked again after six months. */
@@ -12,11 +12,15 @@ const MAX_AGE_SECONDS = 60 * 60 * 24 * 182;
 @Injectable({ providedIn: 'root' })
 export class Consent {
   private readonly document = inject(DOCUMENT);
+  private readonly inBrowser = isPlatformBrowser(inject(PLATFORM_ID));
 
   /** `true` accepted, `false` refused, `null` not decided yet. */
   readonly google = signal<boolean | null>(this.read());
-  /** Whether the cookie banner is showing; set it to `true` to let the visitor change the choice. */
-  readonly bannerOpen = signal(this.google() === null);
+  /**
+   * Whether the cookie banner is showing; set it to `true` to let the visitor change the choice.
+   * Left out of the prerendered pages, where the choice is not known.
+   */
+  readonly bannerOpen = signal(this.inBrowser && this.google() === null);
 
   decide(google: boolean): void {
     this.google.set(google);
@@ -26,6 +30,9 @@ export class Consent {
   }
 
   private read(): boolean | null {
+    if (!this.inBrowser) {
+      return null;
+    }
     const value = this.document.cookie
       .split('; ')
       .find((entry) => entry.startsWith(`${COOKIE}=`))

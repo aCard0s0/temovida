@@ -11,7 +11,7 @@
   },
   "pages": {
     "home": {
-      "title": "Temovida — Physiotherapy and well-being in Barroselas"
+      "title": "Physiotherapy in Barroselas, Viana do Castelo — Temovida"
     },
     "privacy": {
       "title": "Privacy Policy — Temovida",
@@ -96,7 +96,8 @@
   "reviews": {
     "eyebrow": "Reviews",
     "title": "What people say about us",
-    "lead": "Opinions from people who have visited us, published on Google.",
+    "lead": "Opinions published on Google.",
+    "verification": "The reviews are published on Google by users of that platform. Temovida does not verify whether their authors actually used our services.",
     "consent": "The reviews are loaded from Google. If you accept, your IP address is sent to Google, which may place cookies on your device, and we will show Google content on this website.",
     "accept": "Accept and show reviews",
     "viewOnGoogle": "View on Google",
@@ -177,6 +178,7 @@
     "cookiePreferences": "Cookie preferences",
     "terms": "Legal Notice and Dispute Resolution",
     "rights": "© {year} {name}. All rights reserved.",
+    "author": "Developed by",
     "identification": {
       "nipc": "Tax ID (NIPC)",
       "registeredOffice": "Registered office",
@@ -184,7 +186,7 @@
       "shareCapital": "Share capital",
       "ersRegistration": "ERS registration no.",
       "ersLicence": "ERS operating licence no.",
-      "clinicalDirector": "Clinical director"
+      "technicalDirector": "Technical director"
     }
   },
   "legalPage": {
