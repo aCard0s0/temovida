@@ -1,22 +1,21 @@
-import { NgOptimizedImage } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
-import { Router } from '@angular/router';
-import { ClinicalArea, Content, fill, UiState, whatsappUrl } from '../../core/content';
+import { NgOptimizedImage, NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { areaLink, ClinicalArea, Content } from '../../core/content';
 import { Fill } from '../../core/fill';
 import { Lang } from '../../core/lang';
 import { Reveal } from '../../core/reveal';
+import { AreaDetails } from '../area-details/area-details';
 
 @Component({
   selector: 'app-clinical-areas',
-  imports: [Reveal, NgOptimizedImage, Fill],
+  imports: [AreaDetails, Reveal, NgOptimizedImage, NgTemplateOutlet, RouterLink, Fill],
   templateUrl: './clinical-areas.html',
   styleUrl: './clinical-areas.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ClinicalAreas {
   private readonly content = inject(Content);
-  private readonly ui = inject(UiState);
-  private readonly router = inject(Router);
   private readonly lang = inject(Lang);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -24,14 +23,17 @@ export class ClinicalAreas {
   protected readonly areas = this.content.areas;
   protected readonly selected = signal<ClinicalArea | null>(null);
 
-  protected readonly whatsapp = computed(() => {
-    const contact = this.content.contact();
-    const area = this.selected();
-    const t = this.t();
-    return contact && area && t ? whatsappUrl(contact.whatsapp, fill(t.areas.whatsappMessage, { area: area.title })) : null;
-  });
+  /** Address of the area's page, relative to the `<base>` of the site. */
+  protected link(area: ClinicalArea): string | null {
+    return areaLink(area, this.lang.current())?.slice(1) ?? null;
+  }
 
-  protected open(area: ClinicalArea): void {
+  /** The card is a link to the area's page; a plain click shows the same content here, in a dialog. */
+  protected open(area: ClinicalArea, event: MouseEvent): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) {
+      return;
+    }
+    event.preventDefault();
     this.selected.set(area);
     this.dialog().nativeElement.showModal();
   }
@@ -45,11 +47,5 @@ export class ClinicalAreas {
     if (event.target === this.dialog().nativeElement) {
       this.close();
     }
-  }
-
-  protected book(area: ClinicalArea): void {
-    this.ui.requestedArea.set(area.title);
-    this.close();
-    void this.router.navigate([this.lang.links().home], { fragment: 'contactos' });
   }
 }

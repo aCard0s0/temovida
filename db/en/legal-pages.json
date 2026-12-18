@@ -16,7 +16,7 @@
           "Contact and appointment requests: name, email, phone (optional), area of interest, preferred date and time of day, and the text of your message. We use this data only to reply to the request and schedule the appointment.",
           "Health data: if you mention information about your health in the message, we process it solely to assess and reply to the request. We ask you to share only what is strictly necessary.",
           "Contact by phone, email or WhatsApp: the data you give us through those channels, for the same purpose.",
-          "Technical access data: when you visit the website, the hosting provider (currently GitHub Pages, by GitHub, Inc.) receives your IP address and request data, needed to deliver the pages and keep the service secure.",
+          "Technical access data: when you visit the website, the hosting provider (currently Firebase Hosting, by Google) receives your IP address and request data, needed to deliver the pages and keep the service secure.",
           "This website does not use analytics or advertising cookies, does not profile visitors and does not make automated decisions.",
           "The required fields of the form are needed for us to reply to the request; without them we cannot handle it. The others are optional."
         ]

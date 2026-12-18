@@ -1,13 +1,27 @@
 import { FetchBackend, HttpBackend } from '@angular/common/http';
 import { ApplicationConfig, inject, mergeApplicationConfig } from '@angular/core';
-import { provideServerRendering, RenderMode, ServerRoute, withRoutes } from '@angular/ssr';
+import { PrerenderFallback, provideServerRendering, RenderMode, ServerRoute, withRoutes } from '@angular/ssr';
 import { appConfig } from './app.config';
 import { routes } from './app.routes';
+import areas from '../../db/pt/clinical-areas.json';
+import { languageOf } from './core/lang';
 
-const serverRoutes = routes.map(({ path = '' }): ServerRoute =>
+const serverRoutes = routes.map(({ path = '' }): ServerRoute => {
   // Unknown addresses get the empty app (`index.csr.html`), which shows the "not found" page.
-  path === '**' ? { path, renderMode: RenderMode.Client } : { path, renderMode: RenderMode.Prerender },
-);
+  if (path === '**') {
+    return { path, renderMode: RenderMode.Client };
+  }
+  if (path.endsWith('/:area')) {
+    const language = languageOf(`/${path}`);
+    return {
+      path,
+      renderMode: RenderMode.Prerender,
+      fallback: PrerenderFallback.None,
+      getPrerenderParams: async () => areas.flatMap(({ page }) => (page ? [{ area: page.path[language] }] : [])),
+    };
+  }
+  return { path, renderMode: RenderMode.Prerender };
+});
 
 /** Only used at build time: every page is written as an HTML file, so there is no server to run. */
 export const serverConfig: ApplicationConfig = mergeApplicationConfig(appConfig, {

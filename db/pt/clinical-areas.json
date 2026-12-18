@@ -1,6 +1,14 @@
 [
   {
     "slug": "fisioterapia",
+    "page": {
+      "path": {
+        "pt": "fisioterapia",
+        "en": "physiotherapy"
+      },
+      "title": "Fisioterapia para lesões e pós-operatório em Barroselas — Temovida",
+      "description": "Fisioterapia em Barroselas, Viana do Castelo: lesões, dores na coluna, pós-operatório e dificuldades de mobilidade. Tratamento sujeito a avaliação prévia."
+    },
     "title": "Fisioterapia",
     "icon": "fas fa-hand-holding-heart",
     "description": "Prevenção e tratamento de alterações do movimento, para aliviar a dor e recuperar a mobilidade.",
@@ -24,6 +32,14 @@
   },
   {
     "slug": "fisioterapia-integrativa",
+    "page": {
+      "path": {
+        "pt": "fisioterapia-integrativa",
+        "en": "integrative-physiotherapy"
+      },
+      "title": "Fisioterapia integrativa em Barroselas, Viana do Castelo — Temovida",
+      "description": "Fisioterapia integrativa em Barroselas, Viana do Castelo: uma abordagem global, centrada em cada pessoa e definida após avaliação prévia."
+    },
     "title": "Fisioterapia integrativa",
     "icon": "fas fa-circle-nodes",
     "description": "Olhar para a pessoa como um todo, para além dos sintomas.",
@@ -53,6 +69,14 @@
   },
   {
     "slug": "fisioterapia-pelvica",
+    "page": {
+      "path": {
+        "pt": "fisioterapia-pelvica",
+        "en": "pelvic-physiotherapy"
+      },
+      "title": "Fisioterapia pélvica em Barroselas, Viana do Castelo — Temovida",
+      "description": "Fisioterapia pélvica em Barroselas, Viana do Castelo, para mulheres, homens e crianças: incontinência, dor pélvica, gravidez e pós-parto. Com avaliação prévia."
+    },
     "title": "Fisioterapia pélvica",
     "icon": "fas fa-person-pregnant",
     "description": "Prevenção, avaliação e tratamento de alterações do pavimento pélvico, em todas as fases da vida.",
@@ -109,6 +133,14 @@
   },
   {
     "slug": "fisioterapia-ao-domicilio",
+    "page": {
+      "path": {
+        "pt": "fisioterapia-ao-domicilio",
+        "en": "home-physiotherapy"
+      },
+      "title": "Fisioterapia ao domicílio — Temovida, Barroselas, Viana do Castelo",
+      "description": "Fisioterapia em sua casa, pela equipa da Temovida, de Barroselas, Viana do Castelo: pós-operatório, marcha, mobilidade e prevenção de quedas. Com avaliação prévia."
+    },
     "title": "Fisioterapia ao domicílio",
     "icon": "fas fa-house-medical",
     "description": "Acompanhamento fisioterapêutico no conforto da sua casa, sem necessidade de deslocações.",
@@ -132,6 +164,14 @@
   },
   {
     "slug": "pilates-clinico",
+    "page": {
+      "path": {
+        "pt": "pilates-clinico",
+        "en": "clinical-pilates"
+      },
+      "title": "Pilates clínico APPI em Barroselas, Viana do Castelo — Temovida",
+      "description": "Pilates clínico pelo método APPI em Barroselas, Viana do Castelo: exercício terapêutico adequado às capacidades de cada pessoa, após avaliação prévia."
+    },
     "title": "Pilates clínico APPI",
     "icon": "fas fa-child-reaching",
     "description": "Exercício terapêutico com movimentos conscientes, coordenados com a respiração.",
@@ -161,6 +201,14 @@
   },
   {
     "slug": "yoga",
+    "page": {
+      "path": {
+        "pt": "yoga",
+        "en": "yoga"
+      },
+      "title": "Yoga em Barroselas, Viana do Castelo — Temovida",
+      "description": "Aulas de Yoga em Barroselas, Viana do Castelo: movimento, respiração e concentração, ao ritmo e segundo as capacidades de cada pessoa."
+    },
     "title": "Yoga",
     "icon": "fas fa-spa",
     "description": "Movimento, respiração e concentração para o bem-estar físico e mental.",

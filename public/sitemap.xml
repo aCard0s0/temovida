@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.temovida.pt/</loc></url>
+  <url><loc>https://www.temovida.pt/areas/fisioterapia</loc></url>
+  <url><loc>https://www.temovida.pt/areas/fisioterapia-integrativa</loc></url>
+  <url><loc>https://www.temovida.pt/areas/fisioterapia-pelvica</loc></url>
+  <url><loc>https://www.temovida.pt/areas/fisioterapia-ao-domicilio</loc></url>
+  <url><loc>https://www.temovida.pt/areas/pilates-clinico</loc></url>
+  <url><loc>https://www.temovida.pt/areas/yoga</loc></url>
   <url><loc>https://www.temovida.pt/politica-de-privacidade</loc></url>
   <url><loc>https://www.temovida.pt/politica-de-cookies</loc></url>
   <url><loc>https://www.temovida.pt/aviso-legal</loc></url>
   <url><loc>https://www.temovida.pt/en</loc></url>
+  <url><loc>https://www.temovida.pt/en/areas/physiotherapy</loc></url>
+  <url><loc>https://www.temovida.pt/en/areas/integrative-physiotherapy</loc></url>
+  <url><loc>https://www.temovida.pt/en/areas/pelvic-physiotherapy</loc></url>
+  <url><loc>https://www.temovida.pt/en/areas/home-physiotherapy</loc></url>
+  <url><loc>https://www.temovida.pt/en/areas/clinical-pilates</loc></url>
+  <url><loc>https://www.temovida.pt/en/areas/yoga</loc></url>
   <url><loc>https://www.temovida.pt/en/privacy-policy</loc></url>
   <url><loc>https://www.temovida.pt/en/cookie-policy</loc></url>
   <url><loc>https://www.temovida.pt/en/legal-notice</loc></url>

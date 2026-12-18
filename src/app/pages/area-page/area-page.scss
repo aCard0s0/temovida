@@ -1,0 +1,32 @@
+// The photos and videos are portrait and fill the frame; the drawings are shown whole, on the colour of their own paper.
+.area-picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: #f3e8da;
+  object-fit: cover;
+
+  img {
+    object-fit: cover;
+  }
+
+  &.drawing img {
+    object-fit: contain;
+  }
+}
+
+.other-area {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}

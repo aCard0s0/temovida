@@ -16,16 +16,26 @@
           <div class="card-body d-flex flex-column p-4 pt-5">
             <h3 class="h5 mb-2">{{ area.title }}</h3>
             <p class="text-body-secondary flex-grow-1">{{ area.description }}</p>
-            <button type="button" class="btn btn-link area-more p-0 text-start stretched-link" (click)="open(area)">
-              {{ t()?.areas?.more }}<span class="visually-hidden"> {{ t()?.areas?.moreAbout ?? '' | fill: { area: area.title } }}</span>
-              <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
-            </button>
+            @if (link(area); as url) {
+              <a class="btn btn-link area-more p-0 text-start stretched-link" [href]="url" (click)="open(area, $event)">
+                <ng-container [ngTemplateOutlet]="more" [ngTemplateOutletContext]="{ $implicit: area }" />
+              </a>
+            } @else {
+              <button type="button" class="btn btn-link area-more p-0 text-start stretched-link" (click)="open(area, $event)">
+                <ng-container [ngTemplateOutlet]="more" [ngTemplateOutletContext]="{ $implicit: area }" />
+              </button>
+            }
           </div>
         </article>
       </li>
     }
   </ul>
 </div>
+
+<ng-template #more let-area>
+  {{ t()?.areas?.more }}<span class="visually-hidden"> {{ t()?.areas?.moreAbout ?? '' | fill: { area: area.title } }}</span>
+  <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i>
+</ng-template>
 
 <dialog #dialog class="area-dialog" aria-labelledby="area-dialog-title"
         (close)="selected.set(null)" (click)="onDialogClick($event)">
@@ -49,44 +59,10 @@
           <button type="button" class="btn-close" [attr.aria-label]="t()?.areas?.close" (click)="close()"></button>
         </header>
 
-        @for (paragraph of area.paragraphs; track $index) {
-          <p>{{ paragraph }}</p>
+        <app-area-details [area]="area" (booked)="close()" />
+        @if (link(area); as url) {
+          <p class="small mt-4 mb-0"><a [routerLink]="'/' + url">{{ t()?.areas?.fullPage }}<span class="visually-hidden"> {{ t()?.areas?.moreAbout ?? '' | fill: { area: area.title } }}</span></a></p>
         }
-
-        @if (area.items?.length) {
-          <h3 class="h6 mt-4 mb-3">{{ area.listTitle }}</h3>
-          <ul class="area-list list-unstyled">
-            @for (item of area.items; track item) {
-              <li><i class="fas fa-check" aria-hidden="true"></i>{{ item }}</li>
-            }
-          </ul>
-        }
-
-        @if (area.closing) {
-          <p class="area-closing">{{ area.closing }}</p>
-        }
-
-        <p class="small text-body-secondary mt-4">
-          {{ t()?.areas?.disclaimer }}
-        </p>
-
-        <footer class="d-flex flex-wrap align-items-center gap-2 mt-4">
-          <button type="button" class="btn btn-primary px-4" (click)="book(area)">
-            <i class="fas fa-calendar-check me-2" aria-hidden="true"></i>{{ t()?.common?.book }}
-          </button>
-          @if (whatsapp(); as url) {
-            <a class="btn btn-outline-primary px-4" [href]="url" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp me-2" aria-hidden="true"></i>{{ t()?.common?.whatsapp }}
-              <span class="visually-hidden">{{ t()?.common?.newWindow }}</span>
-            </a>
-          }
-          @if (area.post) {
-            <a class="area-post ms-sm-auto" [href]="area.post" target="_blank" rel="noopener">
-              <i class="fab fa-instagram me-1" aria-hidden="true"></i>{{ t()?.areas?.instagram }}
-              <span class="visually-hidden">{{ t()?.common?.newWindow }}</span>
-            </a>
-          }
-        </footer>
       </div>
     </div>
   }
